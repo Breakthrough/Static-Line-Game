@@ -1,6 +1,7 @@
 """Build the Static Line website using only the public checkout."""
 
 import json
+import re
 import shutil
 import tempfile
 import zipfile
@@ -56,6 +57,10 @@ def check_site(output, site):
     errors = []
     pages = {}
     links = []
+    old_brand = re.compile(r"half-life(?! 2\b)|\bmod\b", re.I)
+    with zipfile.ZipFile(output / "assets/press/StaticLine-PressKit.zip") as kit:
+        if old_brand.search(kit.read("FACT_SHEET.txt").decode("ascii")):
+            errors.append("Outdated branding in press fact sheet.")
 
     class Links(HTMLParser):
         def handle_starttag(self, tag, attrs):
@@ -73,6 +78,8 @@ def check_site(output, site):
         pages[path] = set()
         raw = path.read_text(encoding="ascii")
         Links().feed(raw)
+        if old_brand.search(unescape(raw)):
+            errors.append(f"Outdated branding in {path.relative_to(output)}")
         if "noindex" in raw or "{{" in raw or "{%" in raw or site["community"]["discord_url"] not in raw:
             errors.append(f"Invalid public output in {path.name}")
         if "#press" in raw or "press kit" in raw.lower():
@@ -102,6 +109,12 @@ def check_site(output, site):
     if site["release"]["status"] != "live" and "/releases/download/" in instructions:
         errors.append("Unpublished release link in the download page.")
     if site["release"]["status"] == "live":
+        publisher = site["release"]["verified_publisher"]
+        for page in (instructions, unescape((output / "support/index.html").read_text(encoding="ascii"))):
+            if publisher and (publisher not in page or "installer is unsigned" in page):
+                errors.append("Incorrect installer publisher notice.")
+            if not publisher and "installer is unsigned" not in page:
+                errors.append("Missing unsigned installer notice.")
         if (download, site["release"]["installer_url"]) not in links:
             errors.append("Missing Windows ZIP link on the download page.")
         for required in ("Install Static Line.exe", "game.zip", "SmartScreen", site["streaming"], site["release"]["sha256"]):

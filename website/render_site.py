@@ -48,7 +48,7 @@ def credit_groups(rows):
 
 
 def credit_text(rows):
-    blocks = ["HALF-LIFE: STATIC LINE - CLOSING CREDITS"]
+    blocks = ["STATIC LINE - CLOSING CREDITS"]
     for row in rows:
         blocks.append("\n".join(row[key] for key in ("label", "title", "detail") if row[key]))
     return "\n\n".join(blocks) + "\n"
@@ -59,13 +59,13 @@ def press_facts(site, version):
         f"{entry['game']} - {entry['studio']}\n{entry['url']}"
         for entry in site["game_credits"]
     )
-    return f"""HALF-LIFE: STATIC LINE - PRESS FACT SHEET
-=========================================
+    return f"""STATIC LINE - PRESS FACT SHEET
+==============================
 
 Title:        {site['title']}
 Creator:      {site['creator']} (creative direction and programming)
-Type:         Free single-player Half-Life mod
-Engine:       Source SDK Base 2013 Singleplayer with Mapbase
+Type:         Free single-player game
+Engine:       Source Engine with Mapbase
 Platform:     Windows 10 / 11 (Keyboard/Mouse + Full Xbox & Steam Input Controller Support)
 Build:        v{version} ({site['release']['status_label']})
 Requirements: Steam, Source SDK Base 2013 Singleplayer (upcoming branch)
@@ -81,8 +81,6 @@ STREAMING
 OFFICIAL SPOILER-FREE SYNOPSIS
 ------------------------------
 {site['synopsis']}
-
-(Please stop here in public previews and store/mod descriptions to avoid spoiling the campaign.)
 
 ASSETS INCLUDED IN THIS ARCHIVE
 -------------------------------
@@ -106,7 +104,8 @@ https://github.com/mapbase-source/source-sdk-2013/wiki/Using-Mapbase-Content
 DISCLAIMER
 ----------
 {site['notice']}
-Brandon Castellano's original contributions are dedicated under CC0 1.0.
+Brandon Castellano's original contributions to the public release repository
+are dedicated under CC0 1.0. The game's source code is private.
 Third-party assets and trademarks retain their own terms.
 https://github.com/Breakthrough/Static-Line-Game/blob/main/CREDITS.md
 """
@@ -136,7 +135,7 @@ def render_pages(build_dir, site, version, site_url, show_trailer, private_mode=
             "root": "",
             "slug": "",
             "nav_key": "home",
-            "page_title": f"{site['title']} - A free single-player mod",
+            "page_title": f"{site['title']} - A free Source Engine game",
             "page_description": site["synopsis"],
         },
         {

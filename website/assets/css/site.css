@@ -577,6 +577,16 @@
   }
 
   @media (max-width: 30rem) {
+    .hero-copy .sl-eyebrow {
+      letter-spacing: 0.12em;
+      gap: 0.5rem;
+      text-wrap: balance;
+    }
+
+    .hero-copy .sl-eyebrow::before {
+      inline-size: 1.5rem;
+    }
+
     .hero-copy .sl-meta-row {
       gap: 0.38rem;
       font-size: clamp(0.75rem, 3.55vw, 0.9rem);
@@ -761,13 +771,6 @@
     padding-inline-start: 0.85rem;
     border-inline-start: 2px solid var(--accent-primary);
     line-height: 1.05;
-  }
-
-  .site-brand-sub {
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    color: var(--accent-primary);
-    text-transform: uppercase;
   }
 
   .site-brand-title {

@@ -1,5 +1,5 @@
 (() => {
-  // Half-Life: Static Line - Website Progressive Enhancements
+  // Static Line - Website Progressive Enhancements
   // Zero external dependencies; feature-detected fallbacks for newly available platform APIs.
 
   // No account information is collected or sent with the acknowledgement.

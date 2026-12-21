@@ -34,7 +34,7 @@
         <div style="padding: 0.9rem; background: var(--sl-recess); border: 1px solid var(--border-subtle); font-size: 0.88rem;">
           <strong style="display: block; color: var(--accent-primary); margin-block-end: 0.35rem;">What To Include In A Bug Report</strong>
           <ul style="margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.3rem;">
-            <li>Keep <code>console.log</code> from the mod folder. Share it privately after checking for personal information.</li>
+            <li>Keep <code>console.log</code> from the game folder. Share it privately after checking for personal information.</li>
             <li>Version number from <code>staticline\version.txt</code></li>
             <li>What you were doing right before the issue happened</li>
           </ul>
@@ -65,7 +65,13 @@
         <details>
           <summary>Why did Windows warn me about the installer?</summary>
           <div class="sl-accordion-body">
-            <p>The installer is unsigned. Microsoft Defender SmartScreen may flag it as unrecognized. <a href="{{ root }}download/#verify">Check the original ZIP</a> before running anything. If Defender detects a threat or you are unsure, stop and report the warning on Discord. Keep your security settings enabled.</p>
+            <p>Microsoft Defender SmartScreen may flag a new download as unrecognized.</p>
+            {% if site.release.status == 'live' and site.release.verified_publisher %}
+            <p>The installer is signed by <strong>{{ site.release.verified_publisher }}</strong>. Stop if the signature is missing, invalid or from a different publisher.</p>
+            {% elif site.release.status == 'live' %}
+            <p>The installer is unsigned.</p>
+            {% endif %}
+            <p><a href="{{ root }}download/#verify">Check the original ZIP</a> before running anything. If Defender detects a threat or you are unsure, stop and report the warning on Discord. Keep your security settings enabled.</p>
           </div>
         </details>
 
@@ -107,7 +113,8 @@
         <details>
           <summary>How do I uninstall Static Line?</summary>
           <div class="sl-accordion-body">
-            <p>Remove it from <strong>Windows Settings &rarr; Apps &rarr; Half-Life: Static Line</strong> or click <strong>Remove</strong> in the installer. You can keep saves and settings, and Steam / Source SDK 2013 remain untouched.</p>
+            <p>Open <strong>Windows Settings &gt; Apps</strong>, search for <strong>Static Line</strong> and select <strong>Uninstall</strong>. You can also choose <strong>Remove</strong> in the installer.</p>
+            <p>If you installed manually, exit Steam, back up your saves and move the <code>staticline</code> folder out of <code>steamapps\sourcemods</code>. Restart Steam.</p>
           </div>
         </details>
       </section>

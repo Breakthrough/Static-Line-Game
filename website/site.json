@@ -1,8 +1,7 @@
 {
-  "title": "Half-Life: Static Line",
+  "title": "Static Line",
   "short_title": "Static Line",
-  "series": "Half-Life",
-  "tagline": "A free Half-Life mod",
+  "tagline": "A FREE SOURCE ENGINE GAME",
   "site_url": "https://breakthrough.github.io/Static-Line-Game",
   "synopsis": "On the morning of the Black Mesa incident, a jammed door and a phone call send Dr. Gordon Freeman on a detour to a side experiment he was never meant to oversee. When it goes wrong, he wakes up to find himself on an English airfield in 1944.",
   "meta_pills": [
@@ -16,6 +15,7 @@
     "installer_filename": "StaticLine-{version}.zip",
     "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
     "installer_size": "",
+    "verified_publisher": "",
     "sha256": ""
   },
   "streaming": "This alpha is not streamer-safe. It includes copyrighted music. Before streaming on Twitch, open Settings > Audio. Set Music and Radio & Film to 0, select Apply and check your stream mix. These settings do not guarantee copyright clearance.",
@@ -148,8 +148,8 @@
       "url": "https://store.steampowered.com/app/447820/Day_of_Infamy/"
     }
   ],
-  "notice": "Half-Life: Static Line is an independent, non-commercial fan mod. The studios credited here do not sponsor or endorse it. Third-party works and trademarks belong to their respective owners.",
-  "ownership_notice": "Static Line uses assets from the following games. You must own all four on Steam to play this mod.",
+  "notice": "Static Line is an independent, non-commercial game. The studios credited here do not sponsor or endorse it. Third-party works and trademarks belong to their respective owners.",
+  "ownership_notice": "Static Line uses assets from the following games. You must own all four on Steam to play.",
   "version": "0.2.2",
   "credits": [
     {
@@ -315,7 +315,7 @@
     {
       "label": "With thanks to",
       "title": "Valve",
-      "detail": "For the world of Half-Life and the Source engine"
+      "detail": "For the world of Half-Life 2 and the Source Engine"
     },
     {
       "label": "",

@@ -39,7 +39,12 @@
         <h2>Before you start</h2>
         <p>Setup helps you install <a href="https://store.steampowered.com/about/">Steam</a> and the free Source SDK (about 8 GB). You'll also need a DirectX 9 compatible graphics card or newer.</p>
         <h2>Windows security</h2>
-        <p>The installer is unsigned, so Windows can't verify the publisher. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Defender SmartScreen</a> may show a warning. <a href="#verify">Check the ZIP</a> before running it. If Defender reports a threat, stop and <a href="{{ root }}support/">report it</a>.</p>
+        {% if available and site.release.verified_publisher %}
+        <p>Look for <strong>{{ site.release.verified_publisher }}</strong> as the verified publisher of <strong>Install Static Line.exe</strong>. If the publisher is missing or different, stop.</p>
+        {% elif available %}
+        <p>The installer is unsigned, so Windows can't verify the publisher.</p>
+        {% endif %}
+        <p><a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Defender SmartScreen</a> may warn about a new build. <a href="#verify">Check the ZIP</a> before running it. If Defender reports a threat, stop and <a href="{{ root }}support/">report it</a>.</p>
         <p>Planning to stream? <a href="#streaming">Read the music warning</a> before going live.</p>
       </aside>
     </div>
@@ -102,6 +107,9 @@
         <section id="verify" class="verify-zip" aria-labelledby="verify-heading">
           <h2 id="verify-heading">Check the ZIP</h2>
           {% if site.release.status == 'live' %}
+            {% if site.release.verified_publisher %}
+            <p>After extracting the ZIP, right-click <strong>Install Static Line.exe</strong>. Choose <strong>Properties &gt; Digital Signatures</strong>. Select <strong>{{ site.release.verified_publisher }}</strong>, then <strong>Details</strong>. If the signature is missing, invalid or from someone else, do not run the installer.</p>
+            {% endif %}
             <p>The <strong>Download ZIP</strong> button gets <code>{{ installer_filename }}</code> directly from the <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">official GitHub release</a>. On GitHub, choose that file under <strong>Assets</strong>. The source archives do not contain the game.</p>
             {% if site.release.sha256 %}
             <p>Open PowerShell in the folder with the original ZIP. Run this <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">file hash command</a>.</p>
