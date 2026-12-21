@@ -21,7 +21,7 @@
   "streaming": "This alpha contains copyrighted music and is not streamer-safe. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream audio. These settings don't guarantee copyright clearance.",
   "trailer": {
     "mode": "local",
-    "duration": "0:30",
+    "duration": "0:15",
     "poster_id": "shot-airfield-stripes",
     "youtube_id": "",
     "video_webm": "",
