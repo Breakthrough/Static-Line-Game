@@ -10,9 +10,9 @@
     "Windows"
   ],
   "release": {
-    "status": "live",
+    "status": "pending",
     "status_label": "PUBLIC ALPHA",
-    "status_note": "Try the free Windows alpha. If you get stuck, tell us which chapter you were playing and what happened.",
+    "status_note": "The Windows alpha is in testing. The download will open here once the build is verified.",
     "installer_filename": "StaticLine-{version}.zip",
     "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
     "installer_size": "",
