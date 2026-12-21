@@ -1075,6 +1075,7 @@
   .ownership-check:is(:hover, :focus-within) { color: var(--accent-primary); }
   .download-hero .hero-actions { margin-block-start: 0.65rem; }
   .download-hero .sl-btn[hidden] { display: none; }
+  #player-download + p { margin-block-start: 0.85rem; }
 
   .download-games {
     display: grid;

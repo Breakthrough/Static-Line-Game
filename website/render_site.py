@@ -145,7 +145,7 @@ def render_pages(build_dir, site, version, site_url, show_trailer, private_mode=
             "slug": "download/",
             "nav_key": "download",
             "page_title": f"Download & install | {site['title']}",
-            "page_description": f"Check Windows alpha availability, required Steam games and installation steps for {site['title']}.",
+            "page_description": f"Check which Steam games you need and how to install {site['title']} on Windows.",
         },
         {
             "template": "support.html",
@@ -154,7 +154,7 @@ def render_pages(build_dir, site, version, site_url, show_trailer, private_mode=
             "slug": "support/",
             "nav_key": "support",
             "page_title": f"Support & Controls | {site['title']}",
-            "page_description": f"Troubleshooting FAQ, keyboard and controller reference, and community support for {site['title']}.",
+            "page_description": f"Fix installation problems, check controls and report bugs in {site['title']}.",
         },
         {
             "template": "credits.html",
@@ -163,7 +163,7 @@ def render_pages(build_dir, site, version, site_url, show_trailer, private_mode=
             "slug": "credits/",
             "nav_key": "credits",
             "page_title": f"Credits | {site['title']}",
-            "page_description": f"Meet the contributors and see the game, music, artwork and software credits for {site['title']}.",
+            "page_description": f"Game, music, artwork and software credits for {site['title']}.",
         },
         {
             "template": "404.html",

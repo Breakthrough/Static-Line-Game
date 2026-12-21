@@ -3,7 +3,7 @@
   "short_title": "Static Line",
   "tagline": "A FREE SOURCE ENGINE GAME",
   "site_url": "https://breakthrough.github.io/Static-Line-Game",
-  "synopsis": "On the morning of the Black Mesa incident, a jammed door and a phone call send Dr. Gordon Freeman on a detour to a side experiment he was never meant to oversee. When it goes wrong, he wakes up to find himself on an English airfield in 1944.",
+  "synopsis": "Dr. Gordon Freeman is late for work. The security door at Black Mesa won't open. Then the phone rings.",
   "meta_pills": [
     "Single-player",
     "Windows"
@@ -11,14 +11,14 @@
   "release": {
     "status": "pending",
     "status_label": "PUBLIC ALPHA",
-    "status_note": "The Windows alpha is in testing. The download will open here once the build is verified.",
+    "status_note": "We're testing the Windows alpha. Downloads are closed for now.",
     "installer_filename": "StaticLine-{version}.zip",
     "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
     "installer_size": "",
     "verified_publisher": "",
     "sha256": ""
   },
-  "streaming": "This alpha is not streamer-safe. It includes copyrighted music. Before streaming on Twitch, open Settings > Audio. Set Music and Radio & Film to 0, select Apply and check your stream mix. These settings do not guarantee copyright clearance.",
+  "streaming": "This alpha contains copyrighted music and is not streamer-safe. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and check your stream audio. Muting these controls does not guarantee copyright clearance.",
   "trailer": {
     "mode": "local",
     "duration": "0:30",
@@ -90,25 +90,25 @@
       "num": "01",
       "kicker": "Campaign",
       "title": "A silent reply",
-      "text": "Gordon still doesn't talk. When someone asks for the go-ahead, give them a thumbs-up."
+      "text": "Give a thumbs-up when someone asks for the go-ahead."
     },
     {
       "num": "02",
       "kicker": "Exploration",
       "title": "On the air",
-      "text": "Stop by a desk radio at Black Mesa. Tune between four stations for local news, call-in shows and music."
+      "text": "Tune a desk radio to one of four Black Mesa stations."
     },
     {
       "num": "03",
       "kicker": "Training",
       "title": "On the range",
-      "text": "Try period firearms on the practice range. Lean around cover, steady your sights and learn to bandage a wound."
+      "text": "Lean around cover, steady your aim and bandage a wound."
     },
     {
       "num": "04",
       "kicker": "Controls",
       "title": "Your layout",
-      "text": "Play with a mouse and keyboard, an Xbox controller or Steam Input. Choose a preset or remap individual buttons."
+      "text": "Use a keyboard and mouse or a controller. Choose a preset or change individual buttons."
     }
   ],
   "changelog": [
@@ -149,7 +149,7 @@
     }
   ],
   "notice": "Static Line is an independent, non-commercial game. The studios credited here do not sponsor or endorse it. Third-party works and trademarks belong to their respective owners.",
-  "ownership_notice": "Static Line uses assets from the following games. You must own all four on Steam to play.",
+  "ownership_notice": "You must own all four games on Steam to play Static Line.",
   "version": "0.2.2",
   "credits": [
     {
