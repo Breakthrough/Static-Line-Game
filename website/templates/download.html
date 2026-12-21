@@ -17,13 +17,13 @@
         </ul>
         <form id="player-download" autocomplete="off"{% if available %} action="{{ site.release.installer_url }}" method="get"{% endif %}>
           <label class="ownership-check" for="ownership">
-            <input type="checkbox" id="ownership" required aria-describedby="ownership-info{% if not available %} pending{% endif %}"{% if not available %} disabled{% endif %}>
+            <input type="checkbox" id="ownership" required aria-describedby="ownership-info{% if not available %} pending{% endif %}">
             <span>I acknowledge that I own these games.</span>
           </label>
           <div class="hero-actions">
             <button type="submit" class="sl-btn sl-btn-primary" disabled{% if available %} hidden{% else %} aria-describedby="pending"{% endif %}>
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg>
-              Download ZIP{% if available and site.release.installer_size %} <span class="sl-kbd">{{ site.release.installer_size }}</span>{% endif %}
+              {% if available %}Download ZIP{% if site.release.installer_size %} <span class="sl-kbd">{{ site.release.installer_size }}</span>{% endif %}{% else %}Download pending{% endif %}
             </button>
             {% if available %}
             <noscript><button type="submit" class="sl-btn sl-btn-primary">Download ZIP</button></noscript>
@@ -45,7 +45,7 @@
         <p>The installer is unsigned, so Windows can't verify the publisher.</p>
         {% endif %}
         <p><a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Defender SmartScreen</a> may warn about a new build. <a href="#verify">Check the ZIP</a> before running it. If Defender reports a threat, stop and <a href="{{ root }}support/">report it</a>.</p>
-        <p>Planning to stream? <a href="#streaming">Read the music warning</a> before going live.</p>
+        <p>Planning to stream? This alpha contains copyrighted music. Set <a href="#streaming">Music and Radio &amp; Film</a> to 0 before going live.</p>
       </aside>
     </div>
   </section>

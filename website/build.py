@@ -104,7 +104,10 @@ def check_site(output, site):
     for entry in site["changelog"]:
         if f"v{entry['version']}</strong>" not in instructions or f">{entry['label']}</span>" not in instructions:
             errors.append("Missing release history entry for " + entry["version"])
-    if 'id="ownership"' not in instructions or 'I acknowledge that I own these games.' not in instructions:
+    ownership = re.search(r'<input [^>]*id="ownership"[^>]*>', instructions)
+    if not ownership or "disabled" in ownership[0] or "required" not in ownership[0]:
+        errors.append("The required ownership checkbox must remain interactive.")
+    if 'for="ownership"' not in instructions or 'I acknowledge that I own these games.' not in instructions:
         errors.append("Missing game ownership acknowledgement.")
     if site["release"]["status"] != "live" and "/releases/download/" in instructions:
         errors.append("Unpublished release link in the download page.")
