@@ -89,7 +89,7 @@
               <p>You'll need <a href="https://www.7-zip.org/">7-Zip</a>. This skips the desktop shortcut and Windows uninstaller. <a href="#verify">Check the ZIP</a> first.</p>
               <ol>
                 <li>In Steam, install <strong>Source SDK Base 2013 Singleplayer</strong>. Select <strong>Properties &gt; Game Versions &amp; Betas &gt; upcoming</strong>. Wait for updates to finish, then choose <strong>Steam &gt; Exit</strong>.</li>
-                <li>Right-click <code>{{ installer_filename }}</code> and choose <strong>Extract All</strong>. Use 7-Zip to extract <code>game.zip</code> to a temporary folder.</li>
+                <li>Use <strong>Extract All</strong> for the outer <code>{{ installer_filename }}</code> only. Inside the extracted folder, use <strong>7-Zip</strong> to extract <code>game.zip</code> to a temporary folder.</li>
                 <li>Open the folder containing <code>steam.exe</code>. In <code>steamapps</code>, open <code>sourcemods</code> or create it. If a <code>staticline</code> folder already exists, back it up and move it outside <code>sourcemods</code> first.</li>
                 <li>Copy just the extracted <code>staticline</code> folder into <code>sourcemods</code>. Leave <code>manifest.json</code> behind. Check that <code>steamapps\sourcemods\staticline\gameinfo.txt</code> exists.</li>
                 <li>Restart Steam and launch <strong>Static Line</strong> from your Library.</li>
@@ -125,6 +125,8 @@
             <p>The hash must match the SHA-256 below, ignoring capitalization. If it differs, delete the ZIP.</p>
             <code class="file-hash">{{ site.release.sha256 }}</code>
             {% endif %}
+          {% else %}
+            <p>The SHA-256 checksum will appear here when the download opens.</p>
           {% endif %}
           <p>Keep Windows protection enabled. If you're unsure about a warning, stop and <a href="{{ root }}support/">ask for help</a>.</p>
         </section>

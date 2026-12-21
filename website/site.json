@@ -11,14 +11,14 @@
   "release": {
     "status": "pending",
     "status_label": "PUBLIC ALPHA",
-    "status_note": "We're testing the Windows alpha. Downloads are closed for now.",
+    "status_note": "The Windows alpha will be available here after testing.",
     "installer_filename": "StaticLine-{version}.zip",
     "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
     "installer_size": "",
     "verified_publisher": "",
     "sha256": ""
   },
-  "streaming": "This alpha contains copyrighted music and is not streamer-safe. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and check your stream audio. Muting these controls does not guarantee copyright clearance.",
+  "streaming": "This alpha contains copyrighted music and is not streamer-safe. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream audio. These settings don't guarantee copyright clearance.",
   "trailer": {
     "mode": "local",
     "duration": "0:30",
