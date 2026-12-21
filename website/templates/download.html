@@ -8,6 +8,7 @@
         <h1 id="main-content" tabindex="-1">{{ setup_label }}</h1>
         {% if site.release.status == 'live' %}
           <p class="release-summary">{{ site.release.status_label }} v{{ version }} &middot; Windows 10 or 11 (64-bit)</p>
+          <p>You'll need to own <a href="#games">four games on Steam</a>. They can stay uninstalled. Setup helps you install <a href="https://store.steampowered.com/about/">Steam</a> and the free Source SDK (about 8 GB).</p>
           <div class="hero-actions">
             <a class="sl-btn sl-btn-primary" href="{{ site.release.installer_url }}">
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg>
@@ -15,16 +16,15 @@
             </a>
             <a class="sl-btn sl-btn-ghost" href="#setup">How to install</a>
           </div>
-          <p class="package-name"><code>{{ installer_filename }}</code> &middot; <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">Release notes</a></p>
+          <p class="package-name"><code>{{ installer_filename }}</code> &middot; <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">GitHub release notes</a></p>
         {% else %}
           <p>{{ site.release.status_note }}</p>
         {% endif %}
-        <p>You'll need Steam and <a href="#games">four games on your account</a>. The mod and the Source SDK are free.</p>
       </div>
 
       <aside class="release-notices" aria-label="Before you play">
         <h2>Windows security</h2>
-        <p>The installer is unsigned. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Defender SmartScreen</a> may show a warning. <a href="#verify">Check the ZIP</a> before running it. If Defender reports a threat, stop and <a href="{{ root }}support/">report it</a>.</p>
+        <p>The installer is unsigned, so Windows can't verify the publisher. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Defender SmartScreen</a> may show a warning. <a href="#verify">Check the ZIP</a> before running it. If Defender reports a threat, stop and <a href="{{ root }}support/">report it</a>.</p>
         <h2 id="streaming">Streaming on Twitch</h2>
         <p>{{ site.streaming }}</p>
       </aside>
@@ -38,7 +38,7 @@
         <ol class="install-steps">
           <li>
             <h3>Extract the entire ZIP</h3>
-            <p>Open <strong>Downloads</strong> in File Explorer. Right-click <code>{{ installer_filename }}</code>, choose <strong>Extract All</strong>, then <strong>Extract</strong>.</p>
+            <p>Open <strong>Downloads</strong> in File Explorer. Right-click <code>{{ installer_filename }}</code>, choose <strong>Extract All</strong>, then <strong>Extract</strong>. Running the installer inside the ZIP preview won't work.</p>
           </li>
           <li>
             <h3>Run the installer</h3>
@@ -47,7 +47,7 @@
           <li>
             <h3>Set up the Source SDK</h3>
             <p>The installer checks for <strong>Source SDK Base 2013 Singleplayer</strong>, the free software that runs the game. If prompted, choose <strong>Install it in Steam</strong> (about 8 GB).</p>
-            <p>If the installer asks for a different version, choose <strong>Open the SDK properties</strong>. In Steam, select <strong>Betas</strong>, choose <code>upcoming</code> and wait for the download to finish.</p>
+            <p>If the installer asks for a different version, choose <strong>Open the SDK properties</strong>. In Steam, select <strong>Betas</strong>, choose <code>upcoming</code> and wait for Steam's <strong>Downloads</strong> page to show the update is complete.</p>
           </li>
           <li>
             <h3>Start the campaign</h3>
@@ -67,7 +67,7 @@
         <section id="verify" class="verify-zip" aria-labelledby="verify-heading">
           <h2 id="verify-heading">Check the ZIP</h2>
           {% if site.release.status == 'live' %}
-            <p>Get <code>{{ installer_filename }}</code> from the <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">official GitHub release</a>. Choose the Windows ZIP under <strong>Assets</strong>. The source archives do not contain the game.</p>
+            <p>The <strong>Download ZIP</strong> button gets <code>{{ installer_filename }}</code> directly from the <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">official GitHub release</a>. On GitHub, choose that file under <strong>Assets</strong>. The source archives do not contain the game.</p>
             {% if site.release.sha256 %}
             <p>Open PowerShell in the folder with the original ZIP. Run this <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">file hash command</a>.</p>
             <div class="cmd-inline">

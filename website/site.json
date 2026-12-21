@@ -18,7 +18,7 @@
     "installer_size": "",
     "sha256": ""
   },
-  "streaming": "This alpha is not streamer-safe. It includes copyrighted music. Before streaming on Twitch, open Settings > Audio, set both Music and Radio & Film to 0 and check your stream mix. These settings do not guarantee copyright clearance.",
+  "streaming": "This alpha is not streamer-safe. It includes copyrighted music. Before streaming on Twitch, open Settings > Audio. Set Music and Radio & Film to 0, select Apply and check your stream mix. These settings do not guarantee copyright clearance.",
   "trailer": {
     "mode": "local",
     "duration": "0:30",

@@ -2,7 +2,7 @@
 <ul class="game-links">
   {% for entry in site.game_credits %}
     <li>
-      <a href="{{ entry.url }}" rel="noopener noreferrer">{{ entry.game }}<span aria-hidden="true"> &nearr;</span></a>
+      <a href="{{ entry.url }}" rel="noopener noreferrer">{{ entry.game }}<span class="visually-hidden"> on Steam</span><span aria-hidden="true"> &nearr;</span></a>
       <span>{{ entry.studio }}</span>
     </li>
   {% endfor %}

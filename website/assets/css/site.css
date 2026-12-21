@@ -734,7 +734,6 @@
   }
 
   .header-inner > * {
-    flex-shrink: 0;
     white-space: nowrap;
   }
 
@@ -744,6 +743,7 @@
 
   .site-brand {
     display: inline-flex;
+    min-inline-size: 0;
     align-items: center;
     gap: 0.85rem;
     text-decoration: none;
@@ -780,6 +780,7 @@
   .site-nav {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 0.65rem;
   }
 
@@ -802,8 +803,12 @@
     color: var(--sl-dark);
   }
 
+  .nav-cta[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
   .menu-button {
-    order: 1;
     anchor-name: --menu-button;
     display: inline-flex;
     align-items: center;
@@ -859,7 +864,22 @@
     }
   }
 
+  @media (max-width: 19rem) {
+    .site-brand img {
+      display: block;
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+    .site-brand-label {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      overflow: hidden;
+    }
+  }
+
   .site-menu {
+    display: none;
     position: fixed;
     inset: auto;
     /* Fallback offset before anchor(); unsupported browsers keep this */
@@ -879,21 +899,15 @@
     overflow: auto;
   }
 
-  .site-menu:is(:popover-open, .\:popover-open) {
+  .site-menu:is(:popover-open, .menu-open) {
     display: grid;
     gap: 0.25rem;
-  }
-
-  @supports not selector(:popover-open) {
-    .site-menu:not(.\:popover-open) {
-      display: none;
-    }
   }
 
   .site-menu a {
     display: flex;
     align-items: center;
-    min-block-size: 2.6rem;
+    min-block-size: 2.75rem;
     padding: 0.45rem 0.85rem;
     color: var(--text-body);
     font-weight: 600;
@@ -915,6 +929,10 @@
   }
 
   .site-header.is-wide {
+    .site-brand {
+      flex-shrink: 0;
+      min-inline-size: max-content;
+    }
     .menu-button {
       display: none;
     }
@@ -944,7 +962,6 @@
       border-block-end: 2px solid var(--accent-primary);
       background: transparent;
     }
-
   }
 
   /* Architectural Panels & Cards */
@@ -1027,7 +1044,7 @@
   }
 
   .release-summary {
-    margin-block-end: 1.5rem;
+    margin-block-end: 0.75rem;
     color: var(--text-primary);
     font-size: clamp(1rem, 2vw, 1.18rem);
   }

@@ -66,7 +66,29 @@
   function initNavbar(header) {
     const inner = header.querySelector(".header-inner");
     const menu = header.querySelector(".site-menu");
-    if (!inner || !menu) return;
+    const button = header.querySelector(".menu-button");
+    if (!inner || !menu || !button) return;
+    const nativePopover = typeof menu.showPopover === "function";
+    if (!nativePopover) {
+      const toggle = open => {
+        menu.classList.toggle("menu-open", open);
+        button.setAttribute("aria-expanded", String(open));
+      };
+      toggle(false);
+      button.addEventListener("click", () => toggle(!menu.classList.contains("menu-open")));
+      document.addEventListener("click", event => {
+        if (!button.contains(event.target)) toggle(false);
+      });
+      header.addEventListener("focusout", event => {
+        if (!header.contains(event.relatedTarget)) toggle(false);
+      });
+      header.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.classList.contains("menu-open")) {
+          toggle(false);
+          button.focus();
+        }
+      });
+    }
 
     let lastCollapsedWidth = 0;
 
@@ -74,7 +96,7 @@
       const wasWide = header.classList.contains("is-wide");
       if (!wasWide && inner.clientWidth <= lastCollapsedWidth) return;
 
-      const wasOpen = !wasWide && menu.matches(":popover-open");
+      const wasOpen = !wasWide && nativePopover && menu.matches(":popover-open");
       header.classList.add("is-measuring");
       header.classList.add("is-wide");
       menu.removeAttribute("popover");
@@ -82,7 +104,7 @@
       const fits = inner.scrollWidth <= inner.clientWidth + 1;
       if (!fits) {
         header.classList.remove("is-wide");
-        menu.setAttribute("popover", "auto");
+        if (nativePopover) menu.setAttribute("popover", "auto");
         lastCollapsedWidth = inner.clientWidth;
         if (wasOpen && typeof menu.showPopover === "function") {
           try {
@@ -91,6 +113,10 @@
         }
       } else {
         lastCollapsedWidth = 0;
+        if (!nativePopover) {
+          menu.classList.remove("menu-open");
+          button.setAttribute("aria-expanded", "false");
+        }
       }
 
       requestAnimationFrame(() => header.classList.remove("is-measuring"));
