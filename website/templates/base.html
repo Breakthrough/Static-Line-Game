@@ -1,4 +1,4 @@
-{% set setup_label = 'Download & setup' if site.release.status == 'live' else 'Release & setup' %}
+{% set setup_label = 'Download & install' if site.release.status == 'live' else 'Release & setup' %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,8 +50,8 @@
           <li><a href="{{ root or './' }}#screenshots">Screenshots</a></li>
           <li><a href="{{ root }}support/"{% if nav_key == 'support' %} aria-current="page"{% endif %}>Support</a></li>
           <li><a href="{{ root }}credits/"{% if nav_key == 'credits' %} aria-current="page"{% endif %}>Credits &amp; Press</a></li>
-          <li><a class="nav-cta" href="{{ root }}download/"{% if nav_key == 'download' %} aria-current="page"{% endif %}>{{ 'Download' if site.release.status == 'live' else 'Requirements' }}</a></li>
         </ul>
+        <a class="nav-cta" href="{{ root }}download/"{% if nav_key == 'download' %} aria-current="page"{% endif %}>{{ 'Download' if site.release.status == 'live' else 'Requirements' }}</a>
       </nav>
     </div>
   </header>

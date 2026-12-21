@@ -19,8 +19,6 @@ def build(output):
     base = site["site_url"].rstrip("/")
     if not base.startswith("https://"):
         raise ValueError("An HTTPS site URL is required.")
-    if site["release"]["status"] == "live" and not site["release"]["installer_url"].startswith("https://"):
-        raise ValueError("Set the installer URL before enabling downloads.")
     if any(set(row) != {"label", "title", "detail"} for row in site["credits"]):
         raise ValueError("Unexpected credit fields.")
 
@@ -91,6 +89,14 @@ def check_site(output, site):
                 parsed.fragment and parsed.fragment not in pages.get(target, set())):
             errors.append(f"Broken link from {page.relative_to(output)} to {href}")
     credits = unescape((output / "credits/index.html").read_text(encoding="ascii"))
+    download = output / "download/index.html"
+    if site["release"]["status"] == "live":
+        if (download, site["release"]["installer_url"]) not in links:
+            errors.append("Missing Windows ZIP link on the download page.")
+        instructions = unescape(download.read_text(encoding="ascii"))
+        for required in ("Install Static Line.exe", "game.zip", "SmartScreen", site["streaming"], site["release"]["sha256"]):
+            if required not in instructions:
+                errors.append("Incomplete download instructions: " + required)
     for row in site["credits"]:
         if any(text not in credits for text in row.values()):
             errors.append("Missing closing credit: " + row["title"])

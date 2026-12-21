@@ -1,10 +1,25 @@
 """Render Static Line web pages and credits from public project data."""
 
+import re
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
+
+
+def validate_release(site, version):
+    release = site["release"]
+    if release["status"] != "live":
+        return
+    filename = release["installer_filename"].format(version=version)
+    if not re.fullmatch(r"StaticLine-[0-9A-Za-z._-]+\.zip", filename):
+        raise ValueError("Unexpected Windows package filename.")
+    expected = f"https://github.com/Breakthrough/Static-Line-Game/releases/download/v{version}/{filename}"
+    if release["installer_url"] != expected:
+        raise ValueError("The installer URL must match the public release tag and ZIP filename.")
+    if release["sha256"] and not re.fullmatch(r"[a-fA-F0-9]{64}", release["sha256"]):
+        raise ValueError("Invalid SHA-256 for the Windows ZIP.")
 
 
 def credit_groups(rows):
@@ -49,6 +64,11 @@ Requirements: Steam, Source SDK Base 2013 Singleplayer (upcoming branch)
               and ownership of the games listed below.
 
 {site['release']['status_note']}
+{site['site_url'].rstrip('/')}/download/
+
+STREAMING
+---------
+{site['streaming']}
 
 OFFICIAL SPOILER-FREE SYNOPSIS
 ------------------------------
@@ -90,6 +110,7 @@ def format_size(num_bytes: int) -> str:
 
 
 def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, private_mode=False):
+    validate_release(site, version)
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=True,
@@ -99,7 +120,6 @@ def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, 
     )
 
     installer_filename = site["release"]["installer_filename"].format(version=version)
-    portable_filename = site["release"]["portable_filename"].format(version=version)
 
     pages = [
         {
@@ -117,8 +137,8 @@ def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, 
             "root": "../",
             "slug": "download/",
             "nav_key": "download",
-            "page_title": f"Release & Setup | {site['title']}",
-            "page_description": f"Release status, system requirements and setup instructions for {site['title']} on Windows.",
+            "page_title": f"Download & install | {site['title']}",
+            "page_description": f"Download the Windows alpha of {site['title']}. Check the required Steam games and follow the installation steps.",
         },
         {
             "template": "support.html",
@@ -166,7 +186,6 @@ def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, 
             og_image_url=og_image,
             canonical_url=canonical,
             installer_filename=installer_filename,
-            portable_filename=portable_filename,
             press_kit_size=format_size(press_bytes),
         )
         page["out"].parent.mkdir(parents=True, exist_ok=True)

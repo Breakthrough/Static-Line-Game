@@ -23,7 +23,7 @@
         <p class="hero-synopsis">{{ site.synopsis }}</p>
         <div class="hero-actions">
           {% if site.release.status == 'live' %}
-            <a class="sl-btn sl-btn-primary" href="{{ root }}download/">Download <span class="sl-kbd">v{{ version }}</span></a>
+            <a class="sl-btn sl-btn-primary" href="{{ root }}download/">Download alpha <span class="sl-kbd">v{{ version }}</span></a>
           {% endif %}
           {% if show_trailer %}
             <button id="trailer" type="button" class="sl-btn {{ 'sl-btn-ghost' if site.release.status == 'live' else 'sl-btn-primary' }}" command="show-modal" commandfor="trailer-dialog">
@@ -31,7 +31,9 @@
               Watch teaser <span class="sl-kbd">{{ site.trailer.duration }}</span>
             </button>
           {% endif %}
-          <a class="sl-btn {{ 'sl-btn-ghost' if show_trailer or site.release.status == 'live' else 'sl-btn-primary' }}" href="#screenshots">Screenshots</a>
+          {% if site.release.status != 'live' or not show_trailer %}
+            <a class="sl-btn sl-btn-ghost" href="#screenshots">Screenshots</a>
+          {% endif %}
         </div>
       </div>
     </div>

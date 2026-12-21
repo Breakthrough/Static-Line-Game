@@ -18,6 +18,7 @@ Open [the local preview](http://127.0.0.1:8080/). The build checks links and the
 ## Updating the site
 
 - Edit `site.json` for the release status, community invite, screenshots and credits. The press kit uses the same credits as the web page.
+- For a new Windows release, check the uploaded player ZIP against the tested copy. Update `version`, `release.installer_url`, `release.installer_size` and `release.sha256` together. The checksum covers the complete download, including the installer. Run the preview checks before pushing to `gh-pages`.
 - Keep the full-resolution stills and logos in `press/` and web assets in `assets/`. Include the font license notices when updating fonts.
 - The workflow checks filenames and ASCII text, including captions and text in ZIPs. Images, fonts and video keep their binary formats.
 - A push to `gh-pages` builds and deploys the public site through GitHub Actions. Pull requests run the checks without publishing. To rebuild manually, select `gh-pages` when running the workflow.

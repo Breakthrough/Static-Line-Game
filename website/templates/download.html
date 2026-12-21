@@ -1,197 +1,89 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="sub-hero">
-    <div class="container">
-      <div class="sl-eyebrow">{{ site.title }}</div>
-      <h1 id="main-content" tabindex="-1">{{ setup_label }}</h1>
-      <ul class="sl-meta-row">
-        {% if site.release.status == 'live' %}<li>Build v{{ version }}</li>{% endif %}
-        <li>{{ site.release.status_label }}</li>
-        <li>Windows 10 / 11</li>
-        <li>Source SDK 2013 SP (Free)</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="games" class="section-compact" aria-labelledby="games-heading">
-    <div class="container two-col">
+  <section class="sub-hero download-hero">
+    <div class="container install-layout">
       <div>
-        <div class="sl-num-eyebrow"><span class="num">01</span><span>Before you play</span></div>
-        <h2 id="games-heading" class="section-title">Required games</h2>
-        <p>{{ site.release.status_note }}</p>
-        <p>The mod itself is free. You'll also need Windows 10 or 11, Steam and the free Source SDK Base 2013 Singleplayer.</p>
-      </div>
-      <div class="sl-panel sl-panel-accent">
-        {% include "games.html" %}
-      </div>
-    </div>
-  </section>
-
-  {% if site.release.status == 'live' %}
-  <section class="section-compact" aria-labelledby="pkg-heading">
-    <div class="container">
-      <h2 id="pkg-heading" class="section-title">Downloads</h2>
-      <div class="pkg-grid">
-        <article class="pkg-card pkg-card-primary">
-          <div class="pkg-head">
-            <h2>Guided Windows Installer</h2>
-            <span class="sl-tag sl-tag-amber">Recommended</span>
+        <div class="sl-eyebrow">{{ site.title }}</div>
+        <h1 id="main-content" tabindex="-1">{{ setup_label }}</h1>
+        {% if site.release.status == 'live' %}
+          <p class="release-summary">{{ site.release.status_label }} v{{ version }} &middot; Windows 10 or 11 (64-bit)</p>
+          <div class="hero-actions">
+            <a class="sl-btn sl-btn-primary" href="{{ site.release.installer_url }}">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg>
+              Download ZIP{% if site.release.installer_size %} <span class="sl-kbd">{{ site.release.installer_size }}</span>{% endif %}
+            </a>
+            <a class="sl-btn sl-btn-ghost" href="#setup">How to install</a>
           </div>
-          <div class="pkg-meta">
-            <span>Archive: {{ installer_filename }}</span>
-            <span>Size: {{ site.release.installer_size }}</span>
-            <span>Updates preserve saves</span>
-          </div>
-          <p style="margin: 0;">
-            Verifies Steam and Source SDK Base 2013 Singleplayer automatically, guides you to the
-            <code>upcoming</code> beta branch if needed, installs into <code>sourcemods</code>, creates a desktop shortcut,
-            and includes built-in Repair and Uninstall.
-          </p>
-          <div class="pkg-actions">
-            {% if site.release.installer_url %}
-              <a class="sl-btn sl-btn-primary" href="{{ site.release.installer_url }}">
-                <span>Download Installer</span>
-                <kbd class="sl-kbd">v{{ version }}</kbd>
-              </a>
-            {% else %}
-              <button type="button" class="sl-btn" disabled>Download Installer / {{ site.release.status_label }}</button>
-            {% endif %}
-
-            {% if site.release.moddb_url %}
-              <a class="sl-btn" href="{{ site.release.moddb_url }}" rel="noopener noreferrer">Mirror: ModDB</a>
-            {% endif %}
-          </div>
-        </article>
-
-        <article class="pkg-card">
-          <div class="pkg-head">
-            <h2>Portable Archive</h2>
-            <span class="sl-tag">Manual</span>
-          </div>
-          <div class="pkg-meta">
-            <span>Archive: {{ portable_filename }}</span>
-            <span>No installer executable</span>
-          </div>
-          <p style="margin: 0;">
-            Standalone archive containing <code>staticline</code> and Mapbase folders for players who prefer extracting
-            directly into <code>&lt;Steam&gt;\steamapps\sourcemods\</code> and launching through the Steam Library.
-          </p>
-          <div class="pkg-actions">
-            {% if site.release.portable_url %}
-              <a class="sl-btn" href="{{ site.release.portable_url }}">Download Portable Zip</a>
-            {% else %}
-              <button type="button" class="sl-btn" disabled>Portable Archive / {{ site.release.status_label }}</button>
-            {% endif %}
-          </div>
-        </article>
-      </div>
-
-      {% if site.release.sha256 %}
-        <div class="cmd-inline" style="margin-block-start: 1.25rem; padding: 0.8rem 1rem;">
-          <div>
-            <span style="color: var(--accent-primary); margin-inline-end: 0.65rem;">SHA-256</span>
-            <code>{{ site.release.sha256 }}</code>
-          </div>
-          <button type="button" class="sl-btn sl-btn-sm" data-copy="{{ site.release.sha256 }}">
-            <span class="copy-label">Copy Hash</span>
-          </button>
-        </div>
-      {% endif %}
-    </div>
-  </section>
-
-  {% endif %}
-  <section id="setup" class="section-compact section-alt" aria-labelledby="setup-heading">
-    <div class="container">
-      <div class="sl-num-eyebrow"><span class="num">02</span><span>First-Time Setup</span></div>
-      <h2 id="setup-heading" style="margin: 0; font-size: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase;">
-        Installation Steps
-      </h2>
-
-      <ol class="step-grid">
-        <li class="step-card">
-          <div class="sl-num-eyebrow"><span class="num">STEP 01</span><span>Free Runtime</span></div>
-          <h3>Install Source SDK 2013 SP</h3>
-          <p>
-            Install the free <strong>Source SDK Base 2013 Singleplayer</strong> (~8 GB) under Steam Library &rarr; Tools,
-            or run the Steam install command below.
-          </p>
-          <div class="cmd-inline">
-            <code>steam://install/243730</code>
-            <button type="button" class="sl-btn sl-btn-sm" data-copy="steam://install/243730">
-              <span class="copy-label">Copy</span>
-            </button>
-          </div>
-        </li>
-
-        <li class="step-card">
-          <div class="sl-num-eyebrow"><span class="num">STEP 02</span><span>Required Beta</span></div>
-          <h3>Select "upcoming" Branch</h3>
-          <p>
-            In Steam, right-click <strong>Source SDK Base 2013 Singleplayer</strong> &rarr; <strong>Properties &rarr; Betas</strong> &rarr;
-            choose <code>upcoming</code> and wait for Steam to finish updating.
-          </p>
-        </li>
-
-        <li class="step-card">
-          <div class="sl-num-eyebrow"><span class="num">STEP 03</span><span>Install Mod</span></div>
-          <h3>Extract &amp; Run Installer</h3>
-          <p>
-            If you have a copy of the installer, extract the entire archive and run
-            <code>Install Static Line.exe</code>. Follow the setup prompts.
-          </p>
-        </li>
-
-        <li class="step-card">
-          <div class="sl-num-eyebrow"><span class="num">STEP 04</span><span>Launch</span></div>
-          <h3>Play From Desktop Or Steam</h3>
-          <p>
-            Click <strong>Play</strong> in the installer or launch from the desktop shortcut. To also list Static Line in
-            your Steam Library, quit Steam fully (<strong>Steam &rarr; Exit</strong>) and restart Steam.
-          </p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 03 Requirements & Release History -->
-  <section class="section-compact" aria-labelledby="reqs-heading">
-    <div class="container two-col">
-      <div class="sl-panel">
-        <div class="sl-num-eyebrow"><span class="num">03</span><span>System Requirements</span></div>
-        <h2 id="reqs-heading" style="margin: 0 0 0.85rem; font-size: 1.35rem; letter-spacing: 0.08em; text-transform: uppercase;">
-          Prerequisites
-        </h2>
-        <ul class="req-mini-list">
-          <li><span class="req-check" aria-hidden="true">&#10003;</span>Windows 10 / 11 (64-bit)</li>
-          <li><span class="req-check" aria-hidden="true">&#10003;</span><a href="#games">All four required games on your Steam account</a></li>
-          <li><span class="req-check" aria-hidden="true">&#10003;</span>Source SDK Base 2013 SP (upcoming branch)</li>
-          <li><span class="req-check" aria-hidden="true">&#10003;</span>DirectX 9 compatible graphics or newer</li>
-        </ul>
-      </div>
-
-      <div class="sl-panel">
-        <div class="sl-num-eyebrow"><span class="num">04</span><span>Release Notes</span></div>
-        <h2 style="margin: 0 0 0.85rem; font-size: 1.35rem; letter-spacing: 0.08em; text-transform: uppercase;">
-          Build History
-        </h2>
-        {% if site.release.status != 'live' %}
-          <p>Work on the next build includes animated cast portraits, a new <a href="{{ root }}credits/#roll">closing sequence</a> and a separate Radio &amp; Film volume control.</p>
+          <p class="package-name"><code>{{ installer_filename }}</code> &middot; <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">Release notes</a></p>
+        {% else %}
+          <p>{{ site.release.status_note }}</p>
         {% endif %}
-        {% for entry in site.changelog %}
-          <div style="padding-block: 0.65rem; border-block-start: 1px solid var(--border-subtle);">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-block-end: 0.35rem;">
-              <strong style="color: var(--text-primary);">v{{ entry.version }}</strong>
-              <span class="sl-tag">{{ entry.label }}</span>
-            </div>
-            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">{{ entry.summary }}</p>
-          </div>
-        {% endfor %}
-        <div style="margin-block-start: 1rem;">
-          <a class="sl-btn" href="{{ root }}support/">Need Help? Visit Support &amp; FAQ</a>
-        </div>
+        <p>You'll need Steam and <a href="#games">four games on your account</a>. The mod and the Source SDK are free.</p>
       </div>
+
+      <aside class="release-notices" aria-label="Before you play">
+        <h2>Windows security</h2>
+        <p>The installer is unsigned. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Defender SmartScreen</a> may show a warning. <a href="#verify">Check the ZIP</a> before running it. If Defender reports a threat, stop and <a href="{{ root }}support/">report it</a>.</p>
+        <h2 id="streaming">Streaming on Twitch</h2>
+        <p>{{ site.streaming }}</p>
+      </aside>
     </div>
   </section>
+
+  <div class="section-compact">
+    <div class="container install-layout">
+      <section id="setup" aria-labelledby="setup-heading">
+        <h2 id="setup-heading" class="section-title">How to install</h2>
+        <ol class="install-steps">
+          <li>
+            <h3>Extract the entire ZIP</h3>
+            <p>Open <strong>Downloads</strong> in File Explorer. Right-click <code>{{ installer_filename }}</code>, choose <strong>Extract All</strong>, then <strong>Extract</strong>.</p>
+          </li>
+          <li>
+            <h3>Run the installer</h3>
+            <p>Open the extracted folder. Double-click <strong>Install Static Line.exe</strong> (Windows may hide the .exe). Leave <code>game.zip</code> unopened beside it. Sign in to Steam if prompted.</p>
+          </li>
+          <li>
+            <h3>Set up the Source SDK</h3>
+            <p>The installer checks for <strong>Source SDK Base 2013 Singleplayer</strong>, the free software that runs the game. If prompted, choose <strong>Install it in Steam</strong> (about 8 GB).</p>
+            <p>If the installer asks for a different version, choose <strong>Open the SDK properties</strong>. In Steam, select <strong>Betas</strong>, choose <code>upcoming</code> and wait for the download to finish.</p>
+          </li>
+          <li>
+            <h3>Start the campaign</h3>
+            <p>Return to the installer. Choose <strong>Install</strong>, then <strong>Play</strong>. In the game, select <strong>New Game &gt; Prologue</strong>. Next time, use the desktop shortcut.</p>
+          </li>
+        </ol>
+        <p>Need help? See <a href="{{ root }}support/">troubleshooting</a>, <a href="{{ root }}support/#controls">controls</a> or <a href="{{ site.community.discord_url }}">ask on Discord</a>.</p>
+      </section>
+
+      <div>
+        <section id="games" class="sl-panel sl-panel-accent" aria-labelledby="games-heading">
+          <h2 id="games-heading" class="section-title">Required games</h2>
+          {% include "games.html" %}
+          <p>You'll also need Windows 10 or 11 (64-bit) and a DirectX 9 compatible graphics card or newer.</p>
+        </section>
+
+        <section id="verify" class="verify-zip" aria-labelledby="verify-heading">
+          <h2 id="verify-heading">Check the ZIP</h2>
+          {% if site.release.status == 'live' %}
+            <p>Get <code>{{ installer_filename }}</code> from the <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}">official GitHub release</a>. Choose the Windows ZIP under <strong>Assets</strong>. The source archives do not contain the game.</p>
+            {% if site.release.sha256 %}
+            <p>Open PowerShell in the folder with the original ZIP. Run this <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">file hash command</a>.</p>
+            <div class="cmd-inline">
+              {% set command = '(Get-FileHash ' ~ installer_filename ~ ' -Algorithm SHA256).Hash' %}
+              <code>{{ command }}</code>
+              <button type="button" class="sl-btn sl-btn-sm" data-copy="{{ command }}">
+                <span class="copy-label" aria-live="polite">Copy command</span>
+              </button>
+            </div>
+            <p>The hash must match the SHA-256 below, ignoring capitalization. If it differs, delete the ZIP.</p>
+            <code class="file-hash">{{ site.release.sha256 }}</code>
+            {% endif %}
+          {% endif %}
+          <p>Keep Windows protection enabled. If you're unsure about a warning, stop and <a href="{{ root }}support/">ask for help</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
 {% endblock %}

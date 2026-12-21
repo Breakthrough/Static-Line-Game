@@ -451,20 +451,11 @@
     margin-block-start: 2rem;
   }
 
-  .pkg-grid {
+  .install-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    gap: 1.25rem;
-    margin-block-start: 1.25rem;
-  }
-
-  .step-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 1.25rem 0 0;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: start;
   }
 
   .two-col {
@@ -486,6 +477,7 @@
   }
 
   @media (max-width: 54rem) {
+    .install-layout,
     .two-col,
     .cta-band {
       grid-template-columns: minmax(0, 1fr);
@@ -650,6 +642,7 @@
   /* Buttons (supports real disabled / coming-soon state clearly via border + opacity + label) */
   .sl-btn {
     display: inline-flex;
+    text-align: center;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
@@ -784,26 +777,38 @@
     text-transform: uppercase;
   }
 
-  @media (max-width: 24rem) {
-    .header-inner { gap: 0.5rem; }
-    .site-brand { gap: 0.5rem; }
-    .site-brand-label { padding-inline-start: 0.5rem; }
-    .site-brand-title { font-size: 0.93rem; }
-    .site-brand img { inline-size: 2rem; block-size: 2rem; }
-    .menu-button { padding-inline: 0.55rem; }
-  }
-
   .site-nav {
     display: flex;
     align-items: center;
+    gap: 0.65rem;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+    background: var(--accent-primary);
+    color: var(--sl-dark);
+    font-weight: 600;
+    font-size: 0.86rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-primary-hover);
+    color: var(--sl-dark);
   }
 
   .menu-button {
+    order: 1;
     anchor-name: --menu-button;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    min-block-size: 2.5rem;
+    min-block-size: 2.75rem;
     padding: 0.45rem 0.9rem;
     border: 1px solid var(--border-strong);
     background: var(--bg-control);
@@ -813,6 +818,45 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
+  }
+
+  @media (max-width: 34rem) {
+    .header-inner, .site-nav {
+      gap: 0.5rem;
+    }
+    .site-brand {
+      gap: 0.5rem;
+    }
+    .site-brand-label {
+      padding-inline-start: 0.5rem;
+    }
+    .site-brand-title {
+      font-size: 0.87rem;
+      letter-spacing: 0.08em;
+    }
+    .menu-button {
+      inline-size: 2.75rem;
+      padding: 0;
+      justify-content: center;
+    }
+    .menu-button span {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+    .nav-cta {
+      padding-inline: 0.7rem;
+      letter-spacing: 0.06em;
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .site-brand img {
+      display: none;
+    }
   }
 
   .site-menu {
@@ -901,23 +945,6 @@
       background: transparent;
     }
 
-    .site-menu a.nav-cta {
-      margin-inline-start: 0.65rem;
-      background: var(--accent-primary);
-      color: var(--sl-dark);
-      padding-inline: 1.05rem;
-    }
-
-    .site-menu a.nav-cta:hover {
-      background: var(--accent-primary-hover);
-      color: var(--sl-dark);
-    }
-
-    .site-menu a.nav-cta[aria-current="page"] {
-      background: var(--accent-primary);
-      color: var(--sl-dark);
-      border-block-end: 2px solid var(--text-primary);
-    }
   }
 
   /* Architectural Panels & Cards */
@@ -972,8 +999,7 @@
     text-transform: uppercase;
   }
 
-  .pillar-card,
-  .step-card {
+  .pillar-card {
     display: grid;
     grid-template-rows: auto auto 1fr;
     gap: 0.45rem;
@@ -982,71 +1008,79 @@
     background: var(--bg-surface);
   }
 
-  .step-card {
-    border-block-start: 2px solid var(--border-strong);
-  }
-
-  .pillar-card h3,
-  .step-card h3 {
+  .pillar-card h3 {
     margin: 0;
     font-size: 1.02rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  .pillar-card p,
-  .step-card p {
+  .pillar-card p {
     margin: 0;
+    font-size: 1rem;
+    color: var(--text-body);
+  }
+
+  .download-hero h1 {
+    font-size: clamp(1.5rem, 4vw, 2.85rem);
+    letter-spacing: 0.04em;
+  }
+
+  .release-summary {
+    margin-block-end: 1.5rem;
+    color: var(--text-primary);
+    font-size: clamp(1rem, 2vw, 1.18rem);
+  }
+
+  .package-name {
+    margin-block: 0.85rem;
     font-size: 0.92rem;
     color: var(--text-muted);
   }
 
-  .pkg-card {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 0.85rem;
-    padding: 1.5rem;
-    border: 1px solid var(--border-strong);
-    background: var(--sl-drawer);
+  .install-layout p:last-child {
+    margin-block-end: 0;
   }
 
-  .pkg-card-primary {
-    border-block-start: 3px solid var(--accent-primary);
+  .release-notices {
+    border-inline-start: 2px solid var(--accent-primary);
+    padding-inline-start: clamp(1rem, 2vw, 1.5rem);
   }
 
-  .pkg-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
+  .release-notices h2, .verify-zip h2, .install-steps h3 {
+    font-size: 1.2rem;
+    margin-block-end: 0.45rem;
   }
 
-  .pkg-head h2 {
-    margin: 0;
-    font-size: 1.28rem;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+  .release-notices h2 {
+    color: var(--accent-primary);
   }
 
-  .pkg-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem 1.15rem;
-    padding: 0.65rem 0.85rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--sl-recess);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-muted);
+  .install-steps {
+    padding-inline-start: 2.4rem;
+    margin-block: 1.5rem;
+    max-inline-size: 62ch;
+    list-style-type: decimal-leading-zero;
   }
 
-  .pkg-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    padding-block-start: 0.45rem;
+  .install-steps li {
+    padding-inline-start: 0.75rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .install-steps li::marker {
+    font: 1.05rem var(--font-mono);
+    color: var(--accent-primary);
+  }
+
+  .verify-zip {
+    margin-block-start: 1.75rem;
+  }
+
+  .file-hash {
+    display: block;
+    font-size: 0.9rem;
+    margin-block-end: 1rem;
   }
 
   .cmd-inline {
@@ -1055,7 +1089,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    margin-block-start: 0.75rem;
+    margin-block: 0.75rem;
     padding: 0.5rem 0.7rem;
     border: 1px solid var(--border-strong);
     background: var(--sl-recess);
@@ -1393,7 +1427,12 @@
     }
 
     table.sl-table thead {
-      display: none;
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
     }
 
     table.sl-table tr {
@@ -1431,6 +1470,8 @@
   /* Native Accordion (<details> + <summary>, modern-web-guidance: accordion) */
   .sl-accordion {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     gap: 0.5rem;
   }
 
@@ -1508,7 +1549,20 @@
   .sl-accordion-body {
     padding: 0 1.25rem 1.15rem 2.55rem;
     color: var(--text-body);
-    font-size: 0.95rem;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 30rem) {
+    .sl-accordion-body {
+      padding-inline: 1rem;
+    }
+    .credit-block .sl-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+    }
+    .credit-block .sl-eyebrow::before {
+      inline-size: 1rem;
+    }
   }
 
   .sl-accordion-body p:last-child {
@@ -1597,8 +1651,7 @@
   .sl-shot-trigger,
   .site-menu,
   dialog.sl-dialog,
-  .pkg-card,
-  .step-card,
+  .nav-cta,
   .pillar-card,
   .era-card {
     border: 2px solid CanvasText;

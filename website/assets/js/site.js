@@ -286,7 +286,7 @@
     initCarousel(carousel);
   }
 
-  // 7. Copy-to-Clipboard buttons (Steam install URI / SHA-256)
+  // 7. Copy the ZIP verification command.
   document.addEventListener("click", async (event) => {
     const btn = event.target.closest("[data-copy]");
     if (!btn) return;

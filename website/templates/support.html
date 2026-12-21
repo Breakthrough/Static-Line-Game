@@ -20,7 +20,7 @@
       <aside class="sl-panel sl-panel-accent">
         <div class="sl-num-eyebrow"><span class="num">01</span><span>Playtesting</span></div>
         <h2 id="community-heading" class="section-title">Report a problem</h2>
-        <p>Check the <a href="{{ root }}download/#games">requirements and setup guide</a> first. If the problem continues, note the steps that trigger it.</p>
+        <p>Check the <a href="{{ root }}download/#setup">installation steps</a> and <a href="{{ root }}download/#games">required games</a> first. If the problem continues, note the steps that trigger it.</p>
         {% if site.community.discord_url or site.community.bug_url %}
           <div class="hero-actions">
             {% if site.community.discord_url %}
@@ -52,6 +52,20 @@
           <div class="sl-accordion-body">
             {% include "games.html" %}
             <p>Install the free <strong>Source SDK Base 2013 Singleplayer</strong> from Steam and choose the <code>upcoming</code> beta branch.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I stream Static Line on Twitch?</summary>
+          <div class="sl-accordion-body">
+            <p>{{ site.streaming }}</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Why did Windows warn me about the installer?</summary>
+          <div class="sl-accordion-body">
+            <p>The installer is unsigned. Microsoft Defender SmartScreen may flag it as unrecognized. <a href="{{ root }}download/#verify">Check the original ZIP</a> before running anything. If Defender detects a threat or you are unsure, stop and report the warning on Discord. Keep your security settings enabled.</p>
           </div>
         </details>
 
