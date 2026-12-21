@@ -3,28 +3,28 @@
 /* Self-hosted OFL fonts */
 @font-face {
   font-family: "Jost";
-  src: url("../fonts/Jost-Medium.ttf") format("truetype");
+  src: url("../fonts/Jost-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Jost";
-  src: url("../fonts/Jost-SemiBold.ttf") format("truetype");
+  src: url("../fonts/Jost-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Saira";
-  src: url("../fonts/Saira-SemiBold.ttf") format("truetype");
+  src: url("../fonts/Saira-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -1049,6 +1049,60 @@
     font-size: clamp(1rem, 2vw, 1.18rem);
   }
 
+  .ownership-check {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-block-size: 3rem;
+    cursor: pointer;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .ownership-check input {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent-primary);
+    cursor: inherit;
+  }
+
+  .ownership-check:has(:disabled) { cursor: default; }
+  .download-hero .hero-actions { margin-block-start: 0.65rem; }
+  .download-hero .sl-btn[hidden] { display: none; }
+
+  .download-games {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0 1rem;
+    padding: 0;
+    margin-block-end: 0.25rem;
+    list-style: none;
+  }
+
+  .download-games a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    min-block-size: 2.75rem;
+  }
+
+  .download-games li {
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .steam-example { margin: 1rem 0 0; }
+  .steam-example figcaption { margin-block-start: 0.35rem; color: var(--text-muted); }
+  .manual-install { margin-block: 1.5rem; }
+  .manual-install ol { padding-inline-start: 1.3rem; margin-block-end: 0; }
+  .manual-install li + li { margin-block-start: 0.7rem; }
+  .steam-example a { display: inline-block; }
+  .steam-example img {
+    border: 1px solid var(--border-strong);
+    inline-size: min(100%, 32rem);
+    margin-block-end: 0.45rem;
+  }
+
   .package-name {
     margin-block: 0.85rem;
     font-size: 0.92rem;
@@ -1064,7 +1118,18 @@
     padding-inline-start: clamp(1rem, 2vw, 1.5rem);
   }
 
-  .release-notices h2, .verify-zip h2, .install-steps h3 {
+  #history { margin-block-start: 1.75rem; }
+  #history ul { list-style: none; margin: 0; padding: 0; }
+  #history li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .release-notices h2, .verify-zip h2, .install-steps h3, #history h2 {
     font-size: 1.2rem;
     margin-block-end: 0.45rem;
   }
@@ -1584,29 +1649,6 @@
 
   .sl-accordion-body p:last-child {
     margin-block-end: 0;
-  }
-
-  /* Press Kit Preview Strip */
-  .press-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 1rem;
-    margin-block: 1.25rem;
-  }
-
-  .press-asset-tile {
-    display: grid;
-    place-items: center;
-    gap: 0.65rem;
-    padding: 1.25rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--sl-recess);
-    text-align: center;
-  }
-
-  .press-asset-tile span {
-    font: 0.8rem var(--font-mono);
-    color: var(--text-muted);
   }
 
   /* Footer */

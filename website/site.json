@@ -11,7 +11,7 @@
   ],
   "release": {
     "status": "live",
-    "status_label": "Public alpha",
+    "status_label": "PUBLIC ALPHA",
     "status_note": "Try the free Windows alpha. If you get stuck, tell us which chapter you were playing and what happened.",
     "installer_filename": "StaticLine-{version}.zip",
     "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
@@ -114,18 +114,15 @@
   "changelog": [
     {
       "version": "0.2.2",
-      "label": "Public alpha",
-      "summary": "The first public Windows build includes the campaign, a guided installer and separate volume controls for music and radio or film audio."
+      "label": "PUBLIC ALPHA"
     },
     {
       "version": "0.2.1",
-      "label": "Private playtest",
-      "summary": "The Windows installer now bundles the campaign maps, controller presets and audio in one download for invited players."
+      "label": "PRE-RELEASE"
     },
     {
       "version": "0.2.0",
-      "label": "Pre-Release Milestone",
-      "summary": "Guided Windows installer, Xbox & Steam Input controller support, rebuilt menus and chapter browser, 2.0x supersampling (SSAA), and remastered audio."
+      "label": "PRE-RELEASE"
     }
   ],
   "creator": "Brandon Castellano",

@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from render_site import credit_text, press_facts, render_pages
+from render_site import build_web_fonts, credit_text, press_facts, render_pages
 
 
 HERE = Path(__file__).resolve().parent
@@ -22,7 +22,8 @@ def build(output):
     if any(set(row) != {"label", "title", "detail"} for row in site["credits"]):
         raise ValueError("Unexpected credit fields.")
 
-    shutil.copytree(HERE / "assets", output / "assets")
+    shutil.copytree(HERE / "assets", output / "assets", ignore=shutil.ignore_patterns("*.ttf"))
+    build_web_fonts(HERE / "assets/fonts", output / "assets/fonts")
     shutil.copyfile(HERE / "favicon.ico", output / "favicon.ico")
     (output / ".nojekyll").touch()
     video = output / "assets/video"
@@ -41,7 +42,7 @@ def build(output):
             if path.is_file():
                 archive.write(path, path.relative_to(HERE / "press").as_posix())
 
-    render_pages(output, site, version, base, True, press.stat().st_size)
+    render_pages(output, site, version, base, True)
     errors = check_site(output, site)
     if errors:
         raise ValueError("\n".join(errors))
@@ -61,7 +62,7 @@ def check_site(output, site):
             attr = dict(attrs)
             if attr.get("id"):
                 pages[path].add(attr["id"])
-            for key in ("href", "src", "poster"):
+            for key in ("href", "src", "poster", "action"):
                 if attr.get(key):
                     links.append((path, attr[key]))
             for candidate in attr.get("srcset", "").split(","):
@@ -74,6 +75,8 @@ def check_site(output, site):
         Links().feed(raw)
         if "noindex" in raw or "{{" in raw or "{%" in raw or site["community"]["discord_url"] not in raw:
             errors.append(f"Invalid public output in {path.name}")
+        if "#press" in raw or "press kit" in raw.lower():
+            errors.append(f"Obsolete press kit reference in {path.relative_to(output)}")
     for page, href in links:
         prefix = site["site_url"].rstrip("/") + "/"
         parsed = urlsplit(href.removeprefix(prefix))
@@ -90,10 +93,17 @@ def check_site(output, site):
             errors.append(f"Broken link from {page.relative_to(output)} to {href}")
     credits = unescape((output / "credits/index.html").read_text(encoding="ascii"))
     download = output / "download/index.html"
+    instructions = unescape(download.read_text(encoding="ascii"))
+    for entry in site["changelog"]:
+        if f"v{entry['version']}</strong>" not in instructions or f">{entry['label']}</span>" not in instructions:
+            errors.append("Missing release history entry for " + entry["version"])
+    if 'id="ownership"' not in instructions or 'I acknowledge that I own these games.' not in instructions:
+        errors.append("Missing game ownership acknowledgement.")
+    if site["release"]["status"] != "live" and "/releases/download/" in instructions:
+        errors.append("Unpublished release link in the download page.")
     if site["release"]["status"] == "live":
         if (download, site["release"]["installer_url"]) not in links:
             errors.append("Missing Windows ZIP link on the download page.")
-        instructions = unescape(download.read_text(encoding="ascii"))
         for required in ("Install Static Line.exe", "game.zip", "SmartScreen", site["streaming"], site["release"]["sha256"]):
             if required not in instructions:
                 errors.append("Incomplete download instructions: " + required)

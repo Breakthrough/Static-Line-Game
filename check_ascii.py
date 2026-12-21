@@ -9,7 +9,7 @@ from pathlib import Path
 
 MAGIC = {
     ".jpg": b"\xff\xd8\xff", ".png": b"\x89PNG\r\n\x1a\n", ".ico": b"\0\0\1\0",
-    ".ttf": b"\0\1\0\0", ".webp": b"RIFF", ".mp4": b"ftyp",
+    ".ttf": b"\0\1\0\0", ".woff2": b"wOF2", ".webp": b"RIFF", ".mp4": b"ftyp",
 }
 
 

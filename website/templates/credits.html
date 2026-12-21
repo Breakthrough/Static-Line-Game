@@ -4,11 +4,11 @@
   <section class="sub-hero">
     <div class="container">
       <div class="sl-eyebrow">{{ site.title }}</div>
-      <h1 id="main-content" tabindex="-1">Credits &amp; press kit</h1>
+      <h1 id="main-content" tabindex="-1">Credits</h1>
       <p>Designed, written and programmed by <strong>{{ site.creator }}</strong>.</p>
       <p><strong>Caroline Rose</strong> contributed to the story through character interactions and playtested the game.</p>
       <div class="hero-actions">
-        <a class="sl-btn sl-btn-primary" href="#press">Press kit &darr;</a>
+        <a class="sl-btn sl-btn-primary" href="#roll">Closing credits &darr;</a>
         <a class="sl-btn" href="https://github.com/Breakthrough/Static-Line-Game/blob/main/CREDITS.md">Asset sources</a>
       </div>
     </div>
@@ -19,12 +19,10 @@
       <div>
         <img width="96" height="96" src="{{ root }}assets/img/sl-menu-shield.webp" alt="">
         <h2 id="roll-heading" class="section-title">Closing credits</h2>
-        <p>The cast takes a final bow in a series of animated portraits. As the names roll, the crew gets Car 04 ready for its next trip.</p>
-        <p>Browse the credits by department, including the songs heard on each Sector G station.</p>
       </div>
       <div class="sl-accordion">
         {% for heading, rows in credit_groups.items() %}
-        <details {% if heading == "Score, menu and closing music" %}open{% endif %}>
+        <details>
           <summary>{{ heading }}</summary>
           <div class="sl-accordion-body">
             {% for row in rows %}
@@ -88,33 +86,6 @@
             Library of Congress, Prints and Photographs Division, Farm Security Administration and Office of War Information Collection, LC-USE6-D-004945.</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section id="press" class="section-compact" aria-labelledby="press-heading">
-    <div class="container">
-      <div class="sl-eyebrow">For press and creators</div>
-      <h2 id="press-heading" class="section-title">Press kit</h2>
-      <p class="notice-box">{{ site.streaming }}</p>
-      <p>The kit includes {{ site.screenshots|length + 1 }} spoiler-free 1080p stills, transparent logos, a social preview image and a fact sheet with the synopsis, credits and requirements.</p>
-      <div class="press-preview-grid">
-        <div class="press-asset-tile">
-          <img src="{{ root }}assets/img/sl-menu-shield.webp" width="96" height="96" alt="Static Shield emblem" loading="lazy">
-          <span>Shield / PNG and ICO</span>
-        </div>
-        <div class="press-asset-tile">
-          <img src="{{ root }}assets/img/staticline-wordmark.png" width="320" height="86" alt="Half-Life Static Line wordmark" loading="lazy">
-          <span>Wordmark / PNG</span>
-        </div>
-        <div class="press-asset-tile">
-          <img src="{{ root }}assets/img/og-card.png" width="300" height="158" alt="Social preview featuring the airfield" loading="lazy">
-          <span>Social preview / 1200 x 630</span>
-        </div>
-      </div>
-      <a class="sl-btn sl-btn-primary" href="{{ root }}assets/press/StaticLine-PressKit.zip" download>
-        <span>Download press kit</span>
-        <span class="sl-kbd">{{ press_kit_size }}</span>
-      </a>
     </div>
   </section>
 {% endblock %}

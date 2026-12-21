@@ -2,6 +2,21 @@
   // Half-Life: Static Line - Website Progressive Enhancements
   // Zero external dependencies; feature-detected fallbacks for newly available platform APIs.
 
+  // No account information is collected or sent with the acknowledgement.
+  const download = document.querySelector("#player-download[action]");
+  if (download) {
+    const ownership = download.querySelector("#ownership");
+    const button = download.querySelector('button[type="submit"]');
+    const syncDownload = () => { button.disabled = !ownership.checked; };
+    ownership.addEventListener("change", syncDownload);
+    download.addEventListener("submit", event => {
+      if (!ownership.checked) event.preventDefault();
+    });
+    window.addEventListener("pageshow", syncDownload);
+    syncDownload();
+    button.hidden = false;
+  }
+
   // 1. Invoker Commands fallback (HTMLButtonElement.prototype.commandForElement)
   if (!("commandForElement" in HTMLButtonElement.prototype)) {
     document.addEventListener("click", (event) => {

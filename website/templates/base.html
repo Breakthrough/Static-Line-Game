@@ -1,4 +1,4 @@
-{% set setup_label = 'Download & install' if site.release.status == 'live' else 'Release & setup' %}
+{% set setup_label = 'Download' %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,8 +20,8 @@
   {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
   <link rel="icon" href="{{ root }}favicon.ico">
   <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
-  <link rel="preload" href="{{ root }}assets/fonts/Saira-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="{{ root }}assets/fonts/Jost-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ root }}assets/fonts/Saira-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ root }}assets/fonts/Jost-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ root }}assets/css/site.css">
 </head>
 <body>
@@ -49,9 +49,9 @@
           <li><a href="{{ root or './' }}"{% if nav_key == 'home' %} aria-current="page"{% endif %}>Overview</a></li>
           <li><a href="{{ root or './' }}#screenshots">Screenshots</a></li>
           <li><a href="{{ root }}support/"{% if nav_key == 'support' %} aria-current="page"{% endif %}>Support</a></li>
-          <li><a href="{{ root }}credits/"{% if nav_key == 'credits' %} aria-current="page"{% endif %}>Credits &amp; Press</a></li>
+          <li><a href="{{ root }}credits/"{% if nav_key == 'credits' %} aria-current="page"{% endif %}>Credits</a></li>
         </ul>
-        <a class="nav-cta" href="{{ root }}download/"{% if nav_key == 'download' %} aria-current="page"{% endif %}>{{ 'Download' if site.release.status == 'live' else 'Requirements' }}</a>
+        <a class="nav-cta" href="{{ root }}download/"{% if nav_key == 'download' %} aria-current="page"{% endif %}>Download</a>
       </nav>
     </div>
   </header>
@@ -78,8 +78,7 @@
         <div>
           <div class="footer-heading">Project</div>
           <ul class="footer-list">
-            <li><a href="{{ root }}credits/">Credits &amp; attribution</a></li>
-            <li><a href="{{ root }}credits/#press">Press kit</a></li>
+            <li><a href="{{ root }}credits/">Credits</a></li>
             <li><a href="https://github.com/Breakthrough/Static-Line-Game">Game repository</a></li>
             {% if site.community.discord_url %}
               <li><a href="{{ site.community.discord_url }}" rel="noopener noreferrer">Discord Server</a></li>

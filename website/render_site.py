@@ -3,9 +3,17 @@
 import re
 from pathlib import Path
 
+from fontTools.ttLib.woff2 import compress
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
+
+
+def build_web_fonts(source, output):
+    """Use the same full glyph sets as the game without serving uncompressed fonts."""
+    output.mkdir(exist_ok=True, parents=True)
+    for name in ("Jost-Medium", "Jost-SemiBold", "Saira-SemiBold", "JetBrainsMono-Regular"):
+        compress(source / (name + ".ttf"), output / (name + ".woff2"))
 
 
 def validate_release(site, version):
@@ -109,7 +117,7 @@ def format_size(num_bytes: int) -> str:
     return f"{round(num_bytes / 1024)} KB"
 
 
-def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, private_mode=False):
+def render_pages(build_dir, site, version, site_url, show_trailer, private_mode=False):
     validate_release(site, version)
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -138,7 +146,7 @@ def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, 
             "slug": "download/",
             "nav_key": "download",
             "page_title": f"Download & install | {site['title']}",
-            "page_description": f"Download the Windows alpha of {site['title']}. Check the required Steam games and follow the installation steps.",
+            "page_description": f"Check Windows alpha availability, required Steam games and installation steps for {site['title']}.",
         },
         {
             "template": "support.html",
@@ -155,8 +163,8 @@ def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, 
             "root": "../",
             "slug": "credits/",
             "nav_key": "credits",
-            "page_title": f"Credits & Press Kit | {site['title']}",
-            "page_description": f"Press kit assets, screenshots, open-source licenses, and credits for {site['title']}.",
+            "page_title": f"Credits | {site['title']}",
+            "page_description": f"Meet the contributors and see the game, music, artwork and software credits for {site['title']}.",
         },
         {
             "template": "404.html",
@@ -186,7 +194,6 @@ def render_pages(build_dir, site, version, site_url, show_trailer, press_bytes, 
             og_image_url=og_image,
             canonical_url=canonical,
             installer_filename=installer_filename,
-            press_kit_size=format_size(press_bytes),
         )
         page["out"].parent.mkdir(parents=True, exist_ok=True)
         page["out"].write_text(html, encoding="utf-8", newline="\n")
