@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="sub-hero">
+    <div class="container">
+      <div class="sl-eyebrow">{{ site.title }}</div>
+      <h1 id="main-content" tabindex="-1">Support &amp; Controls</h1>
+      <ul class="sl-meta-row">
+        <li>Troubleshooting FAQ</li>
+        <li>Keyboard &amp; Mouse</li>
+        <li>Xbox &amp; Steam Input</li>
+        <li>Bug Reports</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 01 Community & Troubleshooting FAQ -->
+  <section id="support" class="section-compact" aria-labelledby="community-heading">
+    <div class="container two-col">
+      <aside class="sl-panel sl-panel-accent">
+        <div class="sl-num-eyebrow"><span class="num">01</span><span>Playtesting</span></div>
+        <h2 id="community-heading" class="section-title">Report a problem</h2>
+        <p>Check the <a href="{{ root }}download/#games">requirements and setup guide</a> first. If the problem continues, note the steps that trigger it.</p>
+        {% if site.community.discord_url or site.community.bug_url %}
+          <div class="hero-actions">
+            {% if site.community.discord_url %}
+              <a class="sl-btn sl-btn-primary" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
+            {% endif %}
+            {% if site.community.bug_url %}
+              <a class="sl-btn" href="{{ site.community.bug_url }}" rel="noopener noreferrer">Submit bug report</a>
+            {% endif %}
+          </div>
+        {% endif %}
+        <div style="padding: 0.9rem; background: var(--sl-recess); border: 1px solid var(--border-subtle); font-size: 0.88rem;">
+          <strong style="display: block; color: var(--accent-primary); margin-block-end: 0.35rem;">What To Include In A Bug Report</strong>
+          <ul style="margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.3rem;">
+            <li>Keep <code>console.log</code> from the mod folder. Share it privately after checking for personal information.</li>
+            <li>Version number from <code>staticline\version.txt</code></li>
+            <li>What you were doing right before the issue happened</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="sl-accordion" aria-labelledby="faq-heading">
+        <div class="sl-num-eyebrow"><span class="num">02</span><span>Frequently Asked Questions</span></div>
+        <h2 id="faq-heading" style="margin: 0 0 0.85rem; font-size: 1.35rem; letter-spacing: 0.08em; text-transform: uppercase;">
+          Troubleshooting
+        </h2>
+
+        <details open>
+          <summary>Which games do I need to own?</summary>
+          <div class="sl-accordion-body">
+            {% include "games.html" %}
+            <p>Install the free <strong>Source SDK Base 2013 Singleplayer</strong> from Steam and choose the <code>upcoming</code> beta branch.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>The game doesn't appear in my Steam Library after installing</summary>
+          <div class="sl-accordion-body">
+            <p>Quit Steam completely via <strong>Steam &rarr; Exit</strong> (not just closing the window to the tray) and relaunch Steam. Confirm <code>steamapps\sourcemods\staticline\gameinfo.txt</code> exists.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Missing textures (pink/black checkerboard) or missing sounds</summary>
+          <div class="sl-accordion-body">
+            <p>Verify <strong>Source SDK Base 2013 Singleplayer</strong> is on the <code>upcoming</code> beta branch and fully updated. If issues remain, run the installer again and select <strong>Repair</strong>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I update without losing my saves and settings?</summary>
+          <div class="sl-accordion-body">
+            <p>Run the new installer and click <strong>Update</strong> - it keeps <code>save/</code>, <code>cfg/config.cfg</code>, and custom controller mappings. After updating, start your current chapter from <strong>New Game</strong> if a map changed.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I enable 2.0x supersampling or adjust brightness?</summary>
+          <div class="sl-accordion-body">
+            <p>Open <strong>Settings &rarr; Graphics</strong> in-game to change resolution, MSAA, 2.0x Lanczos SSAA, grass draw distance, and midtone brightness (50% preserves the original lighting).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I uninstall Static Line?</summary>
+          <div class="sl-accordion-body">
+            <p>Remove it from <strong>Windows Settings &rarr; Apps &rarr; Half-Life: Static Line</strong> or click <strong>Remove</strong> in the installer. You can keep saves and settings, and Steam / Source SDK 2013 remain untouched.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <!-- 03 Responsive Controls Table (modern-web-guidance: responsive-table) -->
+  <section id="controls" class="section-compact section-alt" aria-labelledby="controls-heading">
+    <div class="container">
+      <div class="sl-num-eyebrow"><span class="num">03</span><span>Input Reference</span></div>
+      <h2 id="controls-heading" style="margin: 0; font-size: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase;">
+        Keyboard &amp; Controller Support
+      </h2>
+      <p style="max-inline-size: 66ch; margin-block: 0.65rem 0;">
+        Xbox controllers work plug-and-play with live glyph switching. For PlayStation or Switch controllers, launch from
+        Steam with <strong>Steam Input</strong> enabled under <strong>Properties &rarr; Controller</strong>. Presets include
+        <strong>Default</strong>, <strong>CoD</strong>, <strong>Bumper Jumper</strong>, and <strong>Custom</strong>.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="controls-table-caption" class="table-wrapper">
+        <table class="sl-table">
+          <caption id="controls-table-caption">Default keyboard, mouse, and Xbox / Steam Input mappings (all customizable in Settings)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Action</th>
+              <th scope="col">Keyboard / Mouse</th>
+              <th scope="col">Xbox / Steam Input (Default)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Move / Jump / Crouch</th>
+              <td><kbd class="sl-kbd">W</kbd> <kbd class="sl-kbd">A</kbd> <kbd class="sl-kbd">S</kbd> <kbd class="sl-kbd">D</kbd> / <kbd class="sl-kbd">Space</kbd> / <kbd class="sl-kbd">Ctrl</kbd></td>
+              <td>Left Stick / A / B</td>
+            </tr>
+            <tr>
+              <th scope="row">Fire / Aim Down Sights (ADS)</th>
+              <td>Mouse 1 / Mouse 2</td>
+              <td>RT / LT (Hold or Toggle)</td>
+            </tr>
+            <tr>
+              <th scope="row">Run / Sprint / Hold Breath</th>
+              <td><kbd class="sl-kbd">Shift</kbd></td>
+              <td>RB (Sprint) / LB (Focus)</td>
+            </tr>
+            <tr>
+              <th scope="row">Lean Left / Right (in ADS)</th>
+              <td><kbd class="sl-kbd">Q</kbd> / <kbd class="sl-kbd">E</kbd></td>
+              <td>D-Pad Left / Right (in ADS)</td>
+            </tr>
+            <tr>
+              <th scope="row">Use / Interact / Reload</th>
+              <td><kbd class="sl-kbd">E</kbd> / <kbd class="sl-kbd">R</kbd></td>
+              <td>X (Interact / Reload)</td>
+            </tr>
+            <tr>
+              <th scope="row">Weapons / Frag</th>
+              <td><kbd class="sl-kbd">1</kbd>-<kbd class="sl-kbd">7</kbd> / Scroll / <kbd class="sl-kbd">Q</kbd> for previous weapon</td>
+              <td>D-Pad Left/Right / Y (Frag)</td>
+            </tr>
+            <tr>
+              <th scope="row">Thumbs-up</th>
+              <td><kbd class="sl-kbd">F</kbd></td>
+              <td>D-Pad Up</td>
+            </tr>
+            <tr>
+              <th scope="row">Surrender when prompted</th>
+              <td><kbd class="sl-kbd">G</kbd></td>
+              <td>X</td>
+            </tr>
+            <tr>
+              <th scope="row">Field Bandage</th>
+              <td>Hold <kbd class="sl-kbd">H</kbd></td>
+              <td>Hold D-Pad Down</td>
+            </tr>
+            <tr>
+              <th scope="row">Quick Save / Load / Objectives / Console</th>
+              <td><kbd class="sl-kbd">F6</kbd> / <kbd class="sl-kbd">F9</kbd> / <kbd class="sl-kbd">Tab</kbd> / <kbd class="sl-kbd">`</kbd></td>
+              <td>Menu (Pause &amp; Objectives)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{% endblock %}

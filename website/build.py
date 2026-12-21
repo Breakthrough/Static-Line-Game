@@ -1,0 +1,109 @@
+"""Build the Static Line website using only the public checkout."""
+
+import json
+import shutil
+import tempfile
+import zipfile
+from pathlib import Path
+
+from render_site import credit_text, press_facts, render_pages
+
+
+HERE = Path(__file__).resolve().parent
+OUTPUT = HERE.parent / "_site"
+
+
+def build(output):
+    site = json.loads((HERE / "site.json").read_text(encoding="ascii"))
+    version = site["version"]
+    base = site["site_url"].rstrip("/")
+    if not base.startswith("https://"):
+        raise ValueError("An HTTPS site URL is required.")
+    if site["release"]["status"] == "live" and not site["release"]["installer_url"].startswith("https://"):
+        raise ValueError("Set the installer URL before enabling downloads.")
+    if any(set(row) != {"label", "title", "detail"} for row in site["credits"]):
+        raise ValueError("Unexpected credit fields.")
+
+    shutil.copytree(HERE / "assets", output / "assets")
+    shutil.copyfile(HERE / "favicon.ico", output / "favicon.ico")
+    (output / ".nojekyll").touch()
+    video = output / "assets/video"
+    if {p.name for p in video.iterdir()} != {"teaser.mp4", "teaser.vtt"}:
+        raise ValueError("Expected the public teaser and captions only.")
+    with (video / "teaser.mp4").open("rb") as stream:
+        if stream.read(8)[4:] != b"ftyp":
+            raise ValueError("Expected the full MP4.")
+
+    press = output / "assets/press/StaticLine-PressKit.zip"
+    press.parent.mkdir(exist_ok=True)
+    with zipfile.ZipFile(press, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("FACT_SHEET.txt", press_facts(site, version).encode("ascii"))
+        archive.writestr("CREDITS.txt", credit_text(site["credits"]).encode("ascii"))
+        for path in sorted((HERE / "press").rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(HERE / "press").as_posix())
+
+    render_pages(output, site, version, base, True, press.stat().st_size)
+    errors = check_site(output, site)
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
+def check_site(output, site):
+    from html import unescape
+    from html.parser import HTMLParser
+    from urllib.parse import urlsplit
+
+    errors = []
+    pages = {}
+    links = []
+
+    class Links(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            attr = dict(attrs)
+            if attr.get("id"):
+                pages[path].add(attr["id"])
+            for key in ("href", "src", "poster"):
+                if attr.get(key):
+                    links.append((path, attr[key]))
+            for candidate in attr.get("srcset", "").split(","):
+                if candidate.strip():
+                    links.append((path, candidate.split()[0]))
+
+    for path in output.rglob("*.html"):
+        pages[path] = set()
+        raw = path.read_text(encoding="ascii")
+        Links().feed(raw)
+        if "noindex" in raw or "{{" in raw or "{%" in raw or site["community"]["discord_url"] not in raw:
+            errors.append(f"Invalid public output in {path.name}")
+    for page, href in links:
+        prefix = site["site_url"].rstrip("/") + "/"
+        parsed = urlsplit(href.removeprefix(prefix))
+        if parsed.scheme or parsed.netloc:
+            continue
+        if href.startswith(prefix):
+            target = (output / parsed.path).resolve()
+        else:
+            target = (page.parent / parsed.path).resolve() if parsed.path else page
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.is_relative_to(output) or not target.is_file() or (
+                parsed.fragment and parsed.fragment not in pages.get(target, set())):
+            errors.append(f"Broken link from {page.relative_to(output)} to {href}")
+    credits = unescape((output / "credits/index.html").read_text(encoding="ascii"))
+    for row in site["credits"]:
+        if any(text not in credits for text in row.values()):
+            errors.append("Missing closing credit: " + row["title"])
+    return errors
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(dir=HERE.parent) as tmp:
+        stage = Path(tmp).resolve() / "site"
+        build(stage)
+        if OUTPUT.exists():
+            if OUTPUT.is_symlink() or not (OUTPUT / ".nojekyll").is_file() or (OUTPUT / ".git").exists():
+                raise SystemExit("Refusing to replace an unrecognized output folder.")
+            shutil.rmtree(OUTPUT)
+        stage.rename(OUTPUT)
+    print(f"Verified website in {OUTPUT}")

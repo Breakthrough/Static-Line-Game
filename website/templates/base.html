@@ -1,0 +1,103 @@
+{% set setup_label = 'Download & setup' if site.release.status == 'live' else 'Release & setup' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  {% if private_mode %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:image" content="{{ og_image_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="{{ og_image_url }}">
+  {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
+  <link rel="icon" href="{{ root }}favicon.ico">
+  <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
+  <link rel="preload" href="{{ root }}assets/fonts/Saira-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ root }}assets/fonts/Jost-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{{ root }}assets/css/site.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="{{ root or './' }}">
+        <img src="{{ root }}assets/img/sl-menu-shield.webp" width="40" height="40" alt="">
+        <span class="site-brand-label">
+          <span class="site-brand-sub">{{ site.series }}</span>
+          <span class="site-brand-title">{{ site.short_title }}</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M1 3h14v1.8H1zm0 4.1h14v1.8H1zm0 4.1h14V13H1z"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="{{ root or './' }}"{% if nav_key == 'home' %} aria-current="page"{% endif %}>Overview</a></li>
+          <li><a href="{{ root or './' }}#screenshots">Screenshots</a></li>
+          <li><a href="{{ root }}support/"{% if nav_key == 'support' %} aria-current="page"{% endif %}>Support</a></li>
+          <li><a href="{{ root }}credits/"{% if nav_key == 'credits' %} aria-current="page"{% endif %}>Credits &amp; Press</a></li>
+          <li><a class="nav-cta" href="{{ root }}download/"{% if nav_key == 'download' %} aria-current="page"{% endif %}>{{ 'Download' if site.release.status == 'live' else 'Requirements' }}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">{{ site.title }}</div>
+          <p>A free single-player Half-Life mod by {{ site.creator }}, built with Source SDK Base 2013 Singleplayer and Mapbase.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Pages</div>
+          <ul class="footer-list">
+            <li><a href="{{ root or './' }}">Overview</a></li>
+            <li><a href="{{ root }}download/">{{ setup_label }}</a></li>
+            <li><a href="{{ root }}support/">Support &amp; Controls</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Project</div>
+          <ul class="footer-list">
+            <li><a href="{{ root }}credits/">Credits &amp; attribution</a></li>
+            <li><a href="{{ root }}credits/#press">Press kit</a></li>
+            <li><a href="https://github.com/Breakthrough/Static-Line-Game">Game repository</a></li>
+            {% if site.community.discord_url %}
+              <li><a href="{{ site.community.discord_url }}" rel="noopener noreferrer">Discord Server</a></li>
+            {% endif %}
+            {% if site.community.moddb_url %}
+              <li><a href="{{ site.community.moddb_url }}" rel="noopener noreferrer">ModDB Listing</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        {{ site.notice }}
+      </div>
+    </div>
+  </footer>
+
+  {% block dialogs %}{% endblock %}
+
+  <script defer src="{{ root }}assets/js/site.js"></script>
+</body>
+</html>

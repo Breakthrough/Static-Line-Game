@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="sub-hero">
+    <div class="container">
+      <div class="sl-eyebrow">{{ site.title }}</div>
+      <h1 id="main-content" tabindex="-1">Credits &amp; press kit</h1>
+      <p>Designed, written and programmed by <strong>{{ site.creator }}</strong>.</p>
+      <div class="hero-actions">
+        <a class="sl-btn sl-btn-primary" href="#press">Press kit &darr;</a>
+        <a class="sl-btn" href="https://github.com/Breakthrough/Static-Line-Game/blob/main/CREDITS.md">Asset sources</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="roll" class="section-compact" aria-labelledby="roll-heading">
+    <div class="container two-col">
+      <div>
+        <img width="96" height="96" src="{{ root }}assets/img/sl-menu-shield.webp" alt="">
+        <h2 id="roll-heading" class="section-title">Closing credits</h2>
+        <p>The cast takes a final bow in a series of animated portraits. As the names roll, the crew gets Car 04 ready for its next trip.</p>
+        <p>Browse the credits by department, including the songs heard on each Sector G station.</p>
+      </div>
+      <div class="sl-accordion">
+        {% for heading, rows in credit_groups.items() %}
+        <details {% if heading == "Score, menu and closing music" %}open{% endif %}>
+          <summary>{{ heading }}</summary>
+          <div class="sl-accordion-body">
+            {% for row in rows %}
+            <div class="credit-block">
+              {% if row.label %}<div class="sl-eyebrow">{{ row.label }}</div>{% endif %}
+              <strong>{{ row.title }}</strong>
+              {% if row.detail %}<span>{{ row.detail }}</span>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="credits" class="section-compact" aria-labelledby="games-heading">
+    <div class="container two-col">
+      <div>
+        <div class="sl-eyebrow">Game credits</div>
+        <h2 id="games-heading" class="section-title">Required games</h2>
+        <p>Thank you to Valve, Crowbar Collective and New World Interactive. Each title links to its Steam store page.</p>
+        <p>{{ site.creator }} dedicates his original contributions under
+          <a href="https://github.com/Breakthrough/Static-Line-Game/blob/main/LICENSE">CC0 1.0</a>.
+          Third-party works and trademarks retain their own terms.</p>
+      </div>
+      <div class="sl-panel sl-panel-accent">
+        {% include "games.html" %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-compact section-alt" aria-label="Additional credits">
+    <div class="container two-col">
+      <div>
+        <h2 class="section-title">Technology &amp; type</h2>
+        <p>Built with Valve's Source SDK Base 2013 Singleplayer and
+          <a href="https://github.com/mapbase-source/source-sdk-2013/wiki/Using-Mapbase-Content">Mapbase</a>.
+          Thanks to the Mapbase contributors and the Source modding community.</p>
+        <p>Typefaces under the SIL Open Font License include
+          <a href="{{ root }}assets/fonts/Jost-OFL.txt">Jost</a>,
+          <a href="{{ root }}assets/fonts/Saira-OFL.txt">Saira</a>,
+          <a href="{{ root }}assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono</a> and
+          <a href="{{ root }}assets/fonts/AtkinsonNext-OFL.txt">Atkinson Hyperlegible Next</a>.</p>
+      </div>
+      <div>
+        <h2 class="section-title">Music &amp; artwork</h2>
+        <ul class="work-credits">
+          <li><strong>Sector G radio</strong> / {{ site.creator }} made "Silver Crown at Midnight," "Sun Cuts Like Steel" and "Sun on the Mesa" for Static Line.</li>
+          <li><a href="https://archive.org/details/78_ill-see-you-in-my-dreams_ace-brigode-and-his-14-virginians-gus-kahn-isham-jones_gbia0083034a">"I'll See You in My Dreams"</a>
+            by Ace Brigode and His 14 Virginians (1925). U.S. public domain recording from the Great 78 Project.</li>
+          <li><a href="https://archive.org/details/TDCD015">"Slide"</a> by SUN GIANT.
+            The original and the shortened, mixed and equalized radio edit are under
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+          <li><a href="https://archive.org/details/BASERAP6_201802">"Para Improvisar"</a> by Sebastian Lorca Diez,
+            under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Shortened, mixed and equalized for radio.</li>
+          <li><a href="https://sketchfab.com/3d-models/brass-table-fan-8bfedaad32ae46fcaaf6ce2203a5ae4c">Brass Table Fan</a>
+            by jjang, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+            We simplified the geometry, rigged and animated the fan, and adapted its textures for Source.</li>
+          <li><a href="https://www.loc.gov/item/2017692663/">Fort Benning photograph</a> by Alfred T. Palmer (1942).
+            Library of Congress, Prints and Photographs Division, Farm Security Administration and Office of War Information Collection, LC-USE6-D-004945.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="press" class="section-compact" aria-labelledby="press-heading">
+    <div class="container">
+      <div class="sl-eyebrow">For press and creators</div>
+      <h2 id="press-heading" class="section-title">Press kit</h2>
+      <p>The kit includes {{ site.screenshots|length + 1 }} spoiler-free 1080p stills, transparent logos, a social preview image and a fact sheet with the synopsis, credits and requirements.</p>
+      <div class="press-preview-grid">
+        <div class="press-asset-tile">
+          <img src="{{ root }}assets/img/sl-menu-shield.webp" width="96" height="96" alt="Static Shield emblem" loading="lazy">
+          <span>Shield / PNG and ICO</span>
+        </div>
+        <div class="press-asset-tile">
+          <img src="{{ root }}assets/img/staticline-wordmark.png" width="320" height="86" alt="Half-Life Static Line wordmark" loading="lazy">
+          <span>Wordmark / PNG</span>
+        </div>
+        <div class="press-asset-tile">
+          <img src="{{ root }}assets/img/og-card.png" width="300" height="158" alt="Social preview featuring the airfield" loading="lazy">
+          <span>Social preview / 1200 x 630</span>
+        </div>
+      </div>
+      <a class="sl-btn sl-btn-primary" href="{{ root }}assets/press/StaticLine-PressKit.zip" download>
+        <span>Download press kit</span>
+        <span class="sl-kbd">{{ press_kit_size }}</span>
+      </a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,346 @@
+{
+  "title": "Half-Life: Static Line",
+  "short_title": "Static Line",
+  "series": "Half-Life",
+  "tagline": "A free Half-Life mod",
+  "site_url": "https://breakthrough.github.io/Static-Line-Game",
+  "synopsis": "On the morning of the Black Mesa incident, a jammed door and a phone call send Dr. Gordon Freeman on a detour to a side experiment he was never meant to oversee. When it goes wrong, he wakes up to find himself on an English airfield in 1944.",
+  "meta_pills": [
+    "Single-player",
+    "Windows"
+  ],
+  "release": {
+    "status": "coming_soon",
+    "status_label": "Private alpha",
+    "status_note": "We're preparing an invite-only Windows alpha. There is no public download or release date yet.",
+    "installer_filename": "StaticLine-{version}.zip",
+    "installer_url": "",
+    "installer_size": "~1.9 GB",
+    "portable_filename": "StaticLine-{version}-portable.zip",
+    "portable_url": "",
+    "moddb_url": "",
+    "sha256": ""
+  },
+  "trailer": {
+    "mode": "local",
+    "duration": "0:30",
+    "poster_id": "shot-airfield-stripes",
+    "youtube_id": "",
+    "video_webm": "",
+    "video_mp4": "teaser.mp4",
+    "captions_vtt": "teaser.vtt"
+  },
+  "community": {
+    "discord_url": "https://discord.gg/KfE4PTZuR",
+    "moddb_url": "",
+    "bug_url": ""
+  },
+  "screenshots": [
+    {
+      "id": "shot-tram",
+      "title": "Black Mesa Transit",
+      "alt": "Headlights illuminate an underground track as a tram rounds the bend."
+    },
+    {
+      "id": "shot-torch",
+      "title": "Track maintenance",
+      "alt": "Two maintenance workers weld a steel beam beside the tram line."
+    },
+    {
+      "id": "shot-transit",
+      "title": "Sector G station",
+      "alt": "A guard sits below the Black Mesa Transit map beside the tram platform."
+    },
+    {
+      "id": "shot-office",
+      "title": "Office hours",
+      "alt": "A scientist in a white coat waits with folded arms outside a glass office."
+    },
+    {
+      "id": "shot-sectorg-booth",
+      "title": "The control room",
+      "alt": "A bank of switches and monitors overlooks an experiment behind glass."
+    },
+    {
+      "id": "shot-chamber",
+      "title": "The test chamber",
+      "alt": "A red light shines on the yellow platform between the arms of the test apparatus."
+    },
+    {
+      "id": "shot-airfield-beacons",
+      "title": "England, 1944",
+      "alt": "A red airfield beacon glows through the mist in front of a distant aircraft."
+    },
+    {
+      "id": "shot-watchtower",
+      "title": "The airfield gate",
+      "alt": "A searchlight shines from a wooden tower above a guarded checkpoint."
+    },
+    {
+      "id": "shot-lantern",
+      "title": "By lantern light",
+      "alt": "Soldiers gather around a lamp on a wooden table by the sandbags."
+    },
+    {
+      "id": "shot-airfield-stripes",
+      "title": "The flight line",
+      "alt": "Soldiers stand in the rain beside a striped C-47 and a fuel truck."
+    }
+  ],
+  "pillars": [
+    {
+      "num": "01",
+      "kicker": "Campaign",
+      "title": "A silent reply",
+      "text": "Gordon still doesn't talk. When someone asks for the go-ahead, give them a thumbs-up."
+    },
+    {
+      "num": "02",
+      "kicker": "Exploration",
+      "title": "On the air",
+      "text": "Stop by a desk radio at Black Mesa. Tune between four stations for local news, call-in shows and music."
+    },
+    {
+      "num": "03",
+      "kicker": "Training",
+      "title": "On the range",
+      "text": "Try period firearms on the practice range. Lean around cover, steady your sights and learn to bandage a wound."
+    },
+    {
+      "num": "04",
+      "kicker": "Controls",
+      "title": "Your layout",
+      "text": "Play with a mouse and keyboard, an Xbox controller or Steam Input. Choose a preset or remap individual buttons."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.2.1",
+      "label": "Private playtest",
+      "summary": "The Windows installer now bundles the campaign maps, controller presets and audio in one download for invited players."
+    },
+    {
+      "version": "0.2.0",
+      "label": "Pre-Release Milestone",
+      "summary": "Guided Windows installer, Xbox & Steam Input controller support, rebuilt menus and chapter browser, 2.0x supersampling (SSAA), and remastered audio."
+    }
+  ],
+  "creator": "Brandon Castellano",
+  "game_credits": [
+    {
+      "studio": "Valve",
+      "game": "Half-Life 2",
+      "url": "https://store.steampowered.com/app/220/HalfLife_2/"
+    },
+    {
+      "studio": "Valve",
+      "game": "Day of Defeat: Source",
+      "url": "https://store.steampowered.com/app/300/Day_of_Defeat_Source/"
+    },
+    {
+      "studio": "Crowbar Collective",
+      "game": "Black Mesa",
+      "url": "https://store.steampowered.com/app/362890/Black_Mesa/"
+    },
+    {
+      "studio": "New World Interactive",
+      "game": "Day of Infamy",
+      "url": "https://store.steampowered.com/app/447820/Day_of_Infamy/"
+    }
+  ],
+  "notice": "Half-Life: Static Line is an independent, non-commercial fan mod. The studios credited here do not sponsor or endorse it. Third-party works and trademarks belong to their respective owners.",
+  "ownership_notice": "Static Line uses assets from the following games. You must own all four on Steam to play this mod.",
+  "version": "0.2.1",
+  "credits": [
+    {
+      "label": "Design and code",
+      "title": "Brandon Castellano",
+      "detail": "Creative direction & programming"
+    },
+    {
+      "label": "Writing",
+      "title": "Brandon Castellano",
+      "detail": ""
+    },
+    {
+      "label": "Maps",
+      "title": "Brandon Castellano",
+      "detail": "Sector C station: Black Mesa\n(Crowbar Collective)"
+    },
+    {
+      "label": "Textures",
+      "title": "Brandon Castellano",
+      "detail": "Half-Life 2 (Valve)\nDay of Defeat: Source (Valve)\nDay of Infamy (New World Interactive)\nBlack Mesa (Crowbar Collective)"
+    },
+    {
+      "label": "",
+      "title": "Paratroopers at Fort Benning, 1942",
+      "detail": "Photograph by Alfred T. Palmer\nU.S. Office of War Information"
+    },
+    {
+      "label": "Models",
+      "title": "Brandon Castellano",
+      "detail": "Half-Life 2 (Valve)\nDay of Defeat: Source (Valve)\nDay of Infamy (New World Interactive)\nBlack Mesa (Crowbar Collective)"
+    },
+    {
+      "label": "",
+      "title": "Brass Table Fan",
+      "detail": "jjang  /  CC BY 4.0"
+    },
+    {
+      "label": "",
+      "title": "Filmstrip Projector 8mm\nTea Set 01",
+      "detail": "Poly Haven  /  CC0"
+    },
+    {
+      "label": "Animation",
+      "title": "Brandon Castellano",
+      "detail": "Half-Life 2 (Valve)\nDay of Defeat: Source (Valve)\nBandage loop: Quaternius  /  CC0\nSalute timing: Mesh2Motion  /  CC0"
+    },
+    {
+      "label": "Sound effects",
+      "title": "Brandon Castellano",
+      "detail": "Half-Life 2 (Valve)\nDay of Defeat: Source (Valve)\nDay of Infamy (New World Interactive)\nBlack Mesa (Crowbar Collective)\nSquad"
+    },
+    {
+      "label": "Voices",
+      "title": "Google Gemini TTS",
+      "detail": "Character and radio voices\nBlack Mesa (Crowbar Collective)\nDay of Defeat: Source (Valve)"
+    },
+    {
+      "label": "Music on this ride",
+      "title": "Daydream in Blue",
+      "detail": "I Monster"
+    },
+    {
+      "label": "",
+      "title": "Janie Jones",
+      "detail": "The Clash"
+    },
+    {
+      "label": "",
+      "title": "I'm Alive",
+      "detail": "TTRRUUCES"
+    },
+    {
+      "label": "In the main menu",
+      "title": "I'll Be Seeing You",
+      "detail": "Tommy Dorsey and His Orchestra with Frank Sinatra\nWritten by Sammy Fain & Irving Kahal"
+    },
+    {
+      "label": "Original score",
+      "title": "Sendoff",
+      "detail": "Written for Static Line"
+    },
+    {
+      "label": "Music by Kelly Bailey",
+      "title": "Sharp Fear Short",
+      "detail": "From Valve's music library"
+    },
+    {
+      "label": "",
+      "title": "Tracking Device",
+      "detail": "Original tram ending"
+    },
+    {
+      "label": "",
+      "title": "Triage at Dawn",
+      "detail": "Earlier campaign version"
+    },
+    {
+      "label": "KVET  /  1310 AM",
+      "title": "I'll See You in My Dreams",
+      "detail": "Ace Brigode and His 14 Virginians"
+    },
+    {
+      "label": "",
+      "title": "We'll Meet Again",
+      "detail": "Vera Lynn"
+    },
+    {
+      "label": "KRTL  /  94.5 FM",
+      "title": "Slide",
+      "detail": "SUN GIANT  /  CC BY-SA 3.0"
+    },
+    {
+      "label": "",
+      "title": "Killing in the Name",
+      "detail": "Rage Against the Machine"
+    },
+    {
+      "label": "",
+      "title": "Chop Suey!",
+      "detail": "System of a Down"
+    },
+    {
+      "label": "KPWZ  /  98.3 FM",
+      "title": "Para Improvisar",
+      "detail": "Sebastian Lorca Diez  /  CC BY 3.0"
+    },
+    {
+      "label": "",
+      "title": "Lose Yourself",
+      "detail": "Eminem"
+    },
+    {
+      "label": "",
+      "title": "When the Shit Goes Down",
+      "detail": "Cypress Hill"
+    },
+    {
+      "label": "Made for Sector G radio",
+      "title": "Silver Crown at Midnight\nSun Cuts Like Steel\nSun on the Mesa",
+      "detail": "Brandon Castellano"
+    },
+    {
+      "label": "Fonts",
+      "title": "Jost, Saira, JetBrains Mono\nAtkinson Hyperlegible Next",
+      "detail": "SIL Open Font License 1.1"
+    },
+    {
+      "label": "Engine",
+      "title": "Source SDK Base 2013 (Valve)\nMapbase",
+      "detail": "With thanks to its contributors and the Source modding community"
+    },
+    {
+      "label": "Tools",
+      "title": "Hammer++\nBlender Source Tools\nCrowbar\nFFmpeg",
+      "detail": ""
+    },
+    {
+      "label": "With thanks to",
+      "title": "Valve",
+      "detail": "For the world of Half-Life and the Source engine"
+    },
+    {
+      "label": "",
+      "title": "Crowbar Collective",
+      "detail": "For taking us back to Black Mesa"
+    },
+    {
+      "label": "",
+      "title": "The Day of Defeat team",
+      "detail": "And everyone at Valve who made Day of Defeat: Source"
+    },
+    {
+      "label": "",
+      "title": "New World Interactive",
+      "detail": "And the team behind Day of Infamy"
+    },
+    {
+      "label": "Special thanks",
+      "title": "To everyone who played an unfinished build and told me where they got stuck.",
+      "detail": ""
+    },
+    {
+      "label": "Static Line",
+      "title": "A free, unofficial work of fiction made in tribute to these groundbreaking games.",
+      "detail": ""
+    },
+    {
+      "label": "Acknowledgments",
+      "title": "The original games, music and other borrowed works belong to their respective creators and rights holders.",
+      "detail": ""
+    }
+  ]
+}

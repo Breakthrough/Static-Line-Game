@@ -1,0 +1,9 @@
+<p>{{ site.ownership_notice }}</p>
+<ul class="game-links">
+  {% for entry in site.game_credits %}
+    <li>
+      <a href="{{ entry.url }}" rel="noopener noreferrer">{{ entry.game }}<span aria-hidden="true"> &nearr;</span></a>
+      <span>{{ entry.studio }}</span>
+    </li>
+  {% endfor %}
+</ul>

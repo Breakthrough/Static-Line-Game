@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section-block">
+    <div class="container" style="max-inline-size: 46rem;">
+      <div class="sl-eyebrow">Error 404</div>
+      <h1 id="main-content" tabindex="-1" style="margin: 0.45rem 0 0.85rem; font-family: var(--font-wordmark); font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.6rem); letter-spacing: 0.12em; text-transform: uppercase;">
+        Signal Lost
+      </h1>
+      <p style="margin-block-end: 1.5rem; font-size: 1.05rem;">
+        The requested frequency or page could not be found. Try the links below.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a class="sl-btn sl-btn-primary" href="{{ root or './' }}">Return Home</a>
+        <a class="sl-btn" href="{{ root }}download/">{{ setup_label }}</a>
+        <a class="sl-btn" href="{{ root }}support/">Support</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

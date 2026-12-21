@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="editorial-hero" aria-label="Featured overview">
+    <div class="hero-media" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="{{ root }}assets/img/hero-airfield-640w.webp 640w, {{ root }}assets/img/hero-airfield-960w.webp 960w, {{ root }}assets/img/hero-airfield-1600w.webp 1600w" sizes="100vw">
+        <img src="{{ root }}assets/img/hero-airfield-1280w.jpg" width="1280" height="720" alt="" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <div class="sl-eyebrow">{{ site.tagline }}</div>
+        <h1 id="main-content" tabindex="-1">{{ site.short_title }}</h1>
+        <ul class="sl-meta-row">
+          {% for pill in site.meta_pills %}
+            <li>{{ pill }}</li>
+          {% endfor %}
+          <li><a href="{{ root }}download/#games">{{ site.game_credits|length }} games required</a></li>
+        </ul>
+        <p class="hero-synopsis">{{ site.synopsis }}</p>
+        <div class="hero-actions">
+          {% if site.release.status == 'live' %}
+            <a class="sl-btn sl-btn-primary" href="{{ root }}download/">Download <span class="sl-kbd">v{{ version }}</span></a>
+          {% endif %}
+          {% if show_trailer %}
+            <button id="trailer" type="button" class="sl-btn {{ 'sl-btn-ghost' if site.release.status == 'live' else 'sl-btn-primary' }}" command="show-modal" commandfor="trailer-dialog">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5l9.5 5.5L4 13.5z"/></svg>
+              Watch teaser <span class="sl-kbd">{{ site.trailer.duration }}</span>
+            </button>
+          {% endif %}
+          <a class="sl-btn {{ 'sl-btn-ghost' if show_trailer or site.release.status == 'live' else 'sl-btn-primary' }}" href="#screenshots">Screenshots</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="gallery-spotlight" aria-labelledby="gallery-heading">
+    <div class="spotlight-bg" aria-hidden="true">
+      <img id="spotlight-backdrop" src="{{ root }}assets/img/{{ site.screenshots[0].id }}-960w.webp" width="960" height="540" alt="" loading="lazy">
+    </div>
+    <div class="spotlight-scrim" aria-hidden="true"></div>
+
+    <div class="container spotlight-inner">
+      <div class="sl-carousel" role="region" aria-roledescription="carousel" aria-label="Game screenshots">
+        <div class="sl-carousel-bar section-head">
+          <h2 id="gallery-heading">Screenshots</h2>
+          <div class="sl-carousel-controls">
+            <span id="spotlight-counter">01 / {{ '%02d'|format(site.screenshots|length) }}</span>
+            <button type="button" class="sl-carousel-btn" data-direction="previous" aria-label="Previous screenshot">&larr;</button>
+            <button type="button" class="sl-carousel-btn" data-direction="next" aria-label="Next screenshot">&rarr;</button>
+          </div>
+        </div>
+        <div class="sl-carousel-track" tabindex="0" role="group" aria-label="Screenshot slides">
+          {% for shot in site.screenshots %}
+            {% set number = '%02d'|format(loop.index) %}
+            <div class="sl-shot-slide"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="{{ loop.index }} of {{ loop.length }}"
+                 data-marker-name="Go to {{ number }} - {{ shot.title }}"
+                 data-bg="{{ root }}assets/img/{{ shot.id }}-960w.webp">
+              <button type="button"
+                      class="sl-shot-trigger"
+                      aria-label="Enlarge {{ shot.title }}"
+                      data-lightbox-src="{{ root }}assets/img/{{ shot.id }}-1600w.webp"
+                      data-lightbox-alt="{{ shot.alt }}"
+                      data-lightbox-title="{{ number }} / {{ '%02d'|format(loop.length) }} - {{ shot.title }}">
+                <picture>
+                  <source type="image/webp" srcset="{{ root }}assets/img/{{ shot.id }}-640w.webp 640w, {{ root }}assets/img/{{ shot.id }}-960w.webp 960w, {{ root }}assets/img/{{ shot.id }}-1600w.webp 1600w" sizes="(max-width: 860px) 86vw, 704px">
+                  <img src="{{ root }}assets/img/{{ shot.id }}-1280w.jpg" width="1280" height="720" alt="{{ shot.alt }}" loading="lazy">
+                </picture>
+                <span class="sl-shot-caption" aria-hidden="true"><span class="sl-shot-index">{{ number }}</span>{{ shot.title }}</span>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+        <p class="visually-hidden" role="status" aria-live="polite"></p>
+        <nav class="sl-carousel-markers" aria-label="Choose a screenshot"></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block section-alt" aria-labelledby="specs-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="specs-heading">Playing Static Line</h2>
+      </div>
+      <hr class="sl-static-rule" aria-hidden="true">
+      <div class="pillar-grid">
+        {% for pillar in site.pillars %}
+          <article class="pillar-card">
+            <div class="sl-num-eyebrow"><span class="num">{{ pillar.num }}</span><span>{{ pillar.kicker }}</span></div>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.text }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-compact" aria-labelledby="handoff-heading">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <div class="sl-eyebrow">Release status</div>
+          <h2 id="handoff-heading">{{ site.release.status_label }}</h2>
+          <p>{{ site.release.status_note }}</p>
+          <div class="hero-actions">
+            <a class="sl-btn sl-btn-primary" href="{{ root }}download/">{{ setup_label }}</a>
+            {% if site.community.discord_url %}
+              <a class="sl-btn" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
+            {% endif %}
+            <a class="sl-btn" href="{{ root }}support/#controls">Controls</a>
+          </div>
+        </div>
+        <ul class="req-mini-list" aria-label="Requirements at a glance">
+          <li><span class="req-check" aria-hidden="true">&#10003;</span>Windows 10 or 11</li>
+          <li><span class="req-check" aria-hidden="true">&#10003;</span>Steam and Source SDK Base 2013 Singleplayer</li>
+          <li><span class="req-check" aria-hidden="true">&#10003;</span><a href="{{ root }}download/#games">Ownership of four games on Steam</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block dialogs %}
+  {% if show_trailer %}
+    <dialog id="trailer-dialog" class="sl-dialog" closedby="any" aria-labelledby="trailer-dialog-title">
+      <div class="sl-dialog-head">
+        <h1 id="trailer-dialog-title">Static Line / First look</h1>
+        <button type="button" class="sl-btn sl-btn-sm" command="close" commandfor="trailer-dialog">Close</button>
+      </div>
+      <div class="theater-stage">
+        {% if site.trailer.mode == 'local' %}
+          <video controls playsinline width="1920" height="1080" poster="{{ root }}assets/img/{{ site.trailer.poster_id }}-1280w.jpg" preload="none">
+            {% if site.trailer.video_webm %}<source src="{{ root }}assets/video/{{ site.trailer.video_webm }}" type="video/webm">{% endif %}
+            {% if site.trailer.video_mp4 %}<source src="{{ root }}assets/video/{{ site.trailer.video_mp4 }}" type="video/mp4">{% endif %}
+            {% if site.trailer.captions_vtt %}<track src="{{ root }}assets/video/{{ site.trailer.captions_vtt }}" kind="captions" srclang="en" label="English" default>{% endif %}
+          </video>
+        {% elif site.trailer.mode == 'youtube' %}
+          <iframe title="Half-Life: Static Line teaser"
+                  width="1280"
+                  height="720"
+                  data-src="https://www.youtube-nocookie.com/embed/{{ site.trailer.youtube_id }}?rel=0&amp;autoplay=1"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        {% endif %}
+      </div>
+    </dialog>
+  {% endif %}
+
+  <dialog id="sl-lightbox" class="sl-dialog" closedby="any" aria-labelledby="sl-lightbox-title">
+    <div class="sl-dialog-head">
+      <h1 id="sl-lightbox-title" aria-live="polite">Screenshot</h1>
+      <button type="button" class="sl-btn sl-btn-sm" command="close" commandfor="sl-lightbox">Close</button>
+    </div>
+    <img width="1600" height="900" alt="">
+    <div class="sl-carousel-controls">
+      <button type="button" class="sl-carousel-btn" data-direction="previous" aria-label="Previous full-size screenshot">&larr;</button>
+      <button type="button" class="sl-carousel-btn" data-direction="next" aria-label="Next full-size screenshot">&rarr;</button>
+    </div>
+  </dialog>
+{% endblock %}
