@@ -264,6 +264,26 @@
     gap: 0.85rem;
   }
 
+  .trailer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 1.15rem;
+    margin-block-start: 0.8rem;
+  }
+
+  .trailer-links > span {
+    font: 0.78rem var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .trailer-links a {
+    padding-block: 0.6rem;
+    white-space: nowrap;
+  }
+
   @media (max-width: 58rem) {
     .editorial-hero {
       min-block-size: 0;
@@ -295,6 +315,11 @@
     .hero-actions {
       display: grid;
       gap: 0.65rem;
+    }
+
+    .trailer-links > span {
+      flex-basis: 100%;
+      margin-block-start: 0.45rem;
     }
   }
 

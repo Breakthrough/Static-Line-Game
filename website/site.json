@@ -28,6 +28,10 @@
     "video_mp4": "teaser.mp4",
     "captions_vtt": "teaser.vtt"
   },
+  "youtube_trailers": [
+    { "id": "s3DFTOirwww", "title": "Alpha teaser" },
+    { "id": "xXhUGLhtpfU", "title": "Extended trailer" }
+  ],
   "community": {
     "discord_url": "https://discord.gg/KfE4PTZuR",
     "moddb_url": "",

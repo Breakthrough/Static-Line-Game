@@ -35,6 +35,14 @@
             <a class="sl-btn sl-btn-ghost" href="#screenshots">Screenshots</a>
           {% endif %}
         </div>
+        {% if site.youtube_trailers %}
+          <nav id="trailers" class="trailer-links" aria-label="Trailers on YouTube">
+            <span>On YouTube</span>
+            {% for film in site.youtube_trailers %}
+              <a href="https://www.youtube.com/watch?v={{ film.id }}" rel="noopener noreferrer">{{ film.title }} <span aria-hidden="true">&nearr;</span></a>
+            {% endfor %}
+          </nav>
+        {% endif %}
       </div>
     </div>
   </section>
