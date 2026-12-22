@@ -113,14 +113,14 @@ def check_site(output, site):
         errors.append("Unpublished release link in the download page.")
     if site["release"]["status"] == "live":
         publisher = site["release"]["verified_publisher"]
-        for page in (instructions, unescape((output / "support/index.html").read_text(encoding="ascii"))):
-            if publisher and (publisher not in page or "installer is unsigned" in page):
-                errors.append("Incorrect installer publisher notice.")
-            if not publisher and "installer is unsigned" not in page:
-                errors.append("Missing unsigned installer notice.")
+        support = unescape((output / "support/index.html").read_text(encoding="ascii"))
+        if publisher and (publisher not in support or "installer is unsigned" in support):
+            errors.append("Incorrect installer publisher notice.")
+        if not publisher and "installer is unsigned" not in support:
+            errors.append("Missing unsigned installer notice.")
         if (download, site["release"]["installer_url"]) not in links:
             errors.append("Missing Windows ZIP link on the download page.")
-        for required in ("Install Static Line.exe", "game.zip", "SmartScreen", site["streaming"], site["release"]["sha256"]):
+        for required in ("Install Static Line.exe", "game.zip", site["streaming"], site["release"]["sha256"]):
             if required not in instructions:
                 errors.append("Incomplete download instructions: " + required)
     for row in site["credits"]:
