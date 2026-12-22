@@ -6,7 +6,8 @@
   "synopsis": "Dr. Gordon Freeman is late for work. The security door at Black Mesa won't open. Then the phone rings.",
   "meta_pills": [
     "Single-player",
-    "Windows"
+    "Windows",
+    "Keyboard & Controller"
   ],
   "release": {
     "status": "live",
@@ -29,8 +30,10 @@
     "captions_vtt": "teaser.vtt"
   },
   "youtube_trailers": [
-    { "id": "s3DFTOirwww", "title": "Alpha teaser" },
-    { "id": "xXhUGLhtpfU", "title": "Extended trailer" }
+    {
+      "id": "xXhUGLhtpfU",
+      "title": "Extended trailer"
+    }
   ],
   "community": {
     "discord_url": "https://discord.gg/KfE4PTZuR",
@@ -40,128 +43,71 @@
   "screenshots": [
     {
       "id": "shot-tram",
-      "title": "Black Mesa Transit",
       "alt": "Headlights illuminate an underground track as a tram rounds the bend."
     },
     {
-      "id": "shot-night-shift",
-      "title": "Behind the screen",
-      "alt": "Two figures cast shadows on the bright curtains of a booth above the tracks."
-    },
-    {
-      "id": "shot-torch",
-      "title": "Track maintenance",
-      "alt": "Two maintenance workers weld a steel beam beside the tram line."
-    },
-    {
-      "id": "shot-transit",
-      "title": "Sector G station",
-      "alt": "A guard sits below the Black Mesa Transit map beside the tram platform."
-    },
-    {
-      "id": "shot-inspection",
-      "title": "Inspection bay",
-      "alt": "A worker on a stepladder checks a high-voltage panel under a bright work light."
-    },
-    {
-      "id": "shot-office",
-      "title": "Office hours",
-      "alt": "A scientist in a white coat waits with folded arms outside a glass office."
-    },
-    {
       "id": "shot-sectorg-booth",
-      "title": "The control room",
       "alt": "A bank of switches and monitors overlooks an experiment behind glass."
     },
     {
-      "id": "shot-chamber",
-      "title": "The test chamber",
-      "alt": "A red light shines on the yellow platform between the arms of the test apparatus."
-    },
-    {
       "id": "shot-apparatus",
-      "title": "Power on",
       "alt": "A figure in an orange suit stands beside a machine glowing green and yellow."
     },
     {
-      "id": "shot-airfield-beacons",
-      "title": "England, 1944",
-      "alt": "A red airfield beacon glows through the mist in front of a distant aircraft."
-    },
-    {
       "id": "shot-watchtower",
-      "title": "The airfield gate",
       "alt": "A searchlight shines from a wooden tower above a guarded checkpoint."
     },
     {
+      "id": "shot-red-light",
+      "alt": "Red light falls across a paratrooper's back at the open door of a transport plane."
+    },
+    {
+      "id": "shot-spire",
+      "alt": "A blue beam rises from a tower into the clouds above a floodlit courtyard."
+    },
+    {
+      "id": "shot-transit",
+      "alt": "A guard sits below the Black Mesa Transit map beside the tram platform."
+    },
+    {
+      "id": "shot-night-shift",
+      "alt": "Two figures cast shadows on the bright curtains of a booth above the tracks."
+    },
+    {
+      "id": "shot-office",
+      "alt": "A scientist in a white coat waits with folded arms outside a glass office."
+    },
+    {
+      "id": "shot-airfield-beacons",
+      "alt": "A red airfield beacon glows through the mist in front of a distant aircraft."
+    },
+    {
       "id": "shot-lantern",
-      "title": "By lantern light",
       "alt": "Soldiers gather around a lamp on a wooden table by the sandbags."
     },
     {
       "id": "shot-roll-call",
-      "title": "Roll call",
       "alt": "Three helmeted soldiers face the camera in the rain beneath a guard tower."
     },
     {
+      "id": "shot-torch",
+      "alt": "Two maintenance workers weld a steel beam beside the tram line."
+    },
+    {
+      "id": "shot-inspection",
+      "alt": "A worker on a stepladder checks a high-voltage panel under a bright work light."
+    },
+    {
+      "id": "shot-chamber",
+      "alt": "A red light shines on the yellow platform between the arms of the test apparatus."
+    },
+    {
       "id": "shot-airfield-stripes",
-      "title": "The flight line",
       "alt": "Soldiers stand in the rain beside a striped C-47 and a fuel truck."
     },
     {
-      "id": "shot-red-light",
-      "title": "At the door",
-      "alt": "Red light falls across a paratrooper's back at the open door of a transport plane."
-    },
-    {
       "id": "shot-tail-lights",
-      "title": "After the turn",
       "alt": "A car's red tail lights glow on a tree-lined dirt road at night."
-    },
-    {
-      "id": "shot-spire",
-      "title": "The Spire",
-      "alt": "A blue beam rises from a tower into the clouds above a floodlit courtyard."
-    }
-  ],
-  "pillars": [
-    {
-      "num": "01",
-      "kicker": "Campaign",
-      "title": "A silent reply",
-      "text": "Give a thumbs-up when someone asks for the go-ahead."
-    },
-    {
-      "num": "02",
-      "kicker": "Exploration",
-      "title": "On the air",
-      "text": "Tune a desk radio to one of four Black Mesa stations."
-    },
-    {
-      "num": "03",
-      "kicker": "Training",
-      "title": "On the range",
-      "text": "Lean around cover, steady your aim and bandage a wound."
-    },
-    {
-      "num": "04",
-      "kicker": "Controls",
-      "title": "Your layout",
-      "text": "Customize your keyboard, mouse or controller, or choose a preset."
-    }
-  ],
-  "changelog": [
-    {
-      "version": "0.2.2",
-      "label": "PUBLIC ALPHA"
-    },
-    {
-      "version": "0.2.1",
-      "label": "PRE-RELEASE"
-    },
-    {
-      "version": "0.2.0",
-      "label": "PRE-RELEASE"
     }
   ],
   "creator": "Brandon Castellano",

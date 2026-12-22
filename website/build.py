@@ -101,9 +101,6 @@ def check_site(output, site):
     credits = unescape((output / "credits/index.html").read_text(encoding="ascii"))
     download = output / "download/index.html"
     instructions = unescape(download.read_text(encoding="ascii"))
-    for entry in site["changelog"]:
-        if f"v{entry['version']}</strong>" not in instructions or f">{entry['label']}</span>" not in instructions:
-            errors.append("Missing release history entry for " + entry["version"])
     ownership = re.search(r'<input [^>]*id="ownership"[^>]*>', instructions)
     if not ownership or "disabled" in ownership[0] or "required" not in ownership[0]:
         errors.append("The required ownership checkbox must remain interactive.")
@@ -118,8 +115,13 @@ def check_site(output, site):
             errors.append("Incorrect installer publisher notice.")
         if not publisher and "installer is unsigned" not in support:
             errors.append("Missing unsigned installer notice.")
+        if re.search(r"\bsurrender\b", support, re.I):
+            errors.append("Unexpected story-prompt control on the support page.")
         if (download, site["release"]["installer_url"]) not in links:
             errors.append("Missing Windows ZIP link on the download page.")
+        release_notes = f"https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{site['version']}"
+        if (download, release_notes) not in links:
+            errors.append("Missing GitHub release notes link on the download page.")
         for required in ("Install Static Line.exe", "game.zip", site["streaming"], site["release"]["sha256"]):
             if required not in instructions:
                 errors.append("Incomplete download instructions: " + required)

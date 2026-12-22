@@ -29,7 +29,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-brand" href="{{ root or './' }}">
+      <a class="site-brand" href="{{ root or './' }}"{% if nav_key == 'home' %} aria-current="page"{% endif %}>
         <img src="{{ root }}assets/img/sl-menu-shield.webp" width="40" height="40" alt="">
         <span class="site-brand-label">
           <span class="site-brand-title">{{ site.short_title }}</span>
@@ -45,8 +45,6 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="{{ root or './' }}"{% if nav_key == 'home' %} aria-current="page"{% endif %}>Overview</a></li>
-          <li><a href="{{ root or './' }}#screenshots">Screenshots</a></li>
           <li><a href="{{ root }}support/"{% if nav_key == 'support' %} aria-current="page"{% endif %}>Support</a></li>
           <li><a href="{{ root }}credits/"{% if nav_key == 'credits' %} aria-current="page"{% endif %}>Credits</a></li>
         </ul>
@@ -69,7 +67,7 @@
         <div>
           <div class="footer-heading">Pages</div>
           <ul class="footer-list">
-            <li><a href="{{ root or './' }}">Overview</a></li>
+            <li><a href="{{ root or './' }}">Home</a></li>
             <li><a href="{{ root }}download/">{{ setup_label }}</a></li>
             <li><a href="{{ root }}support/">Support &amp; Controls</a></li>
           </ul>

@@ -7,15 +7,41 @@
   if (download) {
     const ownership = download.querySelector("#ownership");
     const button = download.querySelector('button[type="submit"]');
-    const syncDownload = () => { button.disabled = !ownership.checked; };
+    const status = download.querySelector("#ownership-status");
+    const syncDownload = () => {
+      const ready = ownership.checked;
+      button.disabled = !ready;
+      download.classList.toggle("is-ready", ready);
+      if (status) {
+        status.textContent = ready ? (status.dataset.readyText || "") : (status.dataset.lockedText || "");
+      }
+    };
     ownership.addEventListener("change", syncDownload);
-    download.addEventListener("submit", event => {
+    download.addEventListener("submit", (event) => {
       if (!ownership.checked) event.preventDefault();
     });
     window.addEventListener("pageshow", syncDownload);
     syncDownload();
     button.hidden = false;
   }
+
+  // Open any <details> targeted by a URL fragment (e.g. /download/#verify).
+  const openHashDetails = () => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(id));
+    } catch {
+      target = document.getElementById(id);
+    }
+    const details = target?.closest("details");
+    if (details && !details.open) {
+      details.open = true;
+    }
+  };
+  openHashDetails();
+  window.addEventListener("hashchange", openHashDetails);
 
   // 1. Invoker Commands fallback (HTMLButtonElement.prototype.commandForElement)
   if (!("commandForElement" in HTMLButtonElement.prototype)) {
@@ -85,19 +111,19 @@
     if (!inner || !menu || !button) return;
     const nativePopover = typeof menu.showPopover === "function";
     if (!nativePopover) {
-      const toggle = open => {
+      const toggle = (open) => {
         menu.classList.toggle("menu-open", open);
         button.setAttribute("aria-expanded", String(open));
       };
       toggle(false);
       button.addEventListener("click", () => toggle(!menu.classList.contains("menu-open")));
-      document.addEventListener("click", event => {
+      document.addEventListener("click", (event) => {
         if (!button.contains(event.target)) toggle(false);
       });
-      header.addEventListener("focusout", event => {
+      header.addEventListener("focusout", (event) => {
         if (!header.contains(event.relatedTarget)) toggle(false);
       });
-      header.addEventListener("keydown", event => {
+      header.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && menu.classList.contains("menu-open")) {
           toggle(false);
           button.focus();
@@ -148,7 +174,7 @@
     initNavbar(header);
   }
 
-  // 6. Scroll-Snap Looping Carousel with Markers & Polite Live Status
+  // 6. Paged Scroll-Snap Looping Gallery Carousel with Full-Set Lightbox
   function initCarousel(root) {
     const track = root.querySelector(".sl-carousel-track");
     const prevBtn = root.querySelector('[data-direction="previous"]');
@@ -159,20 +185,28 @@
 
     const slides = Array.from(track.children);
     const count = slides.length;
+    if (!count) return;
+
+    if (!CSS.supports("order: sibling-count()")) {
+      track.style.setProperty("--children-count", String(count));
+    }
+
     const markers = [];
     if (markersNav) {
       markersNav.replaceChildren();
       slides.forEach((slide, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.setAttribute("aria-label", slide.dataset.markerName || `Go to slide ${idx + 1}`);
-        btn.addEventListener("click", () => goToIndex(idx, true));
+        btn.setAttribute("aria-label", slide.dataset.markerName || `Go to page ${idx + 1}`);
+        if (idx === 0) btn.setAttribute("aria-current", "true");
+        btn.addEventListener("click", () => goToMarker(idx));
         markersNav.append(btn);
         markers.push(btn);
       });
     }
 
     const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scrollTargetLeft = (el) => Math.round(el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2);
 
     const nearestIndex = () => {
       const center = track.scrollLeft + track.clientWidth / 2;
@@ -189,14 +223,20 @@
       return best;
     };
 
-    let settledIndex = -1;
+    let settledIndex = 0;
+    let activeVisualIndex = -1;
     let pendingIndex = null;
+    let requestScrollLeft = null;
+    let unparkedForMarker = false;
+    let queuedStep = 0;
     let rafId = 0;
 
     const spotlightBg = document.getElementById("spotlight-backdrop");
     const spotlightCounter = document.getElementById("spotlight-counter");
 
     const setActiveVisual = (idx) => {
+      if (idx === activeVisualIndex) return;
+      activeVisualIndex = idx;
       slides.forEach((s, i) => {
         s.dataset.active = String(i === idx);
       });
@@ -215,53 +255,107 @@
       }
     };
 
-    const scrollToSlide = (el, instant = false) => {
-      const targetLeft = el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2;
-      // A fractional scrollBy can snap to the next slide even when centered.
-      track.scrollTo({
-        left: Math.round(targetLeft),
-        behavior: instant || prefersReduced() ? "instant" : "smooth",
-      });
-    };
+    const setParking = (anchorIdx, currentVal, lockOverflow) => {
+      if (count < 3) return;
+      const anchor = slides[anchorIdx];
+      const before = anchor.offsetLeft;
+      const rel = before - track.scrollLeft;
+      if (currentVal === null) track.style.removeProperty("--current");
+      else track.style.setProperty("--current", String(currentVal));
+      const after = anchor.offsetLeft;
+      if (after === before) return;
 
-    // Bring the opposite end alongside the selected slide at each wrap point.
-    // Move it only when scrolling has finished so touch swipes stay native.
-    const centerSlide = (idx) => {
-      if (count >= 3) {
-        slides[0].style.order = idx === count - 1 ? "1" : "";
-        slides[count - 1].style.order = idx === 0 ? "-1" : "";
+      track.style.scrollSnapType = "none";
+      if (lockOverflow) track.style.overflowX = "hidden";
+      track.scrollTo({ left: Math.round(after - rel), behavior: "instant" });
+      track.style.scrollSnapType = "";
+      if (lockOverflow) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            track.style.overflowX = "";
+          });
+        });
       }
-      scrollToSlide(slides[idx], true);
     };
 
-    const goToIndex = (idx, direct = false) => {
-      const base = pendingIndex ?? settledIndex;
-      if (direct || pendingIndex !== null || Math.abs(idx - base) > 1) {
-        pendingIndex = null;
-        centerSlide(idx);
-        setActiveVisual(idx);
-        settledIndex = idx;
+    const scrollToSlide = (idx, instant = false) => {
+      const targetLeft = scrollTargetLeft(slides[idx]);
+      const useInstant = instant || prefersReduced();
+      if (useInstant) {
+        track.scrollTo({ left: targetLeft, behavior: "instant" });
+        return true;
+      }
+      requestScrollLeft = Math.round(track.scrollLeft);
+      track.scrollTo({ left: targetLeft, behavior: "smooth" });
+      return false;
+    };
+
+    const onSettle = (announce) => {
+      if (pendingIndex !== null && requestScrollLeft !== null && Math.round(track.scrollLeft) === requestScrollLeft) {
         return;
       }
-      pendingIndex = idx;
-      scrollToSlide(slides[idx]);
+      const idx = nearestIndex();
+      if (pendingIndex !== null && idx !== pendingIndex) {
+        return;
+      }
+      pendingIndex = null;
+      requestScrollLeft = null;
+      unparkedForMarker = false;
+      const replay = queuedStep;
+      queuedStep = 0;
+
+      const changed = idx !== settledIndex;
+      setParking(idx, idx, replay === 0);
+      setActiveVisual(idx);
+      settledIndex = idx;
+
+      if (announce && changed && statusEl) {
+        statusEl.textContent = slides[idx].getAttribute("aria-label") || `Page ${idx + 1} of ${count}`;
+      }
+      if (replay !== 0) {
+        step(replay);
+      }
     };
 
-    const step = (dir) => goToIndex(((pendingIndex ?? settledIndex) + dir + count) % count);
+    const step = (dir) => {
+      if (unparkedForMarker) {
+        queuedStep = dir;
+        return;
+      }
+      const base = pendingIndex ?? settledIndex;
+      const idx = (base + dir + count) % count;
+      pendingIndex = idx;
+      setActiveVisual(idx);
+      if (scrollToSlide(idx)) {
+        onSettle(true);
+      }
+    };
+
+    const goToMarker = (idx) => {
+      const current = pendingIndex ?? settledIndex;
+      if (idx === current) return;
+      unparkedForMarker = true;
+      setParking(settledIndex, null, false);
+      pendingIndex = idx;
+      setActiveVisual(idx);
+      if (scrollToSlide(idx)) {
+        onSettle(true);
+      }
+    };
+
+    const jumpSilent = (idx) => {
+      pendingIndex = null;
+      requestScrollLeft = null;
+      unparkedForMarker = false;
+      queuedStep = 0;
+      setParking(idx, idx, false);
+      track.scrollTo({ left: scrollTargetLeft(slides[idx]), behavior: "instant" });
+      setActiveVisual(idx);
+      settledIndex = idx;
+    };
 
     prevBtn?.addEventListener("click", () => step(-1));
     nextBtn?.addEventListener("click", () => step(1));
-
-    const onSettle = (announce) => {
-      const idx = nearestIndex();
-      pendingIndex = null;
-      setActiveVisual(idx);
-      if (idx !== settledIndex) centerSlide(idx);
-      if (announce && idx !== settledIndex && statusEl) {
-        statusEl.textContent = slides[idx].querySelector(".sl-shot-trigger").dataset.lightboxTitle;
-      }
-      settledIndex = idx;
-    };
 
     track.addEventListener("scroll", () => {
       if (pendingIndex !== null || rafId) return;
@@ -281,12 +375,16 @@
       }, { passive: true });
     }
 
-    // Center slide 0 silently on load
-    centerSlide(0);
-    setActiveVisual(0);
-    settledIndex = 0;
-    new ResizeObserver(() => centerSlide(settledIndex)).observe(track);
+    // Center page 0 silently on load without announcing.
+    jumpSilent(0);
+    new ResizeObserver(() => {
+      if (pendingIndex === null) {
+        track.scrollTo({ left: scrollTargetLeft(slides[settledIndex]), behavior: "instant" });
+      }
+    }).observe(track);
+
     track.addEventListener("keydown", (event) => {
+      if (event.target !== track) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         step(event.key === "ArrowLeft" ? -1 : 1);
@@ -295,18 +393,22 @@
 
     const lightbox = document.getElementById("sl-lightbox");
     if (!lightbox) return;
+    const triggers = Array.from(root.querySelectorAll("[data-lightbox-src]"));
+    const totalShots = triggers.length;
+    if (!totalShots) return;
+
     const lbImg = lightbox.querySelector("img");
     const lbTitle = lightbox.querySelector("#sl-lightbox-title");
     let selected = 0;
     const showShot = (idx) => {
-      selected = (idx + count) % count;
-      const trigger = slides[selected].querySelector("[data-lightbox-src]");
+      selected = (idx + totalShots) % totalShots;
+      const trigger = triggers[selected];
       lbImg.src = trigger.dataset.lightboxSrc;
       lbImg.alt = trigger.dataset.lightboxAlt;
       lbTitle.textContent = trigger.dataset.lightboxTitle;
     };
-    slides.forEach((slide, idx) => {
-      slide.querySelector("[data-lightbox-src]").addEventListener("click", () => {
+    triggers.forEach((trigger, idx) => {
+      trigger.addEventListener("click", () => {
         showShot(idx);
         lightbox.showModal();
       });
@@ -318,8 +420,12 @@
       if (event.key === "ArrowRight") showShot(selected + 1);
     });
     lightbox.addEventListener("close", () => {
-      goToIndex(selected, true);
-      slides[selected].querySelector("button").focus({ preventScroll: true });
+      const trigger = triggers[selected];
+      const pageIdx = Number(trigger.dataset.lightboxPage);
+      if (!Number.isNaN(pageIdx) && pageIdx !== settledIndex) {
+        jumpSilent(pageIdx);
+      }
+      trigger.focus({ preventScroll: true });
     });
   }
 

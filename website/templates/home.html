@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% set screenshot_pages = site.screenshots|batch(6)|list %}
+{% set total_shots = site.screenshots|length %}
+{% set total_pages = screenshot_pages|length %}
 
 {% block content %}
   <section class="editorial-hero" aria-label="Featured overview">
@@ -49,7 +52,7 @@
 
   <section id="screenshots" class="gallery-spotlight" aria-labelledby="gallery-heading">
     <div class="spotlight-bg" aria-hidden="true">
-      <img id="spotlight-backdrop" src="{{ root }}assets/img/{{ site.screenshots[0].id }}-960w.webp" width="960" height="540" alt="" loading="lazy">
+      <img id="spotlight-backdrop" src="{{ root }}assets/img/{{ screenshot_pages[0][0].id }}-960w.webp" width="960" height="540" alt="" loading="lazy">
     </div>
     <div class="spotlight-scrim" aria-hidden="true"></div>
 
@@ -58,55 +61,44 @@
         <div class="sl-carousel-bar section-head">
           <h2 id="gallery-heading">Screenshots</h2>
           <div class="sl-carousel-controls">
-            <span id="spotlight-counter">01 / {{ '%02d'|format(site.screenshots|length) }}</span>
-            <button type="button" class="sl-carousel-btn" data-direction="previous" aria-label="Previous screenshot">&larr;</button>
-            <button type="button" class="sl-carousel-btn" data-direction="next" aria-label="Next screenshot">&rarr;</button>
+            <span id="spotlight-counter" aria-hidden="true">01 / {{ '%02d'|format(total_pages) }}</span>
+            <button type="button" class="sl-carousel-btn" data-direction="previous" aria-label="Previous screenshot page">&larr;</button>
+            <button type="button" class="sl-carousel-btn" data-direction="next" aria-label="Next screenshot page">&rarr;</button>
           </div>
         </div>
-        <div class="sl-carousel-track" tabindex="0" role="group" aria-label="Screenshot slides">
-          {% for shot in site.screenshots %}
-            {% set number = '%02d'|format(loop.index) %}
-            <div class="sl-shot-slide"
+        <div class="sl-carousel-track" tabindex="0" role="group" aria-label="Screenshot pages">
+          {% for page in screenshot_pages %}
+            {% set page_idx = loop.index0 %}
+            <div class="sl-gallery-page"
                  role="group"
                  aria-roledescription="slide"
-                 aria-label="{{ loop.index }} of {{ loop.length }}"
-                 data-marker-name="Go to {{ number }} - {{ shot.title }}"
-                 data-bg="{{ root }}assets/img/{{ shot.id }}-960w.webp">
-              <button type="button"
-                      class="sl-shot-trigger"
-                      aria-label="Enlarge {{ shot.title }}"
-                      data-lightbox-src="{{ root }}assets/img/{{ shot.id }}-1600w.webp"
-                      data-lightbox-alt="{{ shot.alt }}"
-                      data-lightbox-title="{{ number }} / {{ '%02d'|format(loop.length) }} - {{ shot.title }}">
-                <picture>
-                  <source type="image/webp" srcset="{{ root }}assets/img/{{ shot.id }}-640w.webp 640w, {{ root }}assets/img/{{ shot.id }}-960w.webp 960w, {{ root }}assets/img/{{ shot.id }}-1600w.webp 1600w" sizes="(max-width: 860px) 86vw, 704px">
-                  <img src="{{ root }}assets/img/{{ shot.id }}-1280w.jpg" width="1280" height="720" alt="{{ shot.alt }}" loading="lazy">
-                </picture>
-                <span class="sl-shot-caption" aria-hidden="true"><span class="sl-shot-index">{{ number }}</span>{{ shot.title }}</span>
-              </button>
+                 aria-label="Page {{ loop.index }} of {{ total_pages }}"
+                 data-marker-name="Go to page {{ loop.index }} of {{ total_pages }}"
+                 data-bg="{{ root }}assets/img/{{ page[0].id }}-960w.webp">
+              <div class="sl-shot-grid" data-count="{{ page|length }}">
+                {% for shot in page %}
+                  {% set shot_num = page_idx * 6 + loop.index %}
+                  {% set number = '%02d'|format(shot_num) %}
+                  <button type="button"
+                          class="sl-shot-trigger"
+                          aria-label="Enlarge screenshot {{ shot_num }} of {{ total_shots }}"
+                          data-lightbox-index="{{ shot_num - 1 }}"
+                          data-lightbox-page="{{ page_idx }}"
+                          data-lightbox-src="{{ root }}assets/img/{{ shot.id }}-1600w.webp"
+                          data-lightbox-alt="{{ shot.alt }}"
+                          data-lightbox-title="{{ number }} / {{ '%02d'|format(total_shots) }}">
+                    <picture>
+                      <source type="image/webp" srcset="{{ root }}assets/img/{{ shot.id }}-640w.webp 640w, {{ root }}assets/img/{{ shot.id }}-960w.webp 960w, {{ root }}assets/img/{{ shot.id }}-1600w.webp 1600w" sizes="(max-width: 36rem) 46vw, (max-width: 58rem) 46vw, 410px">
+                      <img src="{{ root }}assets/img/{{ shot.id }}-1280w.jpg" width="1280" height="720" alt="{{ shot.alt }}" loading="lazy">
+                    </picture>
+                  </button>
+                {% endfor %}
+              </div>
             </div>
           {% endfor %}
         </div>
         <p class="visually-hidden" role="status" aria-live="polite"></p>
-        <nav class="sl-carousel-markers" aria-label="Choose a screenshot"></nav>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-compact section-alt" aria-labelledby="specs-heading">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="specs-heading">Playing Static Line</h2>
-      </div>
-      <hr class="sl-static-rule" aria-hidden="true">
-      <div class="pillar-grid">
-        {% for pillar in site.pillars %}
-          <article class="pillar-card">
-            <div class="sl-num-eyebrow"><span class="num">{{ pillar.num }}</span><span>{{ pillar.kicker }}</span></div>
-            <h3>{{ pillar.title }}</h3>
-            <p>{{ pillar.text }}</p>
-          </article>
-        {% endfor %}
+        <nav class="sl-carousel-markers" aria-label="Choose a screenshot page"></nav>
       </div>
     </div>
   </section>
@@ -114,26 +106,25 @@
   <section class="section-compact" aria-labelledby="handoff-heading">
     <div class="container">
       <div class="cta-band">
-        <div>
-          <div class="sl-eyebrow">Release status</div>
-          <h2 id="handoff-heading">{{ site.release.status_label }}</h2>
-          <p>{{ site.release.status_note }}</p>
-          {% if site.community.discord_url %}
-            <p id="community"><strong>Help make Static Line.</strong> We're looking for voice actors, animators and playtesters. Join our Discord to volunteer.</p>
-          {% endif %}
+        <div class="cta-play">
+          <div class="sl-eyebrow">{{ site.release.status_label }} v{{ version }}</div>
+          <h2 id="handoff-heading">Play Static Line</h2>
+          <p>Free for Windows via Steam. Guided installer included.</p>
           <div class="hero-actions">
-            <a class="sl-btn sl-btn-primary" href="{{ root }}download/">{{ setup_label }}</a>
-            {% if site.community.discord_url %}
-              <a class="sl-btn" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
-            {% endif %}
+            <a class="sl-btn sl-btn-primary" href="{{ root }}download/">{{ setup_label }} <span class="sl-kbd">v{{ version }}</span></a>
             <a class="sl-btn" href="{{ root }}support/#controls">Controls</a>
           </div>
         </div>
-        <ul class="req-mini-list" aria-label="Requirements at a glance">
-          <li><span class="req-check" aria-hidden="true">&#10003;</span>Windows 10 or 11 (64-bit)</li>
-          <li><span class="req-check" aria-hidden="true">&#10003;</span>Steam and Source SDK Base 2013 Singleplayer</li>
-          <li><span class="req-check" aria-hidden="true">&#10003;</span><a href="{{ root }}download/#games">4 required games on Steam</a></li>
-        </ul>
+        {% if site.community.discord_url %}
+          <div id="community" class="cta-community">
+            <div class="sl-eyebrow">Discord</div>
+            <h3>Help make Static Line</h3>
+            <p>We're looking for voice actors, animators and playtesters.</p>
+            <div class="hero-actions">
+              <a class="sl-btn" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
+            </div>
+          </div>
+        {% endif %}
       </div>
     </div>
   </section>
@@ -143,7 +134,7 @@
   {% if show_trailer %}
     <dialog id="trailer-dialog" class="sl-dialog" closedby="any" aria-labelledby="trailer-dialog-title">
       <div class="sl-dialog-head">
-        <h1 id="trailer-dialog-title">Static Line / First look</h1>
+        <h1 id="trailer-dialog-title">Static Line / Teaser</h1>
         <button type="button" class="sl-btn sl-btn-sm" command="close" commandfor="trailer-dialog">Close</button>
       </div>
       <div class="theater-stage">
@@ -162,12 +153,19 @@
                   allowfullscreen></iframe>
         {% endif %}
       </div>
+      {% if site.youtube_trailers %}
+        <div class="sl-dialog-foot">
+          {% for film in site.youtube_trailers %}
+            <a href="https://www.youtube.com/watch?v={{ film.id }}" rel="noopener noreferrer">Watch the {{ film.title|lower }} on YouTube <span aria-hidden="true">&nearr;</span></a>
+          {% endfor %}
+        </div>
+      {% endif %}
     </dialog>
   {% endif %}
 
   <dialog id="sl-lightbox" class="sl-dialog" closedby="any" aria-labelledby="sl-lightbox-title">
     <div class="sl-dialog-head">
-      <h1 id="sl-lightbox-title" aria-live="polite">Screenshot</h1>
+      <h1 id="sl-lightbox-title" aria-live="polite">01 / {{ '%02d'|format(total_shots) }}</h1>
       <button type="button" class="sl-btn sl-btn-sm" command="close" commandfor="sl-lightbox">Close</button>
     </div>
     <img width="1600" height="900" alt="">
