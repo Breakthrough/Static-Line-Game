@@ -4,7 +4,7 @@
 
 Static Line is Brandon Castellano's free single-player game built on the Source Engine. A jammed door and a phone call send Gordon Freeman on a detour through Black Mesa.
 
-[Website](https://breakthrough.github.io/Static-Line-Game/) | [Discord](https://discord.gg/KfE4PTZuR) | [Report a bug](https://github.com/Breakthrough/Static-Line-Game/issues/new) | [Credits](CREDITS.md)
+[Website](https://breakthrough.github.io/Static-Line-Game/) | [Discord](https://discord.gg/KfE4PTZuR) | [Changelog](CHANGELOG.md) | [Report a bug](https://github.com/Breakthrough/Static-Line-Game/issues/new) | [Credits](CREDITS.md)
 
 ## Before you play
 
