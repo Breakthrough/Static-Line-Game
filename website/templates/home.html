@@ -110,6 +110,9 @@
           <div class="sl-eyebrow">Release status</div>
           <h2 id="handoff-heading">{{ site.release.status_label }}</h2>
           <p>{{ site.release.status_note }}</p>
+          {% if site.community.discord_url %}
+            <p id="community"><strong>Want to help make Static Line?</strong> We're looking for voice actors, animators and playtesters. Join our Discord and tell us what you'd like to do.</p>
+          {% endif %}
           <div class="hero-actions">
             <a class="sl-btn sl-btn-primary" href="{{ root }}download/">{{ setup_label }}</a>
             {% if site.community.discord_url %}

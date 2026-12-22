@@ -40,6 +40,13 @@
             <li>Check <code>console.log</code> for personal information. Only share it privately.</li>
           </ul>
         </div>
+        {% if site.community.discord_url %}
+          <section id="community" aria-labelledby="contribute-heading">
+            <hr class="sl-static-rule" aria-hidden="true">
+            <h2 id="contribute-heading" class="section-title">Help make Static Line</h2>
+            <p>We're looking for people to help with voice acting, animation and playtesting. <a href="{{ site.community.discord_url }}" rel="noopener noreferrer">Reach out on Discord</a> and let us know which role interests you.</p>
+          </section>
+        {% endif %}
       </aside>
 
       <section class="sl-accordion" aria-labelledby="faq-heading">
