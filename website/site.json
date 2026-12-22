@@ -9,14 +9,14 @@
     "Windows"
   ],
   "release": {
-    "status": "pending",
+    "status": "live",
     "status_label": "PUBLIC ALPHA",
-    "status_note": "The Windows alpha will be available here after testing.",
+    "status_note": "Static Line v0.2.2 is available for Windows.",
     "installer_filename": "StaticLine-{version}.zip",
     "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
-    "installer_size": "",
-    "verified_publisher": "",
-    "sha256": ""
+    "installer_size": "1.98 GB",
+    "verified_publisher": "Brandon Castellano",
+    "sha256": "626c32ab3f4dd582e44ca82e6e65c85ee2ba92c7d84c4e513ddcbd39b9295d49"
   },
   "streaming": "This alpha contains copyrighted music and is not streamer-safe. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream audio. These settings don't guarantee copyright clearance.",
   "trailer": {
