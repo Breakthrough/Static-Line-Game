@@ -18,7 +18,7 @@
     "verified_publisher": "Brandon Castellano",
     "sha256": "626c32ab3f4dd582e44ca82e6e65c85ee2ba92c7d84c4e513ddcbd39b9295d49"
   },
-  "streaming": "This alpha contains copyrighted music and is not streamer-safe. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream audio. These settings don't guarantee copyright clearance.",
+  "streaming": "This alpha contains copyrighted music. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream. This doesn't guarantee copyright clearance.",
   "trailer": {
     "mode": "local",
     "duration": "0:15",
@@ -147,7 +147,7 @@
       "num": "04",
       "kicker": "Controls",
       "title": "Your layout",
-      "text": "Use a keyboard and mouse or a controller. Choose a preset or change individual buttons."
+      "text": "Customize your keyboard, mouse or controller, or choose a preset."
     }
   ],
   "changelog": [

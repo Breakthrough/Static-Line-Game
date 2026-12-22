@@ -473,7 +473,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 1rem;
-    margin-block-start: 2rem;
+    margin-block-start: 1.25rem;
   }
 
   .install-layout {
@@ -601,6 +601,30 @@
     flex-shrink: 0;
   }
 
+  .page-jumps {
+    gap: 0.2rem 0.95rem;
+  }
+
+  .page-jumps li::before {
+    display: none;
+  }
+
+  .page-jumps a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .key-group {
+    white-space: nowrap;
+  }
+
+  table.sl-table .sl-kbd {
+    min-inline-size: 1.6rem;
+    min-block-size: 1.5rem;
+    padding: 0.08rem 0.35rem;
+  }
+
   @media (max-width: 30rem) {
     .hero-copy .sl-eyebrow {
       letter-spacing: 0.12em;
@@ -720,6 +744,12 @@
     border-color: rgba(10, 12, 16, 0.55);
     color: var(--sl-dark);
     font-weight: 600;
+  }
+
+  .sl-btn-primary:disabled .sl-kbd,
+  .sl-btn-primary[aria-disabled="true"] .sl-kbd {
+    border-color: var(--border-strong);
+    color: var(--text-muted);
   }
 
   .sl-btn-ghost {
@@ -1159,14 +1189,58 @@
     padding-inline-start: clamp(1rem, 2vw, 1.5rem);
   }
 
-  #history { margin-block-start: 1.75rem; }
+  .notice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.65rem 0 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .notice-list strong {
+    display: block;
+    color: var(--text-primary);
+    margin-block-end: 0.1rem;
+  }
+
+  .report-checklist {
+    margin-block-start: 1rem;
+    padding: 0.9rem;
+    background: var(--sl-recess);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+  }
+
+  .report-checklist strong {
+    display: block;
+    color: var(--accent-primary);
+    margin-block-end: 0.35rem;
+  }
+
+  .report-checklist ul {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .report-checklist code {
+    font-size: 0.85em;
+  }
+
+  .section-intro {
+    max-inline-size: 62ch;
+    margin-block: 0.5rem 0;
+  }
+
+  #history { margin-block-start: 1.5rem; }
   #history ul { list-style: none; margin: 0; padding: 0; }
   #history li {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 0.75rem;
+    padding-block: 0.55rem;
     border-block-start: 1px solid var(--border-subtle);
   }
 
@@ -1181,14 +1255,14 @@
 
   .install-steps {
     padding-inline-start: 2.4rem;
-    margin-block: 1.5rem;
+    margin-block: 1rem 1.25rem;
     max-inline-size: 62ch;
     list-style-type: decimal-leading-zero;
   }
 
   .install-steps li {
     padding-inline-start: 0.75rem;
-    margin-block-end: 1.5rem;
+    margin-block-end: 1.2rem;
   }
 
   .install-steps li::marker {
@@ -1197,7 +1271,7 @@
   }
 
   .verify-zip {
-    margin-block-start: 1.75rem;
+    margin-block-start: 0;
   }
 
   .file-hash {
@@ -1509,7 +1583,7 @@
     font-size: 0.92rem;
     text-align: start;
     --label-2: "Keyboard / Mouse";
-    --label-3: "Xbox / Steam Input (Default)";
+    --label-3: "Xbox / Steam Input";
   }
 
   table.sl-table caption {
@@ -1530,8 +1604,9 @@
 
   table.sl-table th,
   table.sl-table td {
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 1rem;
     border-block-end: 1px solid var(--border-subtle);
+    text-align: start;
   }
 
   table.sl-table thead th {
@@ -1553,9 +1628,9 @@
 
   @container (width < 600px) {
     table.sl-table,
+    table.sl-table caption,
     table.sl-table thead,
     table.sl-table tbody,
-    table.sl-table tr,
     table.sl-table th,
     table.sl-table td {
       display: block;
@@ -1570,27 +1645,40 @@
       white-space: nowrap;
     }
 
-    table.sl-table tr {
-      margin-block-end: 0.85rem;
-      border-block-end: 2px solid var(--border-strong);
+    table.sl-table tbody tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+      column-gap: 0.5rem;
+      border-block-end: 1px solid var(--border-strong);
     }
 
     table.sl-table tbody th {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 2;
+      grid-column: 1 / -1;
+      position: static;
+      padding: 0.55rem 0.75rem;
       background: var(--sl-panel);
-      border-block-end: 1px solid var(--accent-primary);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    table.sl-table td {
+      min-inline-size: 0;
+      padding: 0.5rem 0.75rem 0.65rem;
+      border-block-end: 0;
+    }
+
+    table.sl-table .sl-kbd {
+      min-inline-size: 1.4rem;
+      padding: 0.06rem 0.3rem;
     }
 
     table.sl-table td::before {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-primary);
-      margin-block-end: 0.25rem;
+      margin-block-end: 0.2rem;
     }
 
     table.sl-table td:nth-child(2)::before {
