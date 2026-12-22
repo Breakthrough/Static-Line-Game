@@ -9,6 +9,10 @@
         <h1 id="main-content" tabindex="-1">{{ setup_label }}</h1>
         <p class="release-summary">{{ site.release.status_label }}{% if available %} v{{ version }}{% endif %} &middot; Windows 10 or 11 (64-bit)</p>
         {% if not available %}<p id="pending">{{ site.release.status_note }}</p>{% endif %}
+        <p id="photosensitivity" role="note">
+          <strong>Flashing lights warning</strong>
+          Static Line contains strobe effects and rapid flashes that can trigger seizures in people with photosensitive epilepsy.
+        </p>
         <p id="ownership-info">{{ site.ownership_notice }} You don't need to install them.</p>
         <ul class="download-games" aria-label="Required games on Steam">
           {% for entry in site.game_credits %}
@@ -21,12 +25,12 @@
             <span>I acknowledge that I own these games.</span>
           </label>
           <div class="hero-actions">
-            <button type="submit" class="sl-btn sl-btn-primary" disabled{% if available %} hidden{% else %} aria-describedby="pending"{% endif %}>
+            <button type="submit" class="sl-btn sl-btn-primary" disabled{% if available %} hidden{% endif %} aria-describedby="photosensitivity{% if not available %} pending{% endif %}">
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg>
               {% if available %}Download ZIP{% if site.release.installer_size %} <span class="sl-kbd">{{ site.release.installer_size }}</span>{% endif %}{% else %}Not available yet{% endif %}
             </button>
             {% if available %}
-            <noscript><button type="submit" class="sl-btn sl-btn-primary">Download ZIP</button></noscript>
+            <noscript><button type="submit" aria-describedby="photosensitivity" class="sl-btn sl-btn-primary">Download ZIP</button></noscript>
             {% endif %}
             <a class="sl-btn sl-btn-ghost" href="#setup">How to install</a>
           </div>

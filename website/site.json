@@ -40,6 +40,11 @@
       "alt": "Headlights illuminate an underground track as a tram rounds the bend."
     },
     {
+      "id": "shot-night-shift",
+      "title": "Behind the screen",
+      "alt": "Two figures cast shadows on the bright curtains of a booth above the tracks."
+    },
+    {
       "id": "shot-torch",
       "title": "Track maintenance",
       "alt": "Two maintenance workers weld a steel beam beside the tram line."
@@ -48,6 +53,11 @@
       "id": "shot-transit",
       "title": "Sector G station",
       "alt": "A guard sits below the Black Mesa Transit map beside the tram platform."
+    },
+    {
+      "id": "shot-inspection",
+      "title": "Inspection bay",
+      "alt": "A worker on a stepladder checks a high-voltage panel under a bright work light."
     },
     {
       "id": "shot-office",
@@ -65,6 +75,11 @@
       "alt": "A red light shines on the yellow platform between the arms of the test apparatus."
     },
     {
+      "id": "shot-apparatus",
+      "title": "Power on",
+      "alt": "A figure in an orange suit stands beside a machine glowing green and yellow."
+    },
+    {
       "id": "shot-airfield-beacons",
       "title": "England, 1944",
       "alt": "A red airfield beacon glows through the mist in front of a distant aircraft."
@@ -80,9 +95,29 @@
       "alt": "Soldiers gather around a lamp on a wooden table by the sandbags."
     },
     {
+      "id": "shot-roll-call",
+      "title": "Roll call",
+      "alt": "Three helmeted soldiers face the camera in the rain beneath a guard tower."
+    },
+    {
       "id": "shot-airfield-stripes",
       "title": "The flight line",
       "alt": "Soldiers stand in the rain beside a striped C-47 and a fuel truck."
+    },
+    {
+      "id": "shot-red-light",
+      "title": "At the door",
+      "alt": "Red light falls across a paratrooper's back at the open door of a transport plane."
+    },
+    {
+      "id": "shot-tail-lights",
+      "title": "After the turn",
+      "alt": "A car's red tail lights glow on a tree-lined dirt road at night."
+    },
+    {
+      "id": "shot-spire",
+      "title": "The Spire",
+      "alt": "A blue beam rises from a tower into the clouds above a floodlit courtyard."
     }
   ],
   "pillars": [
