@@ -1,16 +1,21 @@
-# Half-Life: Static Line - credits and asset sources
+# Static Line - credits and asset sources
 
 Brandon Castellano designed, wrote and programmed Static Line and created the maps, original models, textures, animation and sound effects. The [closing credits](https://breakthrough.github.io/Static-Line-Game/credits/#roll) list individual contributions by department.
 
-## Website and press kit
+| Credit | Contributor |
+| --- | --- |
+| Story contributions (character interactions) | Caroline Rose |
+| Playtesting | Caroline Rose |
+
+## Website and media
 
 The public [website branch](https://github.com/Breakthrough/Static-Line-Game/tree/gh-pages/website) holds the material used to build the site. These paths are relative to the [published site](https://breakthrough.github.io/Static-Line-Game/).
 
 | Location | What is there | Source |
 | --- | --- | --- |
 | `assets/img/` | Static Shield, wordmark, social card and gallery | Project artwork and in-game captures. The shield incorporates the Half-Life lambda. Captures include assets from the games below. |
-| [assets/video/teaser.mp4](https://breakthrough.github.io/Static-Line-Game/assets/video/teaser.mp4) and [teaser.vtt](https://breakthrough.github.io/Static-Line-Game/assets/video/teaser.vtt) | 30-second teaser with English captions | Gameplay footage, campaign dialogue, sound effects, synthesized chimes and radio static. |
-| [assets/press/StaticLine-PressKit.zip](https://breakthrough.github.io/Static-Line-Game/assets/press/StaticLine-PressKit.zip) | Logos, key art, eleven 1080p stills, fact sheet and credits | Project artwork and screenshots from the same sessions as the gallery. |
+| [assets/video/teaser.mp4](https://breakthrough.github.io/Static-Line-Game/assets/video/teaser.mp4) and [teaser.vtt](https://breakthrough.github.io/Static-Line-Game/assets/video/teaser.vtt) | 15-second One of Those Days / Rain teaser with English captions | Static Line gameplay and dialogue, C-47 engine audio, transit chime, gate, electrical surge, rain and title chord. |
+| [assets/press/StaticLine-PressKit.zip](https://breakthrough.github.io/Static-Line-Game/assets/press/StaticLine-PressKit.zip) | Logos, key art, gallery stills, fact sheet and credits | Project artwork and in-game screenshots. |
 | `assets/fonts/` | Local fonts and notices | [Jost](https://breakthrough.github.io/Static-Line-Game/assets/fonts/Jost-OFL.txt), [Saira](https://breakthrough.github.io/Static-Line-Game/assets/fonts/Saira-OFL.txt), [JetBrains Mono](https://breakthrough.github.io/Static-Line-Game/assets/fonts/JetBrainsMono-OFL.txt) and [Atkinson Hyperlegible Next](https://breakthrough.github.io/Static-Line-Game/assets/fonts/AtkinsonNext-OFL.txt), SIL Open Font License 1.1. |
 
 ## Game assets
@@ -19,7 +24,7 @@ These credits cover work used during development, including alternate mixes and 
 
 | Source | Contribution |
 | --- | --- |
-| Valve - [Half-Life 2](https://store.steampowered.com/app/220/) | The Half-Life setting, Source engine, textures, models, animation, effects and music |
+| Valve - [Half-Life 2](https://store.steampowered.com/app/220/) | The Half-Life 2 setting, Source engine, textures, models, animation, effects and music |
 | Valve and the Day of Defeat team - [Day of Defeat: Source](https://store.steampowered.com/app/300/) | Textures, models, animation, sounds and voices |
 | Crowbar Collective - [Black Mesa](https://store.steampowered.com/app/362890/) | Sector C station, models, textures, sound effects and voices |
 | New World Interactive - [Day of Infamy](https://store.steampowered.com/app/447820/) | Models, textures and sound effects |
@@ -46,14 +51,14 @@ These credits cover work used during development, including alternate mixes and 
 
 The radio edits of "Slide" and "Para Improvisar" were shortened, mixed and equalized. "Slide" and its edit are under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). "Para Improvisar" is under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-Private playtests also use two film excerpts on the lounge television and a projector, including "Comfortably Numb". Neither film excerpt is in the press kit.
+The Windows alpha includes two excerpts from *Pink Floyd - The Wall* (1982), including "Comfortably Numb". These are separate from the website media. See the [streaming warning](README.md#before-you-play) before broadcasting gameplay.
 
 ## Engine, tools and acknowledgments
 
 Valve's Source SDK Base 2013 Singleplayer and [Mapbase](https://github.com/mapbase-source/source-sdk-2013/wiki/Using-Mapbase-Content) power the game. The development tools include Hammer++, Blender Source Tools, Crowbar and [FFmpeg](https://ffmpeg.org/). The movie player uses shared FFmpeg libraries under LGPL 2.1 or later.
 
-Thanks to the original game teams, Mapbase contributors, the Source modding community and everyone who played an unfinished build and told me where they got stuck.
+Thanks to the original game teams, Mapbase contributors, the Source Engine community and everyone who played an unfinished build and told me where they got stuck.
 
 ## Scope of CC0
 
-Brandon Castellano's original contributions published here are dedicated under [CC0 1.0 Universal](LICENSE). This dedication covers only his own rights. It grants no rights to third-party materials or trademarks, including those visible or audible in screenshots and videos. The project owner will address copyright and licensing issues for distribution.
+Brandon Castellano's original contributions published here are dedicated under [CC0 1.0 Universal](LICENSE). This dedication covers only his own rights. It grants no rights to third-party materials or trademarks, including those visible or audible in screenshots and videos.
