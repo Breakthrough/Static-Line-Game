@@ -82,6 +82,92 @@
           <summary>How do I change graphics or brightness?</summary>
           <div class="sl-accordion-body">
             <p>Open <strong>Settings &gt; Graphics</strong>. Set brightness to 50% for the original lighting.</p>
+            {# The Quality row comes with 0.2.3. tools/test_graphics_presets.py compares this table with the game. #}
+            {% if version.split('.')|map('int')|list >= [0, 2, 3] %}
+            <p><strong>Quality</strong> sets all values in this table. If the game is slow, try the next lower preset. Change one row and the preset shows <strong>Custom</strong>.</p>
+            <p>If the anti-aliasing changes, the picture restarts. Then the game asks to keep it. Without an answer in 15 seconds, the old anti-aliasing comes back and the other values of the preset stay.</p>
+            <p><strong>Known issue in 0.2.3:</strong> Choose <strong>Low</strong> or change <strong>Texture and model detail</strong> from the main menu. A change during a chapter can crash the game.</p>
+            <div tabindex="0" role="region" aria-labelledby="graphics-table-caption" class="table-wrapper">
+              <table class="sl-table" style="--label-2: 'What it does'; --label-3: 'Low / Medium / High / Ultra'; overflow-wrap: break-word;">
+                <caption id="graphics-table-caption">Graphics presets</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Setting</th>
+                    <th scope="col">What it does</th>
+                    <th scope="col">Low / Medium / High / Ultra</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Render scale</th>
+                    <td>Draws the 3D picture larger and scales it down for smoother edges. 2.0x draws four times the pixels. Above 1.0x, particles lose their soft edges. Uses the graphics card.</td>
+                    <td>Off / Off / Off / 2.0x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Downscale filter</th>
+                    <td>How the larger picture is scaled down. Smooth hides shimmer on thin lines. It needs a render scale above 1.0x. Uses the graphics card.</td>
+                    <td>Crisp / Crisp / Crisp / Crisp</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Texture filtering</th>
+                    <td>Keeps ground and wall textures sharp at flat angles. Uses the graphics card.</td>
+                    <td>Anisotropic 4x / Anisotropic 8x / Anisotropic 16x / Anisotropic 16x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Texture and model detail</th>
+                    <td>Reduced uses smaller textures and simpler models. Uses the graphics memory.</td>
+                    <td>Reduced / Full / Full / Full</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Smooth foliage edges</th>
+                    <td>Smooths the cut edges of leaves, grass and fences. It needs anti-aliasing (MSAA) on the Display page. Uses the graphics card.</td>
+                    <td>On / On / On / On</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Grass distance</th>
+                    <td>How far away grass is drawn. A short distance shows bare ground on far fields. Uses the processor.</td>
+                    <td>Standard / Far / Farthest / Farthest</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Small far objects</th>
+                    <td>Fades out objects that look small on the screen. Uses the processor.</td>
+                    <td>Fade early / Fade early / Always drawn / Always drawn</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bullet holes and marks</th>
+                    <td>How many marks stay on walls and ground before the oldest ones go away. Uses the processor.</td>
+                    <td>Up to 512 / Up to 1,024 / Up to 2,048 / Up to 2,048</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Water</th>
+                    <td>Simple has no live reflections. The higher values draw the scene again for the water. Uses the processor and the graphics card.</td>
+                    <td>Simple / Reflects the land / Reflects everything / Farther reflections</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Shadows</th>
+                    <td>Simple draws a soft spot below people and objects. The higher values draw their real shape. Uses the processor and the graphics card.</td>
+                    <td>Simple / Standard / Full / Full</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Light quality</th>
+                    <td>How many lamps cast moving shadows at the same time. Uses the processor and the graphics card.</td>
+                    <td>Low / Medium / High / High</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Screens</th>
+                    <td>Analogue shows the lines and the noise of an old television. Clean shows a clear picture behind the same glass. Uses the graphics card.</td>
+                    <td>Clean / Analogue / Analogue / Analogue</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Anti-aliasing (MSAA)</th>
+                    <td>Smooths the edges of geometry. The picture restarts on Apply. Then the game asks to keep it. Uses the graphics card.</td>
+                    <td>2x / 4x / 8x / 8x</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>See the <a href="{{ root }}download/#requirements">recommended PC for each preset</a>.</p>
+            {% endif %}
           </div>
         </details>
 

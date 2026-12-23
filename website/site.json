@@ -12,12 +12,18 @@
   "release": {
     "status": "live",
     "status_label": "PUBLIC ALPHA",
-    "status_note": "Static Line v0.2.2 is available for Windows.",
+    "status_note": "Static Line v0.2.3 is available for Windows.",
     "installer_filename": "StaticLine-{version}.zip",
-    "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip",
-    "installer_size": "1.98 GB",
+    "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.3/StaticLine-0.2.3.zip",
+    "installer_size": "2.00 GB",
+    "mirrors": [
+      {
+        "name": "Google Drive",
+        "url": "https://drive.google.com/file/d/1M8FXe1TONT6qoG92whiDagPZShAvWJ6N/view"
+      }
+    ],
     "verified_publisher": "Brandon Castellano",
-    "sha256": "626c32ab3f4dd582e44ca82e6e65c85ee2ba92c7d84c4e513ddcbd39b9295d49"
+    "sha256": "60000a808db95e495130fcff7837a81e6e4c05ef8783ac964422c4aa4a5b9e78"
   },
   "streaming": "This alpha contains copyrighted music. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream. This doesn't guarantee copyright clearance.",
   "trailer": {
@@ -201,7 +207,7 @@
   ],
   "notice": "Static Line is an independent, non-commercial game. The studios credited here do not sponsor or endorse it. Third-party works and trademarks belong to their respective owners.",
   "ownership_notice": "You must own all four games on Steam to play Static Line.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "credits": [
     {
       "label": "Design and code",
@@ -265,8 +271,8 @@
     },
     {
       "label": "Music on this ride",
-      "title": "Daydream in Blue",
-      "detail": "I Monster"
+      "title": "Nitedrive",
+      "detail": "F.U.S.E."
     },
     {
       "label": "",
@@ -275,13 +281,18 @@
     },
     {
       "label": "",
-      "title": "I'm Alive",
-      "detail": "TTRRUUCES"
+      "title": "Old Transistor Radio",
+      "detail": "GUM & Ambrose Kenny-Smith"
     },
     {
       "label": "In the main menu",
       "title": "I'll Be Seeing You",
       "detail": "Tommy Dorsey and His Orchestra with Frank Sinatra\nWritten by Sammy Fain & Irving Kahal"
+    },
+    {
+      "label": "",
+      "title": "Confessin' The Blues",
+      "detail": "The Rolling Stones\nWritten by Jay McShann & Walter Brown"
     },
     {
       "label": "Original score",

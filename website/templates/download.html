@@ -48,6 +48,12 @@
             &middot; <a href="https://github.com/Breakthrough/Static-Line-Game/releases/tag/v{{ version }}" rel="noopener noreferrer">Release notes <span aria-hidden="true">&nearr;</span></a>
             &middot; <a href="#setup">How to install <span aria-hidden="true">&darr;</span></a>
           </p>
+          {% if site.release.mirrors is defined %}
+            <p class="package-name">
+              Slow download? Get the same file from
+              {% for mirror in site.release.mirrors %}{% if not loop.first %} or {% endif %}<a href="{{ mirror.url }}" rel="noopener noreferrer">{{ mirror.name }} <span aria-hidden="true">&nearr;</span></a>{% endfor %}.
+            </p>
+          {% endif %}
         {% endif %}
       </div>
     </div>
@@ -57,6 +63,45 @@
     <div class="container download-flow">
       <h2 id="setup-heading" class="section-title">How to install</h2>
       <p class="section-intro">Requires DirectX 9+, <a href="https://store.steampowered.com/about/" rel="noopener noreferrer">Steam</a>, and the free Source SDK (~8 GB). The installer walks you through setup.</p>
+
+      {# The presets come with 0.2.3. #}
+      {% if version.split('.')|map('int')|list >= [0, 2, 3] %}
+      <div id="requirements" tabindex="0" role="region" aria-labelledby="requirements-caption" class="table-wrapper">
+        <table class="sl-table" style="--label-2: 'Processor'; --label-3: 'Graphics card';">
+          <caption id="requirements-caption">Recommended PC for each graphics preset</caption>
+          <thead>
+            <tr>
+              <th scope="col">Preset</th>
+              <th scope="col">Processor</th>
+              <th scope="col">Graphics card</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Low</th>
+              <td>Ryzen 7 2700</td>
+              <td>GeForce GTX 1060 6 GB*</td>
+            </tr>
+            <tr>
+              <th scope="row">Medium</th>
+              <td>Ryzen 7 2700</td>
+              <td>GeForce GTX 1070*</td>
+            </tr>
+            <tr>
+              <th scope="row">High</th>
+              <td>Ryzen 5 5600* or Core i7-12700KF</td>
+              <td>GeForce RTX 2060*</td>
+            </tr>
+            <tr>
+              <th scope="row">Ultra</th>
+              <td>Ryzen 5 5600* or Core i7-12700KF</td>
+              <td>GeForce RTX 4070</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 1rem">For 1920 x 1080. * marks an estimate. The processor matters most: a Ryzen 7 2700 kept about 90 fps or more on Low and Medium, and 45 to 115 fps on High and Ultra.</p>
+      {% endif %}
 
       <ol class="install-steps">
         <li>
