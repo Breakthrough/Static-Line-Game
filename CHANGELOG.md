@@ -1,5 +1,43 @@
 # Static Line changelog
 
+## [0.2.3](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.3) - 2026-12-23
+
+### General
+
+- Added graphics presets from Low to Ultra, with a row for each setting. The [support page](https://breakthrough.github.io/Static-Line-Game/support/) explains them.
+- Added options for clean screens, a fainter crosshair, unlocking all chapters and resetting your progress.
+- Added new wall, floor, wood and metal textures in every chapter and rebalanced the sound of weapons, explosions and vehicles.
+- Fixed graphics settings and a finished game that were lost after a restart.
+- Fixed controller targeting when several objects are close together.
+
+### Chapters 1 and 2
+
+- Rebuilt the tram line with new tunnels, signals, lamps, signs and walkways, and added quiet music to the ride.
+- Improved lighting, shadows, smoke and steam, and added new guard dialogue.
+- Fixed stuttering, flickering lights, light leaking through walls and seating positions.
+
+### Chapters 3 and 4
+
+- Repainted the airfield roads and runway as they were in June 1944.
+- Fixed controls while in formation and restored missing anti-aircraft guns.
+
+### Chapters 5 to 7
+
+- Improved frame rates in Chapter 7.
+- Added minefields behind low wire and warning boards.
+- Made routes easier to follow. The squad points the way when you make no progress.
+- Improved landscapes, vehicles and mortar sounds, and added new voice lines.
+- Fixed objectives that could stall, a quicksave that always failed and missing grass.
+
+### Chapter 8
+
+- Reworked the scenery, lighting, sounds and music.
+- Fixed players getting stuck crouched.
+
+### Installation
+
+- Saved games from 0.2.2 may not work. Start the chapter again from **New Game**.
+
 ## [0.2.2](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.2) - 2026-12-21
 
 First public Windows alpha. [Installation guide](https://breakthrough.github.io/Static-Line-Game/download/)

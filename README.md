@@ -1,6 +1,6 @@
 # Static Line
 
-**[Download the Windows alpha 0.2.2](https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.2/StaticLine-0.2.2.zip)** (1891.2 MiB) | [Setup guide with screenshots](https://breakthrough.github.io/Static-Line-Game/download/) | [Release notes](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.2)
+**[Download the Windows alpha 0.2.3](https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.3/StaticLine-0.2.3.zip)** (1905.6 MiB) | [Setup guide with screenshots](https://breakthrough.github.io/Static-Line-Game/download/) | [Release notes](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.3)
 
 Static Line is Brandon Castellano's free single-player game built on the Source Engine. A jammed door and a phone call send Gordon Freeman on a detour through Black Mesa.
 
@@ -26,14 +26,14 @@ The installer and three game DLLs are signed by **Brandon Castellano**. Check th
 In PowerShell, open the folder containing the ZIP and run [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\StaticLine-0.2.2.zip
+Get-FileHash -Algorithm SHA256 .\StaticLine-0.2.3.zip
 ```
 
-The SHA-256 should match `626c32ab3f4dd582e44ca82e6e65c85ee2ba92c7d84c4e513ddcbd39b9295d49`. If it differs, stop and download a fresh copy. Leave Windows security protections enabled.
+The SHA-256 should match `60000a808db95e495130fcff7837a81e6e4c05ef8783ac964422c4aa4a5b9e78`. If it differs, stop and download a fresh copy. Leave Windows security protections enabled.
 
 </details>
 
-1. Download **StaticLine-0.2.2.zip** above. If you are on the release page, choose this file under **Assets**. GitHub's source archives contain only repository files.
+1. Download **StaticLine-0.2.3.zip** above. If you are on the release page, choose this file under **Assets**. GitHub's source archives contain only repository files.
 2. Right-click the download and choose **Extract All**. Keep all three files together. Run **Install Static Line.exe** and leave `game.zip` unopened.
 3. Follow the prompts. If asked to select the SDK version, open its **Properties > Game Versions & Betas** in Steam, select **upcoming** and wait for the download to finish.
 4. Click **Play**. For later sessions, use the desktop shortcut or exit Steam completely and open it again to see **Static Line** in your Library.
