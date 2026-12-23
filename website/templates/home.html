@@ -138,6 +138,9 @@
             <p>We're looking for voice actors, animators and playtesters.</p>
             <div class="hero-actions">
               <a class="sl-btn" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
+              {% if site.community.moddb_url %}
+                <a class="sl-btn" href="{{ site.community.moddb_url }}" rel="noopener noreferrer">ModDB <span aria-hidden="true">&nearr;</span></a>
+              {% endif %}
             </div>
           </div>
         {% endif %}

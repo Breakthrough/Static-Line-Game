@@ -51,17 +51,41 @@
   ],
   "community": {
     "discord_url": "https://discord.gg/KfE4PTZuR",
-    "moddb_url": "",
+    "moddb_url": "https://www.moddb.com/games/static-line",
     "bug_url": ""
   },
   "screenshots": [
+    {
+      "id": "shot-approach",
+      "alt": "An empty tram with lit headlights rolls through a dark tunnel below a curved overhead rail."
+    },
+    {
+      "id": "shot-arrival",
+      "alt": "A janitor and a scientist wait on a tiled platform beside the tram line."
+    },
+    {
+      "id": "shot-signal-lamp",
+      "alt": "Red light falls on a paratrooper's helmet and rifle inside a transport plane."
+    },
+    {
+      "id": "shot-coolant",
+      "alt": "Steam rises from glowing green liquid below a track and a walkway."
+    },
+    {
+      "id": "shot-passage",
+      "alt": "A scientist stands on a green tiled floor beside a control room window."
+    },
+    {
+      "id": "shot-calvary",
+      "alt": "A stone cross stands beside a lamp-lit path between dark hedges."
+    },
     {
       "id": "shot-tram",
       "alt": "An empty tram with its headlights on waits on a track high in an underground hall."
     },
     {
       "id": "shot-sectorg-booth",
-      "alt": "A bank of switches and monitors overlooks an experiment behind glass."
+      "alt": "A lit screen hangs above a control desk and a window onto a machine with striped arms."
     },
     {
       "id": "shot-apparatus",
@@ -69,7 +93,7 @@
     },
     {
       "id": "shot-watchtower",
-      "alt": "A searchlight shines from a wooden tower above a guarded checkpoint."
+      "alt": "A searchlight shines from a wooden tower above three guards at a checkpoint."
     },
     {
       "id": "shot-red-light",
@@ -77,7 +101,7 @@
     },
     {
       "id": "shot-spire",
-      "alt": "A blue beam rises from a tower into the clouds above a floodlit courtyard."
+      "alt": "A blue beam rises from a tower into the clouds above a walled courtyard."
     },
     {
       "id": "shot-transit",
@@ -93,15 +117,15 @@
     },
     {
       "id": "shot-airfield-beacons",
-      "alt": "A red airfield beacon glows through the mist in front of a distant aircraft."
+      "alt": "Red beacons glow around a parked transport plane with striped wings at night."
     },
     {
       "id": "shot-lantern",
-      "alt": "Soldiers gather around a lamp on a wooden crate by the sandbags."
+      "alt": "Warm lamplight falls on three soldiers beside sandbags and ration crates."
     },
     {
       "id": "shot-roll-call",
-      "alt": "Three helmeted soldiers face the camera in the rain beneath a guard tower."
+      "alt": "Three helmeted soldiers face the camera in the rain beside a guard tower."
     },
     {
       "id": "shot-torch",
@@ -109,15 +133,15 @@
     },
     {
       "id": "shot-inspection",
-      "alt": "A worker on a stepladder checks a high-voltage panel under a bright work light."
+      "alt": "A worker on a yellow stepladder raises a hand to his ear beside a high-voltage panel."
     },
     {
-      "id": "shot-chamber",
-      "alt": "A heavy part rests on a yellow platform below the arms of the test apparatus."
+      "id": "shot-orchard-gate",
+      "alt": "A lantern lights two stone gateposts and a path between tall hedges at night."
     },
     {
       "id": "shot-airfield-stripes",
-      "alt": "Soldiers stand beside a striped C-47 and a fuel truck at night."
+      "alt": "Soldiers with heavy packs stand before the open door of a striped C-47 at night."
     },
     {
       "id": "shot-tail-lights",
@@ -126,6 +150,30 @@
     {
       "id": "shot-windmill",
       "alt": "Lamplight shines through the arch of a stone windmill below a dark sky."
+    },
+    {
+      "id": "shot-stage",
+      "alt": "A track runs onto a theatre stage below a neon sign that reads The Extra Man."
+    },
+    {
+      "id": "shot-neon-crew",
+      "alt": "Two neon figures in hard hats stand beside a track that bends past a lit sign."
+    },
+    {
+      "id": "shot-spiral",
+      "alt": "A track runs through a tunnel of coloured rings towards an On Air sign."
+    },
+    {
+      "id": "shot-wardrobe",
+      "alt": "Glowing outlines of soldiers stand between racks of coats in a dark tunnel."
+    },
+    {
+      "id": "shot-wave",
+      "alt": "A guard in a helmet and vest waves beside an open tram door."
+    },
+    {
+      "id": "shot-thumbs-up",
+      "alt": "A soldier raises one arm and gives a thumbs-up on a floodlit airfield."
     }
   ],
   "creator": "Brandon Castellano",
