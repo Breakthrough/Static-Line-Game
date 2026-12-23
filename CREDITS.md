@@ -40,8 +40,8 @@ These credits cover work used during development, including alternate mixes and 
 
 | Sequence | Music |
 | --- | --- |
-| Closing sequence | "Daydream in Blue" by I Monster, "Janie Jones" by The Clash and "I'm Alive" by TTRRUUCES |
-| Main menu | "I'll Be Seeing You" by Tommy Dorsey and His Orchestra with Frank Sinatra, written by Sammy Fain and Irving Kahal |
+| Closing sequence | "Nitedrive" by F.U.S.E., "Janie Jones" by The Clash and "Old Transistor Radio" by GUM & Ambrose Kenny-Smith |
+| Main menu | "I'll Be Seeing You" by Tommy Dorsey and His Orchestra with Frank Sinatra, written by Sammy Fain and Irving Kahal, and "Confessin' The Blues" by The Rolling Stones, written by Jay McShann and Walter Brown |
 | Original score | "Sendoff", written for Static Line |
 | Valve music library | "Sharp Fear Short", "Tracking Device" and "Triage at Dawn" by Kelly Bailey, including earlier edits |
 | KVET 1310 AM | [I'll See You in My Dreams](https://archive.org/details/78_ill-see-you-in-my-dreams_ace-brigode-and-his-14-virginians-gus-kahn-isham-jones_gbia0083034a) by Ace Brigode and His 14 Virginians (1925, Great 78 Project) and "We'll Meet Again" by Vera Lynn |

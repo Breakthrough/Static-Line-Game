@@ -34,8 +34,9 @@
 - Reworked the scenery, lighting, sounds and music.
 - Fixed players getting stuck crouched.
 
-### Installation
+### Known issues
 
+- Choosing the **Low** preset or changing **Texture and model detail** during a chapter can crash the game. Change them from the main menu.
 - Saved games from 0.2.2 may not work. Start the chapter again from **New Game**.
 
 ## [0.2.2](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.2) - 2026-12-21
