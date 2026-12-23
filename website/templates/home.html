@@ -3,6 +3,14 @@
 {% set total_shots = site.screenshots|length %}
 {% set total_pages = screenshot_pages|length %}
 
+{% macro player(poster_id, mp4, vtt='', webm='') %}
+          <video controls playsinline loading="lazy" width="1920" height="1080" poster="{{ root }}assets/img/{{ poster_id }}-1280w.jpg" preload="none">
+            {% if webm %}<source src="{{ root }}assets/video/{{ webm }}" type="video/webm">{% endif %}
+            {% if mp4 %}<source src="{{ root }}assets/video/{{ mp4 }}" type="video/mp4">{% endif %}
+            {% if vtt %}<track src="{{ root }}assets/video/{{ vtt }}" kind="captions" srclang="en" label="English" default>{% endif %}
+          </video>
+{% endmacro %}
+
 {% block content %}
   <section class="editorial-hero" aria-label="Featured overview">
     <div class="hero-media" aria-hidden="true">
@@ -38,6 +46,14 @@
             <a class="sl-btn sl-btn-ghost" href="#screenshots">Screenshots</a>
           {% endif %}
         </div>
+        {% if site.films %}
+          <div class="trailer-links" role="group" aria-label="Trailers">
+            <span aria-hidden="true">Trailers</span>
+            {% for film in site.films %}
+              <button type="button" command="show-modal" commandfor="trailer-{{ film.slug }}"><span>{{ film.title }}</span> <small>{{ film.duration }}</small></button>
+            {% endfor %}
+          </div>
+        {% endif %}
         {% if site.youtube_trailers %}
           <nav id="trailers" class="trailer-links" aria-label="Trailers on YouTube">
             <span>On YouTube</span>
@@ -139,11 +155,7 @@
       </div>
       <div class="theater-stage">
         {% if site.trailer.mode == 'local' %}
-          <video controls playsinline width="1920" height="1080" poster="{{ root }}assets/img/{{ site.trailer.poster_id }}-1280w.jpg" preload="none">
-            {% if site.trailer.video_webm %}<source src="{{ root }}assets/video/{{ site.trailer.video_webm }}" type="video/webm">{% endif %}
-            {% if site.trailer.video_mp4 %}<source src="{{ root }}assets/video/{{ site.trailer.video_mp4 }}" type="video/mp4">{% endif %}
-            {% if site.trailer.captions_vtt %}<track src="{{ root }}assets/video/{{ site.trailer.captions_vtt }}" kind="captions" srclang="en" label="English" default>{% endif %}
-          </video>
+{{ player(site.trailer.poster_id, site.trailer.video_mp4, site.trailer.captions_vtt, site.trailer.video_webm) }}
         {% elif site.trailer.mode == 'youtube' %}
           <iframe title="Static Line teaser"
                   width="1280"
@@ -162,6 +174,18 @@
       {% endif %}
     </dialog>
   {% endif %}
+
+  {% for film in site.films %}
+    <dialog id="trailer-{{ film.slug }}" class="sl-dialog" closedby="any" aria-labelledby="trailer-{{ film.slug }}-title">
+      <div class="sl-dialog-head">
+        <h1 id="trailer-{{ film.slug }}-title">Static Line / {{ film.title }}</h1>
+        <button type="button" class="sl-btn sl-btn-sm" command="close" commandfor="trailer-{{ film.slug }}">Close</button>
+      </div>
+      <div class="theater-stage">
+{{ player(film.poster_id, film.slug ~ '.mp4', film.slug ~ '.vtt') }}
+      </div>
+    </dialog>
+  {% endfor %}
 
   <dialog id="sl-lightbox" class="sl-dialog" closedby="any" aria-labelledby="sl-lightbox-title">
     <div class="sl-dialog-head">

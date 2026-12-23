@@ -89,19 +89,18 @@
     });
   }
 
-  // 4. The watch button is the only playback trigger.
-  const trailerDialog = document.getElementById("trailer-dialog");
-  if (trailerDialog) {
-    document.addEventListener("click", (event) => {
-      if (!event.target.closest('[commandfor="trailer-dialog"][command="show-modal"]')) return;
-      const video = trailerDialog.querySelector("video");
-      if (video) video.play().catch(() => {}); // Native controls remain available.
-      const frame = trailerDialog.querySelector("iframe[data-src]");
-      if (frame && !frame.getAttribute("src")) {
-        frame.setAttribute("src", frame.dataset.src);
-      }
-    });
-  }
+  // 4. The watch buttons are the only playback trigger.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest('[commandfor^="trailer-"][command="show-modal"]');
+    const dialog = button && document.getElementById(button.getAttribute("commandfor"));
+    if (!dialog) return;
+    const video = dialog.querySelector("video");
+    if (video) video.play().catch(() => {}); // Native controls remain available.
+    const frame = dialog.querySelector("iframe[data-src]");
+    if (frame && !frame.getAttribute("src")) {
+      frame.setAttribute("src", frame.dataset.src);
+    }
+  });
 
   // 5. Responsive Navbar via ResizeObserver (no hardcoded breakpoint)
   function initNavbar(header) {

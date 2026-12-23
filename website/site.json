@@ -29,6 +29,20 @@
     "video_mp4": "teaser.mp4",
     "captions_vtt": "teaser.vtt"
   },
+  "films": [
+    {
+      "slug": "not-your-stop",
+      "title": "Not Your Stop",
+      "duration": "0:30",
+      "poster_id": "shot-tram"
+    },
+    {
+      "slug": "eight-forty-two",
+      "title": "Eight Forty-Two",
+      "duration": "0:27",
+      "poster_id": "shot-airfield-beacons"
+    }
+  ],
   "youtube_trailers": [
     {
       "id": "xXhUGLhtpfU",

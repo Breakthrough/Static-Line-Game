@@ -28,11 +28,13 @@ def build(output):
     shutil.copyfile(HERE / "favicon.ico", output / "favicon.ico")
     (output / ".nojekyll").touch()
     video = output / "assets/video"
-    if {p.name for p in video.iterdir()} != {"teaser.mp4", "teaser.vtt"}:
-        raise ValueError("Expected the public teaser and captions only.")
-    with (video / "teaser.mp4").open("rb") as stream:
-        if stream.read(8)[4:] != b"ftyp":
-            raise ValueError("Expected the full MP4.")
+    names = ["teaser"] + [film["slug"] for film in site["films"]]
+    if {p.name for p in video.iterdir()} != {name + suffix for name in names for suffix in (".mp4", ".vtt")}:
+        raise ValueError("Expected the public teaser, the listed films and their captions only.")
+    for name in names:
+        with (video / f"{name}.mp4").open("rb") as stream:
+            if stream.read(8)[4:] != b"ftyp":
+                raise ValueError(f"Expected the full MP4 of {name}.")
 
     press = output / "assets/press/StaticLine-PressKit.zip"
     press.parent.mkdir(exist_ok=True)

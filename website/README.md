@@ -19,6 +19,7 @@ Open [the local preview](http://127.0.0.1:8080/). The build checks links and the
 
 - Edit `site.json` for the release status, community invite, screenshots and credits. The press kit uses the same credits as the web page.
 - For a new Windows release, check the uploaded player ZIP against the tested copy. Update `version`, `release.installer_url`, `release.installer_size` and `release.sha256` together. The checksum covers the complete download, including the installer. Set `release.verified_publisher` to the exact publisher verified on the extracted installer, or leave it empty for an unsigned release. Run the preview checks before pushing to `gh-pages`.
+- `films` lists the trailers on the home page. Each `slug` needs an MP4 and an ASCII VTT file with that name in `assets/video/`.
 - Keep the full-resolution stills and logos in `press/` and web assets in `assets/`. Include the font license notices when updating fonts.
 - The build compresses the four source fonts to WOFF2. The Steam branch screenshot lives at `assets/img/steam-upcoming.png`. The credits page no longer lists the standalone press archive.
 - The Download page uses a required ownership checkbox. It submits no personal data and cannot enforce access to a public GitHub release. Keep the download disabled by leaving `release.status` set to `pending` until the ZIP is verified.
