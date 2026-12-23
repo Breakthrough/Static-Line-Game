@@ -43,7 +43,7 @@
   "screenshots": [
     {
       "id": "shot-tram",
-      "alt": "Headlights illuminate an underground track as a tram rounds the bend."
+      "alt": "An empty tram with its headlights on waits on a track high in an underground hall."
     },
     {
       "id": "shot-sectorg-booth",
@@ -51,7 +51,7 @@
     },
     {
       "id": "shot-apparatus",
-      "alt": "A figure in an orange suit stands beside a machine glowing green and yellow."
+      "alt": "A figure in a black and orange suit stands before a machine with four striped arms."
     },
     {
       "id": "shot-watchtower",
@@ -83,7 +83,7 @@
     },
     {
       "id": "shot-lantern",
-      "alt": "Soldiers gather around a lamp on a wooden table by the sandbags."
+      "alt": "Soldiers gather around a lamp on a wooden crate by the sandbags."
     },
     {
       "id": "shot-roll-call",
@@ -91,7 +91,7 @@
     },
     {
       "id": "shot-torch",
-      "alt": "Two maintenance workers weld a steel beam beside the tram line."
+      "alt": "A maintenance worker welds a steel beam beside the tram line as another stands by."
     },
     {
       "id": "shot-inspection",
@@ -99,15 +99,19 @@
     },
     {
       "id": "shot-chamber",
-      "alt": "A red light shines on the yellow platform between the arms of the test apparatus."
+      "alt": "A heavy part rests on a yellow platform below the arms of the test apparatus."
     },
     {
       "id": "shot-airfield-stripes",
-      "alt": "Soldiers stand in the rain beside a striped C-47 and a fuel truck."
+      "alt": "Soldiers stand beside a striped C-47 and a fuel truck at night."
     },
     {
       "id": "shot-tail-lights",
-      "alt": "A car's red tail lights glow on a tree-lined dirt road at night."
+      "alt": "A car with red tail lights crosses a small stone bridge at night."
+    },
+    {
+      "id": "shot-windmill",
+      "alt": "Lamplight shines through the arch of a stone windmill below a dark sky."
     }
   ],
   "creator": "Brandon Castellano",
