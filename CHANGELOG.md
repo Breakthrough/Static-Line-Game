@@ -1,5 +1,35 @@
 # Static Line changelog
 
+## [0.2.4](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.4) - 2026-12-26
+
+### General
+
+- Added linked volume sliders and music controls. Finish the game to switch menu backgrounds.
+- Save prompts show seconds when two saves share a title and minute.
+- Fixed a crash when switching to or from Low graphics during play.
+
+### Chapters 1 and 2
+
+- Updated control lighting, monitor feeds and character reactions.
+
+### Chapters 3 and 4
+
+- Rebalanced dialogue, engine noise and explosions.
+
+### Chapters 5 to 7
+
+- Improved squad movement, weapon sounds and dialogue clarity.
+
+### Chapter 8
+
+- Reworked lighting, moving props and machinery sounds.
+- Restored hit sounds and fixed damage settings after loading a save.
+
+### Known issues
+
+- Some sounds continue while paused. Heavy gunfire can briefly distort.
+- A few surfaces flicker in Chapter 7. If Ultra stutters, try High.
+
 ## [0.2.3](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.3) - 2026-12-23
 
 ### General

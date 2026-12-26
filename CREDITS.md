@@ -34,6 +34,7 @@ These credits cover work used during development, including alternate mixes and 
 | Alfred T. Palmer, U.S. Office of War Information | [Paratroopers at Fort Benning, 1942](https://www.loc.gov/item/2017692663/), Library of Congress, LC-USE6-D-004945 |
 | jjang | [Brass Table Fan](https://sketchfab.com/3d-models/brass-table-fan-8bfedaad32ae46fcaaf6ce2203a5ae4c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Simplified, retextured, rigged and animated for Source. |
 | Poly Haven | [Filmstrip Projector 8mm](https://polyhaven.com/a/filmstrip_projector_8mm) and [Tea Set 01](https://polyhaven.com/a/tea_set_01), CC0. Converted for Source with animated reels. |
+| Freesound | Workshop sounds by [sevenbsb](https://freesound.org/people/sevenbsb/sounds/349398/), [ivolipa](https://freesound.org/people/ivolipa/sounds/385995/), [craigsmith](https://freesound.org/people/craigsmith/sounds/481113/), [reconsider59](https://freesound.org/people/reconsider59/sounds/397994/), [strikingtwice](https://freesound.org/people/strikingtwice/sounds/260208/), [Rudmer_Rotteveel](https://freesound.org/people/Rudmer_Rotteveel/sounds/591528/), CC0 |
 | Quaternius and Mesh2Motion | Bandage animation loop and salute timing respectively, CC0 |
 
 ## Music and film

@@ -1,66 +1,57 @@
 # Static Line
 
-**[Download the Windows alpha 0.2.3](https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.3/StaticLine-0.2.3.zip)** (1905.6 MiB) | [Setup guide with screenshots](https://breakthrough.github.io/Static-Line-Game/download/) | [Release notes](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.3)
+Static Line is a free, single-player game set in the *Half-Life* universe.
 
-Static Line is Brandon Castellano's free single-player game built on the Source Engine. A jammed door and a phone call send Gordon Freeman on a detour through Black Mesa.
+I wanted to make a game set within the Half-Life universe that recreates a fun narrative driven experience that really brings Black Mesa to life. I also wanted to have some challenging high intensity combat sequences with setpiece scripted battles.
 
-[Website](https://breakthrough.github.io/Static-Line-Game/) | [Discord](https://discord.gg/KfE4PTZuR) | [Changelog](CHANGELOG.md) | [Report a bug](https://github.com/Breakthrough/Static-Line-Game/issues/new) | [Credits](CREDITS.md)
+**[Download the Windows alpha v0.2.4](https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.4/StaticLine-0.2.4.zip)** (2.04 GB) | [Trailers and screenshots](https://breakthrough.github.io/Static-Line-Game/) | [Release notes](https://github.com/Breakthrough/Static-Line-Game/releases/tag/v0.2.4) | [Changelog](CHANGELOG.md)
 
 ## Before you play
 
-You need Windows, Steam and ownership of **Half-Life 2**, **Black Mesa**, **Day of Infamy** and **Day of Defeat: Source**. You can leave those four games uninstalled. The free **Source SDK Base 2013 Singleplayer** runs the game.
+You'll need **Windows 10 or 11 (64-bit)**. You must own **Half-Life 2**, **Day of Defeat: Source**, **Black Mesa**, and **Day of Infamy** on Steam. You can leave all four uninstalled.
 
-> **Flashing lights**
-> Static Line contains strobe effects and rapid flashes.
-
-> **Streaming warning**
-> This alpha is **not streamer-safe**. It includes copyrighted music. Before streaming on Twitch, set both **Music** and **Radio & Film** to **0** in **Settings > Audio**, click **Apply**, and test your stream audio. These controls cannot guarantee that every copyrighted sound is muted.
+> **Flashing lights**<br>
+> Strobe effects and rapid flashes may trigger seizures in people with photosensitive epilepsy.
+>
+> **Streaming**<br>
+> This alpha contains copyrighted music. In **Settings > Audio**, turn off **Link volumes**, set **Music** and **Radio & Film** to **0**, click **Apply**, and test your stream. Some copyrighted audio may still play.
 
 ## Install
 
-The installer and three game DLLs are signed by **Brandon Castellano**. Check the installer's **Properties > Digital Signatures** before opening it. Windows may still show a SmartScreen warning for a new build. [Microsoft explains Windows download warnings](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+[Setup guide with screenshots](https://breakthrough.github.io/Static-Line-Game/download/#setup) | [Manual install](https://breakthrough.github.io/Static-Line-Game/download/#manual) | [Controls and troubleshooting](https://breakthrough.github.io/Static-Line-Game/support/)
 
 <details>
-<summary>How to verify the ZIP before opening it</summary>
+<summary>Verify the ZIP and installer</summary>
 
-In PowerShell, open the folder containing the ZIP and run [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash).
+In the download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\StaticLine-0.2.3.zip
+(Get-FileHash -Algorithm SHA256 .\StaticLine-0.2.4.zip).Hash
 ```
 
-The SHA-256 should match `60000a808db95e495130fcff7837a81e6e4c05ef8783ac964422c4aa4a5b9e78`. If it differs, stop and download a fresh copy. Leave Windows security protections enabled.
+The SHA-256 should match `776d7f8a73ee1d3efc7aae37137b43434a6b00fecfaa221721036d61d6bd8b58`. Ignore letter case. If it differs, delete the ZIP and download it again.
+
+**Brandon Castellano** signed the installer and three game DLLs. [Windows SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may still warn about a new build. Leave Windows security protections enabled.
 
 </details>
 
-1. Download **StaticLine-0.2.3.zip** above. If you are on the release page, choose this file under **Assets**. GitHub's source archives contain only repository files.
-2. Right-click the download and choose **Extract All**. Keep all three files together. Run **Install Static Line.exe** and leave `game.zip` unopened.
-3. Follow the prompts. If asked to select the SDK version, open its **Properties > Game Versions & Betas** in Steam, select **upcoming** and wait for the download to finish.
-4. Click **Play**. For later sessions, use the desktop shortcut or exit Steam completely and open it again to see **Static Line** in your Library.
+1. Right-click `StaticLine-0.2.4.zip` and choose **Extract All**. Keep the three files together. Leave `game.zip` unopened.
+2. Check **Properties > Digital Signatures** on **Install Static Line.exe**. Run it only if the signature is valid and the signer is **Brandon Castellano**.
+3. Install the free **Source SDK Base 2013 Singleplayer** when prompted. In Steam, open the SDK's **Properties > Game Versions & Betas**, select **upcoming**, and wait for the update.
+4. Click **Install**, then **Play**. Choose **New Game > Prologue**.
 
-<details>
-<summary>Manual install without the installer</summary>
+To use the desktop shortcut or Steam Library, choose **Steam > Exit** after your first install, then reopen Steam.
 
-1. In Steam Library, enable the **Tools** filter and install **Source SDK Base 2013 Singleplayer**. Open its **Properties > Game Versions & Betas**, choose **upcoming**, wait for downloads to finish and choose **Steam > Exit**.
-2. Extract the download with **Extract All**. Use [7-Zip](https://www.7-zip.org/) for the inner `game.zip` because some files use LZMA compression. Extract it into a temporary folder.
-3. Open `steamapps\sourcemods` under the folder where Steam itself is installed. Create `sourcemods` if needed. The usual path is `C:\Program Files (x86)\Steam\steamapps\sourcemods`.
-4. Back up any existing `staticline` folder and move it outside `sourcemods`. Copy only the extracted `staticline` folder into `sourcemods`. Leave `manifest.json` behind.
-5. Check for `steamapps\sourcemods\staticline\gameinfo.txt`. Restart Steam and launch **Static Line** from your Library.
+**Updating?** Choose **Update** to keep your saves and settings. After updating, restart your chapter from **New Game**. Older saves may fail on changed maps.
 
-Manual installs have no desktop shortcut or Windows uninstall entry. For update and removal steps, see **README.txt** in the ZIP.
+## Get involved
 
-</details>
+Want to voice a character or animate a scene? [Volunteer on Discord](https://discord.gg/KfE4PTZuR).
 
-**Updating from an older build?** The installer preserves your saves and settings. Start the chapter again from **New Game** to avoid problems with saves from older maps.
-
-## Bug reports
-
-[Open an issue](https://github.com/Breakthrough/Static-Line-Game/issues/new) with the version, chapter, steps to reproduce, and what you expected and observed. Mention whether loading a save changed anything. Keep logs and saves private.
-
-The game source stays private. Brandon Castellano retains creative control. This repository accepts bug reports only. Please keep patches, artwork and story submissions out of issues.
+[GitHub issues](https://github.com/Breakthrough/Static-Line-Game/issues/new) are for bugs only. Include your version, chapter, and steps to reproduce the bug. Say what you expected, what happened, and whether loading a save helped. Keep logs and saves private.
 
 ## Credits and license
 
-Brandon Castellano dedicates his original contributions in this public repository to the public domain under [CC0 1.0 Universal](LICENSE). Third-party games, artwork, recordings, software, fonts and trademarks retain their own terms. See [CREDITS.md](CREDITS.md) for sources and attribution.
+I dedicate my original contributions in this public repository to the public domain under [CC0 1.0 Universal](LICENSE). The game source is private. Third-party works and trademarks keep their own terms. See the [credits and asset sources](CREDITS.md).
 
-Static Line is an independent fan project with no affiliation with or endorsement by the studios credited here.
+Static Line is an independent fan project. The credited studios have no affiliation with it and do not endorse it.
