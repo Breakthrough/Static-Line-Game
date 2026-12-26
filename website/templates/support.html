@@ -84,7 +84,7 @@
             <p>Open <strong>Settings &gt; Graphics</strong>. Set brightness to 50% for the original lighting.</p>
             {# The Quality row comes with 0.2.3. tools/test_graphics_presets.py compares this table with the game. #}
             {% if version.split('.')|map('int')|list >= [0, 2, 3] %}
-            <p><strong>Quality</strong> sets all values in this table. If the game is slow, try the next lower preset. Change one row and the preset shows <strong>Custom</strong>.</p>
+            <p><strong>Quality</strong> sets all values in this table. Adjust anti-aliasing separately on the <strong>Display</strong> page. If the game is slow, try the next lower preset. Change one row and the preset shows <strong>Custom</strong>.</p>
             <p>If the anti-aliasing changes, the picture restarts. Then the game asks to keep it. Without an answer in 15 seconds, the old anti-aliasing comes back and the other values of the preset stay.</p>
             <p>New profiles start on <strong>High</strong>. If Ultra stutters, try High.</p>
             <p>If <strong>Texture and model detail</strong> shows <strong>models after restart</strong>, the textures change when you apply and the new models load the next time you start the game.</p>
@@ -161,7 +161,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Anti-aliasing (MSAA)</th>
-                    <td>On the Display page. Smooths the edges of geometry. The picture restarts on Apply. Then the game asks to keep it. Uses the graphics card.</td>
+                    <td>Smooths the edges of geometry. The picture restarts on Apply. Then the game asks to keep it. Uses the graphics card.</td>
                     <td>2x / 4x / 8x / 8x</td>
                   </tr>
                 </tbody>
