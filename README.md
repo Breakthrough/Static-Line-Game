@@ -46,7 +46,7 @@ To use the desktop shortcut or Steam Library, choose **Steam > Exit** after your
 
 ## Get involved
 
-Want to voice a character or animate a scene? [Volunteer on Discord](https://discord.gg/KfE4PTZuR).
+Want to voice a character or animate a scene? [Volunteer on Discord](https://discord.gg/B6CyMEZxUq).
 
 [GitHub issues](https://github.com/Breakthrough/Static-Line-Game/issues/new) are for bugs only. Include your version, chapter, and steps to reproduce the bug. Say what you expected, what happened, and whether loading a save helped. Keep logs and saves private.
 
