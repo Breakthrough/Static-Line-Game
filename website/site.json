@@ -1,31 +1,24 @@
 {
   "title": "Static Line",
   "short_title": "Static Line",
-  "tagline": "A FREE SOURCE ENGINE GAME",
+  "tagline": "A FREE GAME IN THE HALF-LIFE UNIVERSE",
   "site_url": "https://breakthrough.github.io/Static-Line-Game",
-  "synopsis": "Dr. Gordon Freeman is late for work. The security door at Black Mesa won't open. Then the phone rings.",
+  "synopsis": "Gordon Freeman is late for work. Black Mesa's security door won't open. Then the phone rings.",
   "meta_pills": [
     "Single-player",
-    "Windows",
-    "Keyboard & Controller"
+    "Windows"
   ],
   "release": {
     "status": "live",
     "status_label": "PUBLIC ALPHA",
-    "status_note": "Static Line v0.2.3 is available for Windows.",
+    "status_note": "Static Line v0.2.4 is available for Windows.",
     "installer_filename": "StaticLine-{version}.zip",
-    "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.3/StaticLine-0.2.3.zip",
-    "installer_size": "2.00 GB",
-    "mirrors": [
-      {
-        "name": "Google Drive",
-        "url": "https://drive.google.com/file/d/1M8FXe1TONT6qoG92whiDagPZShAvWJ6N/view"
-      }
-    ],
+    "installer_url": "https://github.com/Breakthrough/Static-Line-Game/releases/download/v0.2.4/StaticLine-0.2.4.zip",
+    "installer_size": "2.04 GB",
     "verified_publisher": "Brandon Castellano",
-    "sha256": "60000a808db95e495130fcff7837a81e6e4c05ef8783ac964422c4aa4a5b9e78"
+    "sha256": "776d7f8a73ee1d3efc7aae37137b43434a6b00fecfaa221721036d61d6bd8b58"
   },
-  "streaming": "This alpha contains copyrighted music. In Settings > Audio, set Music and Radio & Film to 0. Select Apply and test your stream. This doesn't guarantee copyright clearance.",
+  "streaming": "This alpha contains copyrighted music. In Settings > Audio, turn off Link volumes, set Music and Radio & Film to 0 and click Apply. Test your stream. Some copyrighted audio may still play.",
   "trailer": {
     "mode": "local",
     "duration": "0:15",
@@ -58,7 +51,7 @@
   "community": {
     "discord_url": "https://discord.gg/KfE4PTZuR",
     "moddb_url": "https://www.moddb.com/games/static-line",
-    "bug_url": ""
+    "bug_url": "https://github.com/Breakthrough/Static-Line-Game/issues/new"
   },
   "screenshots": [
     {
@@ -206,8 +199,8 @@
     }
   ],
   "notice": "Static Line is an independent, non-commercial game. The studios credited here do not sponsor or endorse it. Third-party works and trademarks belong to their respective owners.",
-  "ownership_notice": "You must own all four games on Steam to play Static Line.",
-  "version": "0.2.3",
+  "ownership_notice": "You must own these four games on Steam.",
+  "version": "0.2.4",
   "credits": [
     {
       "label": "Design and code",

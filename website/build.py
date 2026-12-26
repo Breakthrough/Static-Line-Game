@@ -59,7 +59,7 @@ def check_site(output, site):
     errors = []
     pages = {}
     links = []
-    old_brand = re.compile(r"half-life(?! 2\b)|\bmod\b", re.I)
+    old_brand = re.compile(r"half-life(?! (?:2|universe)\b)|\bmod\b", re.I)
     with zipfile.ZipFile(output / "assets/press/StaticLine-PressKit.zip") as kit:
         if old_brand.search(kit.read("FACT_SHEET.txt").decode("ascii")):
             errors.append("Outdated branding in press fact sheet.")

@@ -64,9 +64,9 @@ def press_facts(site, version):
 
 Title:        {site['title']}
 Creator:      {site['creator']} (creative direction and programming)
-Type:         Free single-player game
+Type:         Free, single-player game set in the Half-Life universe
 Engine:       Source Engine with Mapbase
-Platform:     Windows 10 / 11 (Keyboard/Mouse + Full Xbox & Steam Input Controller Support)
+Platform:     Windows 10 / 11 (Keyboard/Mouse + Xbox & Steam Input Controller Support)
 Build:        v{version} ({site['release']['status_label']})
 Requirements: Steam, Source SDK Base 2013 Singleplayer (upcoming branch)
               and ownership of the games listed below.
@@ -74,23 +74,27 @@ Requirements: Steam, Source SDK Base 2013 Singleplayer (upcoming branch)
 {site['release']['status_note']}
 {site['site_url'].rstrip('/')}/download/
 
+FLASHING LIGHTS
+---------------
+The game contains strobe effects and rapid flashes.
+
 STREAMING
 ---------
 {site['streaming']}
 
-OFFICIAL SPOILER-FREE SYNOPSIS
-------------------------------
+SYNOPSIS
+--------
 {site['synopsis']}
 
-ASSETS INCLUDED IN THIS ARCHIVE
--------------------------------
+IN THIS ARCHIVE
+---------------
 - CREDITS.txt                        (Closing credits)
 - logos/staticline-shield-512.png     (Transparent 512x512 Static Shield emblem)
 - logos/staticline-shield-256.png     (Transparent 256x256 Static Shield emblem)
 - logos/staticline.ico                (Multi-resolution Windows icon)
 - logos/staticline-wordmark-white.png (Transparent Saira wordmark lockup)
 - key-art/og-card-1200x630.png        (Social / thumbnail key art)
-- screenshots/00..{len(site['screenshots']):02d}_*.jpg            ({1 + len(site['screenshots'])} in-game captures at 1920x1080)
+- screenshots/00..{len(site['screenshots']):02d}_*.jpg            (key art and {len(site['screenshots'])} screenshots at 1920x1080)
 
 REQUIRED GAMES AND CREDITS
 --------------------------
@@ -136,7 +140,7 @@ def render_pages(build_dir, site, version, site_url, show_trailer, private_mode=
             "slug": "",
             "nav_key": "home",
             "page_title": f"{site['title']} - A free Source Engine game",
-            "page_description": site["synopsis"],
+            "page_description": f"{site['title']} is a free, single-player game set in the Half-Life universe. {site['synopsis']}",
         },
         {
             "template": "download.html",

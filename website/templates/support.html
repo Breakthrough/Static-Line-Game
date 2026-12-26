@@ -18,7 +18,7 @@
     </div>
   </section>
 
-  <section id="support" class="section-compact" aria-label="Troubleshooting and playtesting">
+  <section id="support" class="section-compact" aria-label="Troubleshooting and bug reports">
     <div class="container install-layout">
       <section id="faq" class="sl-accordion" aria-labelledby="faq-heading">
         <h2 id="faq-heading" class="section-title">Troubleshooting</h2>
@@ -27,7 +27,7 @@
           <summary>Which games do I need to own?</summary>
           <div class="sl-accordion-body">
             {% include "games.html" %}
-            <p>You don't need to install them. Install the free <strong>Source SDK Base 2013 Singleplayer</strong> in Steam and set <strong>Game Versions &amp; Betas</strong> to <code>upcoming</code> (<a href="{{ root }}assets/img/steam-upcoming.png">Steam screenshot</a>).</p>
+            <p>You can leave all four uninstalled. In Steam, install the free <strong>Source SDK Base 2013 Singleplayer</strong> and set <strong>Game Versions &amp; Betas</strong> to <code>upcoming</code> (<a href="{{ root }}assets/img/steam-upcoming.png">Steam screenshot</a>).</p>
           </div>
         </details>
 
@@ -39,11 +39,11 @@
         </details>
 
         <details>
-          <summary>How can I check my download?</summary>
+          <summary>How do I verify the download?</summary>
           <div class="sl-accordion-body">
             <p><a href="{{ root }}download/#verify">Compare the ZIP checksum</a> with the published value.</p>
             {% if site.release.status == 'live' and site.release.verified_publisher %}
-            <p>The installer is signed by <strong>{{ site.release.verified_publisher }}</strong>. Stop if the signature is missing, invalid or from a different publisher.</p>
+            <p>Check <strong>Properties &gt; Digital Signatures</strong> on the installer. Stop if the signature is missing, invalid, or from anyone other than <strong>{{ site.release.verified_publisher }}</strong>.</p>
             {% elif site.release.status == 'live' %}
             <p>The installer is unsigned.</p>
             {% endif %}
@@ -53,14 +53,14 @@
         <details>
           <summary>The installer can't find game.zip</summary>
           <div class="sl-accordion-body">
-            <p>Close the installer, right-click <code>{{ installer_filename }}</code> and choose <strong>Extract All</strong>. Run <strong>Install Static Line.exe</strong> from the extracted folder, keeping <strong>README.txt</strong> and the unopened <strong>game.zip</strong> beside it.</p>
+            <p>Close the installer, right-click <code>{{ installer_filename }}</code> and choose <strong>Extract All</strong>. Keep <code>README.txt</code> and the unopened <code>game.zip</code> beside <strong>Install Static Line.exe</strong>. Run the installer again.</p>
           </div>
         </details>
 
         <details>
           <summary>Static Line is missing from my Steam Library</summary>
           <div class="sl-accordion-body">
-            <p>Choose <strong>Steam &gt; Exit</strong> (closing the window can leave Steam running), then reopen Steam. If it's still missing, verify <code>steamapps\sourcemods\staticline\gameinfo.txt</code> exists.</p>
+            <p>Choose <strong>Steam &gt; Exit</strong>, then reopen Steam. If the game is still missing, check that <code>steamapps\sourcemods\staticline\gameinfo.txt</code> exists.</p>
           </div>
         </details>
 
@@ -74,7 +74,7 @@
         <details>
           <summary>How do I update without losing saves?</summary>
           <div class="sl-accordion-body">
-            <p>Run the new installer and choose <strong>Update</strong> to keep your saves, settings and controls. If a map changed, restart that chapter from <strong>New Game</strong>.</p>
+            <p>Run the new installer and choose <strong>Update</strong> to keep your saves, settings, and controls. After updating, restart your chapter from <strong>New Game</strong>. Older saves may fail on changed maps.</p>
           </div>
         </details>
 
@@ -86,7 +86,8 @@
             {% if version.split('.')|map('int')|list >= [0, 2, 3] %}
             <p><strong>Quality</strong> sets all values in this table. If the game is slow, try the next lower preset. Change one row and the preset shows <strong>Custom</strong>.</p>
             <p>If the anti-aliasing changes, the picture restarts. Then the game asks to keep it. Without an answer in 15 seconds, the old anti-aliasing comes back and the other values of the preset stay.</p>
-            <p><strong>Known issue in 0.2.3:</strong> Choose <strong>Low</strong> or change <strong>Texture and model detail</strong> from the main menu. A change during a chapter can crash the game.</p>
+            <p>New profiles start on <strong>High</strong>. If Ultra stutters, try High.</p>
+            <p>If <strong>Texture and model detail</strong> shows <strong>models after restart</strong>, the textures change when you apply and the new models load the next time you start the game.</p>
             <div tabindex="0" role="region" aria-labelledby="graphics-table-caption" class="table-wrapper">
               <table class="sl-table" style="--label-2: 'What it does'; --label-3: 'Low / Medium / High / Ultra'; overflow-wrap: break-word;">
                 <caption id="graphics-table-caption">Graphics presets</caption>
@@ -115,8 +116,8 @@
                   </tr>
                   <tr>
                     <th scope="row">Texture and model detail</th>
-                    <td>Reduced uses smaller textures and simpler models. Uses the graphics memory.</td>
-                    <td>Reduced / Full / Full / Full</td>
+                    <td>Reduced uses smaller textures and simpler models. Full simplifies distant models. Full at all distances keeps the most detailed models in view. Uses the graphics memory.</td>
+                    <td>Reduced / Full / Full / Full at all distances</td>
                   </tr>
                   <tr>
                     <th scope="row">Smooth foliage edges</th>
@@ -160,7 +161,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Anti-aliasing (MSAA)</th>
-                    <td>Smooths the edges of geometry. The picture restarts on Apply. Then the game asks to keep it. Uses the graphics card.</td>
+                    <td>On the Display page. Smooths the edges of geometry. The picture restarts on Apply. Then the game asks to keep it. Uses the graphics card.</td>
                     <td>2x / 4x / 8x / 8x</td>
                   </tr>
                 </tbody>
@@ -182,30 +183,31 @@
 
       <aside id="report" class="sl-panel sl-panel-accent" aria-labelledby="community-heading">
         <h2 id="community-heading" class="section-title">Report a bug</h2>
-        <p>Check the <a href="{{ root }}download/#setup">install steps</a> and <a href="{{ root }}download/#games">required games</a> first. Still stuck? Tell us on Discord.</p>
+        <p>Installation trouble? Check the <a href="{{ root }}download/#games">required games</a> and <a href="{{ root }}download/#setup">setup guide</a> first.</p>
         {% if site.community.discord_url or site.community.bug_url %}
           <div class="hero-actions">
             {% if site.community.discord_url %}
               <a class="sl-btn sl-btn-primary" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
             {% endif %}
             {% if site.community.bug_url %}
-              <a class="sl-btn" href="{{ site.community.bug_url }}" rel="noopener noreferrer">Submit bug report</a>
+              <a class="sl-btn" href="{{ site.community.bug_url }}" rel="noopener noreferrer">Report on GitHub</a>
             {% endif %}
           </div>
         {% endif %}
         <div class="report-checklist">
           <strong>What to include</strong>
           <ul>
-            <li>Version from <code>staticline\version.txt</code></li>
-            <li>What you did and what happened</li>
-            <li>Share <code>console.log</code> privately after removing personal details</li>
+            <li>Your chapter and the version in <code>staticline\version.txt</code></li>
+            <li>What you did, what you expected, and what happened</li>
+            <li>Whether loading a save helped</li>
           </ul>
+          <p>Keep logs and saves private. If asked to share them, remove personal details first.</p>
         </div>
         {% if site.community.discord_url %}
           <section id="community" aria-labelledby="contribute-heading">
             <hr class="sl-static-rule" aria-hidden="true">
             <h2 id="contribute-heading" class="section-title">Help make Static Line</h2>
-            <p>We're looking for voice actors, animators and playtesters. <a href="{{ site.community.discord_url }}" rel="noopener noreferrer">Volunteer on Discord</a>.</p>
+            <p>Want to voice a character or animate a scene? <a href="{{ site.community.discord_url }}" rel="noopener noreferrer">Volunteer on Discord</a>.</p>
           </section>
         {% endif %}
       </aside>
@@ -259,7 +261,7 @@
             </tr>
             <tr>
               <th scope="row">Weapons / Frag</th>
-              <td><kbd class="sl-kbd">1</kbd>-<kbd class="sl-kbd">7</kbd> / Scroll / <kbd class="sl-kbd">Q</kbd> (previous)</td>
+              <td><kbd class="sl-kbd">1</kbd>-<kbd class="sl-kbd">7</kbd> / Scroll / <kbd class="sl-kbd">Q</kbd> (previous) / <kbd class="sl-kbd">4</kbd> (Frag)</td>
               <td>D-Pad Left/Right / Y (Frag)</td>
             </tr>
             <tr>

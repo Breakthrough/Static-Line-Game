@@ -29,7 +29,7 @@
           {% for pill in site.meta_pills %}
             <li>{{ pill }}</li>
           {% endfor %}
-          <li><a href="{{ root }}download/#games">{{ site.game_credits|length }} games required</a></li>
+          <li><a href="{{ root }}download/#games">{{ site.game_credits|length }} Steam games required</a></li>
         </ul>
         <p class="hero-synopsis">{{ site.synopsis }}</p>
         <div class="hero-actions">
@@ -123,21 +123,20 @@
     <div class="container">
       <div class="cta-band">
         <div class="cta-play">
-          <div class="sl-eyebrow">{{ site.release.status_label }} v{{ version }}</div>
-          <h2 id="handoff-heading">Play Static Line</h2>
-          <p>Free for Windows via Steam. Guided installer included.</p>
+          <div class="sl-eyebrow">{{ site.creator }}</div>
+          <h2 id="handoff-heading">Why I made Static Line</h2>
+          <p>I wanted to make a game set within the Half-Life universe that recreates a fun narrative driven experience that really brings Black Mesa to life. I also wanted to have some challenging high intensity combat sequences with setpiece scripted battles.</p>
           <div class="hero-actions">
             <a class="sl-btn sl-btn-primary" href="{{ root }}download/">{{ setup_label }} <span class="sl-kbd">v{{ version }}</span></a>
-            <a class="sl-btn" href="{{ root }}support/#controls">Controls</a>
+            <a class="sl-btn" href="{{ root }}support/#controls">Keyboard &amp; controller</a>
           </div>
         </div>
         {% if site.community.discord_url %}
           <div id="community" class="cta-community">
-            <div class="sl-eyebrow">Discord</div>
-            <h3>Help make Static Line</h3>
-            <p>We're looking for voice actors, animators and playtesters.</p>
+            <h3>Want to help?</h3>
+            <p>I'm looking for volunteer voice actors and animators.</p>
             <div class="hero-actions">
-              <a class="sl-btn" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Join Discord</a>
+              <a class="sl-btn" href="{{ site.community.discord_url }}" rel="noopener noreferrer">Volunteer on Discord</a>
               {% if site.community.moddb_url %}
                 <a class="sl-btn" href="{{ site.community.moddb_url }}" rel="noopener noreferrer">ModDB <span aria-hidden="true">&nearr;</span></a>
               {% endif %}
